@@ -1,0 +1,10 @@
+opus-5.5/preview/s-*.html
+opus-5.5/preview/all.html
+opus-5.5/preview/shots/
+opus-5.5/preview/prof/
+**/preview/s-*.html
+**/preview/all.html
+**/preview/shots/
+**/preview/prof/
+.DS_Store
+__pycache__/

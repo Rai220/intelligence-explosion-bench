@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Взрыв интеллекта</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap">
+<style>
+* { margin: 0 }
+html, body { height: 100%; background: #000; overflow: hidden }
+body { font: 32px/1.2 sans-serif; cursor: default }
+body.idle { cursor: none }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3 { overflow-wrap: break-word }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%); overflow: hidden; background: #07070D }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; display: none }
+#stage > section.on { display: flex }
+aside { display: none }
+iframe.emb { border: 0; background: transparent; pointer-events: none; display: block }
+#bar { position: fixed; left: 0; bottom: 0; height: 3px; width: 0; background: #FF5B1F; box-shadow: 0 0 12px rgba(255,91,31,.8); transition: width .5s ease; z-index: 10 }
+#hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); font: 500 14px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: rgba(243,239,231,.75); background: rgba(16,15,25,.8); border: 1px solid rgba(243,239,231,.15); padding: 10px 16px; border-radius: 999px; z-index: 10; transition: opacity .8s; white-space: nowrap }
+#hint.gone { opacity: 0 }
+</style>
+<style>
+/* Взрыв интеллекта — общие стили колоды.
+   Палитра: ink #07070D, ink2 #100F19, paper #F3EFE7, fire #FF5B1F, ion #4CC3FF, mist #BDB8CC, dim #8C879C.
+   Шкала: 24 / 34 / 60 / 128 / 220. Шрифты: Unbounded (заголовки, числа), Inter (текст), JetBrains Mono (подписи). */
+
+body { font-family: 'Inter', Arial, sans-serif; color: #F3EFE7 }
+section { background: #07070D; color: #F3EFE7; padding: 128px; box-sizing: border-box; display: flex; flex-direction: column; counter-increment: page; font-family: 'Inter', Arial, sans-serif }
+.content { padding: 196px 128px 160px; gap: 40px }
+.light { background: #F3EFE7; color: #07070D }
+.accent { background: #FF5B1F; color: #07070D; padding: 128px 128px 160px; justify-content: center; gap: 28px }
+.content::after { content: counter(page); position: absolute; right: 128px; bottom: 64px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #8C879C }
+.light::after { color: #5E5A6B }
+
+/* backdrop */
+.gridv { position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; background: repeating-linear-gradient(90deg, rgba(243,239,231,0.045) 0px, rgba(243,239,231,0.045) 1px, rgba(243,239,231,0) 1px, rgba(243,239,231,0) 96px) }
+.gridh { position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; background: repeating-linear-gradient(180deg, rgba(243,239,231,0.045) 0px, rgba(243,239,231,0.045) 1px, rgba(243,239,231,0) 1px, rgba(243,239,231,0) 96px) }
+.glow { position: absolute; left: 1000px; top: 0px; width: 920px; height: 920px; background: radial-gradient(circle, rgba(255,91,31,0.17) 0%, rgba(255,91,31,0) 68%) }
+
+/* kicker */
+.kdot { position: absolute; left: 128px; top: 135px; width: 14px; height: 14px; border-radius: 50%; background: #FF5B1F; box-shadow: 0 0 18px rgba(255,91,31,0.9) }
+.kicker { position: absolute; left: 160px; top: 128px; width: 1100px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 4px; text-transform: uppercase; color: #FF5B1F; white-space: nowrap }
+.light .kdot { background: #B8360A; box-shadow: none }
+.light .kicker { color: #B8360A }
+
+/* type */
+.h2 { font-family: 'Unbounded', Verdana, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.08; letter-spacing: -1.5px; color: #F3EFE7 }
+.lead { font-size: 34px; line-height: 1.38; color: #BDB8CC }
+.lead-hi { color: #F3EFE7 }
+.body { font-size: 24px; line-height: 1.4; color: #BDB8CC }
+.dim { color: #8C879C }
+.light .body { color: #4A4658 }
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 6px; text-transform: uppercase; color: #FF5B1F }
+.num-xl { font-family: 'Unbounded', Verdana, sans-serif; font-size: 128px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: #F3EFE7 }
+.num-l { font-family: 'Unbounded', Verdana, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.05; letter-spacing: -1.5px; color: #F3EFE7 }
+.fire { color: #FF5B1F }
+.ion { color: #4CC3FF }
+.hot { text-shadow: 0 0 44px rgba(255,91,31,0.55) }
+.src { position: absolute; left: 128px; bottom: 64px; width: 1560px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #8C879C; white-space: nowrap }
+.light .src { color: #5E5A6B }
+.spacer { flex: 1 }
+
+/* layout helpers */
+.duo { display: flex; gap: 64px; align-items: flex-start }
+.side { flex: 1; display: flex; flex-direction: column; gap: 40px; padding-top: 8px }
+.stat { display: flex; flex-direction: column; gap: 10px }
+.lcol { display: flex; flex-direction: column; gap: 40px; width: 700px }
+
+/* charts */
+.chart { position: relative; flex: none }
+.lbl { position: absolute; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #8C879C; white-space: nowrap }
+.lbl-hi { color: #F3EFE7 }
+.lbl-fire { color: #FF8A55 }
+
+/* cards */
+.card { flex: 1; background: #100F19; border: 1px solid rgba(243,239,231,0.12); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 14px }
+.card-hot { background: #170D10; border: 1px solid rgba(255,91,31,0.75); box-shadow: 0 0 90px rgba(255,91,31,0.28) }
+.card-t { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.15; color: #F3EFE7 }
+.eq { display: flex; gap: 24px; align-items: stretch }
+.op { width: 56px; align-self: center; text-align: center; font-family: 'Unbounded', Verdana, sans-serif; font-size: 60px; font-weight: 700; color: #8C879C }
+.strip { display: flex; gap: 36px; align-items: center; border-top: 1px solid rgba(243,239,231,0.14); padding-top: 32px }
+.strip-t { flex: 1 }
+.qcard { background: #100F19; border: 1px solid rgba(243,239,231,0.12); border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px }
+.qcard-l { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 3px; text-transform: uppercase; color: #FF5B1F }
+
+/* cover */
+.cover { justify-content: space-between }
+.cover-scrim { position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; background: linear-gradient(20deg, rgba(7,7,13,0.94) 0%, rgba(7,7,13,0.55) 36%, rgba(7,7,13,0) 62%) }
+.cover-top { display: flex; justify-content: space-between; align-items: center }
+.cover-eq { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #8C879C }
+.cover-lock { display: flex; flex-direction: column; align-items: flex-start }
+.cover-t1 { font-family: 'Unbounded', Verdana, sans-serif; font-size: 220px; font-weight: 900; line-height: 0.98; letter-spacing: -8px; text-transform: uppercase; color: #FF5B1F; background: linear-gradient(90deg, #FFE6D8 0%, #FF9A66 45%, #FF5B1F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+.cover-t2 { font-family: 'Unbounded', Verdana, sans-serif; font-size: 128px; font-weight: 800; line-height: 1.04; letter-spacing: -4px; text-transform: uppercase; color: #F3EFE7 }
+.cover-sub { width: 1000px; margin-top: 40px }
+
+/* act dividers */
+.act { padding: 128px }
+.scrim { position: absolute; left: 0px; top: 0px; width: 1400px; height: 1080px; background: linear-gradient(90deg, rgba(7,7,13,0.93) 0%, rgba(7,7,13,0.72) 42%, rgba(7,7,13,0) 100%) }
+.act-eyebrow { position: absolute; left: 128px; width: 900px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 6px; text-transform: uppercase; color: #FF5B1F }
+.act-title { position: absolute; left: 128px; width: 1400px; font-family: 'Unbounded', Verdana, sans-serif; font-size: 128px; font-weight: 800; line-height: 1.04; letter-spacing: -4px; text-transform: uppercase; color: #F3EFE7 }
+.act-sub { position: absolute; left: 128px; width: 760px; font-size: 34px; line-height: 1.38; color: #BDB8CC }
+
+/* prologue / statement (light) */
+.ghost { position: absolute; left: 1000px; top: 650px; width: 792px; text-align: right; font-family: 'Unbounded', Verdana, sans-serif; font-size: 220px; font-weight: 900; line-height: 1; letter-spacing: -8px; color: #E6DFD2 }
+.quote { width: 1520px; font-size: 60px; font-weight: 500; line-height: 1.22; letter-spacing: -0.5px; color: #07070D }
+.quote-2 { width: 1240px; font-size: 34px; font-weight: 600; line-height: 1.38; color: #B8360A }
+.attrib { display: flex; flex-direction: column; gap: 6px }
+.att-name { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; color: #07070D }
+.sigs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; border-top: 2px solid #07070D; padding-top: 28px }
+.sig { display: flex; flex-direction: column; gap: 4px }
+.sig-f { font-size: 24px; line-height: 1.3; color: #4A4658 }
+.sig-l { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.15; color: #07070D }
+.sig-r { font-size: 24px; line-height: 1.35; color: #B8360A; margin-top: 6px }
+
+/* survey (accent) */
+.eyebrow-ink { color: #07070D }
+.big-row { display: flex; align-items: baseline; gap: 20px }
+.giant-ink { font-family: 'Unbounded', Verdana, sans-serif; font-size: 220px; font-weight: 900; line-height: 1; letter-spacing: -8px; color: #07070D }
+.disp-ink { font-family: 'Unbounded', Verdana, sans-serif; font-size: 128px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: #07070D }
+.lead-ink { width: 1240px; font-size: 34px; line-height: 1.38; color: #1A0A05 }
+.src-ink { color: #2A1007 }
+.tl { position: relative; width: 1300px; height: 130px; margin-top: 12px }
+.tl-line { position: absolute; left: 0px; top: 64px; width: 1300px; height: 3px; background: #07070D }
+.tl-y { position: absolute; top: 92px; width: 100px; text-align: center; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #2A1007 }
+.tl-m { position: absolute; top: 50px; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box }
+.tl-m-old { border: 4px solid #07070D; background: #FF5B1F }
+.tl-m-new { background: #07070D; box-shadow: 0 0 0 8px rgba(7,7,13,0.18) }
+.tl-lab { position: absolute; top: 0px; width: 300px; text-align: center; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; font-weight: 700; color: #07070D }
+.tl-lab-old { font-weight: 400; color: #2A1007 }
+
+/* benchmarks */
+.bt { display: flex; flex-direction: column }
+.bt-head { display: flex; gap: 48px; padding-bottom: 14px }
+.bt-h { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 3px; text-transform: uppercase; color: #8C879C }
+.bt-h-name { width: 600px }
+.bt-h-v { width: 200px }
+.bt-h-bar { width: 520px }
+.bt-row { display: flex; gap: 48px; align-items: center; padding: 15px 0px; border-top: 1px solid rgba(243,239,231,0.13) }
+.bt-name { width: 600px; display: flex; flex-direction: column; gap: 2px }
+.bt-t { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; color: #F3EFE7 }
+.bt-v { width: 200px; display: flex; flex-direction: column; gap: 2px }
+.bt-num { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2 }
+.bt-d { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #8C879C; white-space: nowrap }
+.trk { position: relative; width: 520px; height: 18px; border-radius: 9px; overflow: hidden; background: rgba(243,239,231,0.08) }
+.bar-a { position: absolute; left: 0px; top: 0px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #FF9A66 0%, #FF5B1F 100%); box-shadow: 0 0 22px rgba(255,91,31,0.6) }
+.bar-b { position: absolute; left: 0px; top: 0px; height: 18px; border-radius: 9px; background: #4CC3FF }
+
+/* loop diagram */
+.ring { position: absolute }
+.rot { position: absolute; width: 540px; height: 540px; display: flex; flex-direction: column; align-items: center }
+.rot-dot { width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: #FFE6D8; box-shadow: 0 0 24px rgba(255,91,31,1), 0 0 60px rgba(255,91,31,0.7) }
+.node { position: absolute; width: 300px; box-sizing: border-box; background: #100F19; border: 1px solid rgba(243,239,231,0.16); border-radius: 22px; padding: 18px 26px; display: flex; flex-direction: column; gap: 4px }
+.node-n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #FF5B1F }
+.node-t { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.15; color: #F3EFE7 }
+.node-d { font-size: 24px; line-height: 1.3; color: #BDB8CC }
+.ring-c { position: absolute; width: 200px; text-align: center; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.25; color: #BDB8CC }
+
+/* math */
+.fxs { display: flex; flex-direction: column }
+.fx { display: flex; align-items: baseline; gap: 24px; padding: 12px 0px; border-top: 1px solid rgba(243,239,231,0.13) }
+.fx-l { width: 220px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 2px; text-transform: uppercase }
+.fx-f { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 34px; line-height: 1.3; color: #F3EFE7 }
+.fx-sol { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 34px; line-height: 1.38; color: #FF8A55 }
+
+/* AI 2027 multiplier */
+.mchart { position: relative; width: 1040px; flex: none; display: flex; flex-direction: column; gap: 18px }
+.mgrid { position: absolute; left: 96px; width: 944px; height: 1px; background: rgba(243,239,231,0.14) }
+.mtrack { margin-left: 96px; display: flex; align-items: flex-end; justify-content: space-around; overflow: hidden; border-bottom: 2px solid rgba(243,239,231,0.35) }
+.mcol { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 10px }
+.mval { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; color: #F3EFE7 }
+.mbar { width: 120px; border-radius: 14px 14px 0px 0px; background: linear-gradient(180deg, #FF9A66 0%, rgba(255,91,31,0.55) 100%) }
+.mbar-hot { background: linear-gradient(180deg, #FFE6D8 0%, #FF5B1F 100%); box-shadow: 0 0 60px rgba(255,91,31,0.6) }
+.mlabels { margin-left: 96px; display: flex; justify-content: space-around }
+.mlab { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 2px }
+.mlab-d { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #F3EFE7; white-space: nowrap }
+.mlab-n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #8C879C; white-space: nowrap }
+.mq { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.25; color: #F3EFE7 }
+
+/* speed */
+.cmpb { display: flex; flex-direction: column; gap: 12px }
+.cmp-h { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(243,239,231,0.13); padding-top: 14px }
+.cmp-l { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 3px; text-transform: uppercase; color: #BDB8CC }
+.cmp-x { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2 }
+.cb { display: flex; align-items: center; gap: 28px }
+.cb-n { width: 200px; font-size: 24px; line-height: 1.2; color: #F3EFE7 }
+.cb-trk { position: relative; width: 1100px; height: 18px; border-radius: 9px; overflow: hidden; background: rgba(243,239,231,0.07) }
+.cb-bar { position: absolute; left: 0px; top: 0px; height: 18px; border-radius: 9px }
+.cb-human { width: 3px; background: #4CC3FF; box-shadow: 0 0 12px rgba(76,195,255,0.9) }
+.cb-machine { width: 1100px; background: linear-gradient(90deg, #FF9A66 0%, #FF5B1F 100%); box-shadow: 0 0 24px rgba(255,91,31,0.55) }
+.cb-v { flex: 1; text-align: right; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #BDB8CC; white-space: nowrap }
+.tiles { display: flex; gap: 64px; margin-top: 4px }
+.tile { flex: 1; display: flex; flex-direction: column; gap: 6px }
+.trow { display: flex; align-items: baseline; gap: 18px }
+
+/* economy */
+.g-box { display: flex; flex-direction: column; gap: 6px }
+.g-row { display: flex; align-items: center; gap: 40px; padding: 10px 0px }
+.g-n { width: 380px; font-size: 34px; font-weight: 600; line-height: 1.2; color: #F3EFE7 }
+.g-trk { position: relative; width: 900px; height: 26px; border-radius: 13px; overflow: hidden; background: rgba(243,239,231,0.06) }
+.g-bar { position: absolute; left: 0px; top: 0px; height: 26px; border-radius: 13px; background: linear-gradient(90deg, rgba(122,92,255,0.75) 0%, #4CC3FF 100%) }
+.g-next { background: linear-gradient(90deg, #FFE6D8 0%, #FF5B1F 100%); box-shadow: 0 0 30px rgba(255,91,31,0.9) }
+.g-v { flex: 1; text-align: right; font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; color: #F3EFE7; white-space: nowrap }
+.g-axis { position: relative; margin-left: 420px; width: 900px; height: 30px }
+
+/* compressed century */
+.cent { display: flex; flex-direction: column; gap: 20px }
+.c-row { display: flex; align-items: center; gap: 40px }
+.c-l { width: 300px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 3px; text-transform: uppercase; color: #BDB8CC }
+.c-trk { position: relative; width: 1080px; height: 30px; border-radius: 15px; overflow: hidden; background: rgba(243,239,231,0.05) }
+.c-bar { position: absolute; left: 0px; top: 0px; height: 30px; border-radius: 15px }
+.c-old { width: 1080px; background: repeating-linear-gradient(90deg, rgba(189,184,204,0.5) 0px, rgba(189,184,204,0.5) 8px, rgba(189,184,204,0.18) 8px, rgba(189,184,204,0.18) 10.8px) }
+.c-new { width: 108px; background: linear-gradient(90deg, #FFE6D8 0%, #FF5B1F 100%); box-shadow: 0 0 30px rgba(255,91,31,0.9) }
+.c-v { flex: 1; text-align: right; font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; color: #F3EFE7; white-space: nowrap }
+.goals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px }
+.goal { background: #100F19; border: 1px solid rgba(243,239,231,0.12); border-top: 3px solid #FF5B1F; border-radius: 20px; padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 12px }
+
+/* Kardashev */
+.k-lad { display: flex; flex-direction: column }
+.k-row { display: flex; align-items: center; gap: 28px; padding: 14px 0px; border-top: 1px solid rgba(243,239,231,0.13) }
+.k-dot { width: 16px; height: 16px; border-radius: 50%; background: #8C879C }
+.k-t { width: 90px; font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 800; line-height: 1.2; color: #F3EFE7 }
+.k-p { width: 300px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 34px; line-height: 1.2; color: #F3EFE7; white-space: nowrap }
+.k-d { flex: 1; font-size: 24px; line-height: 1.3; color: #BDB8CC }
+.pulse { background: #FF5B1F; animation: pulse 2.4s ease-out infinite }
+
+/* limits */
+.panels { display: flex; gap: 32px; align-items: stretch }
+.ruler { position: relative; width: 1664px; height: 140px }
+
+/* scenario */
+.warn { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: #FF8A55; margin-top: -16px }
+.eras { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; padding-top: 8px }
+.era-line { position: absolute; left: 0px; top: 19px; width: 1664px; height: 2px; background: linear-gradient(90deg, #FF5B1F 0%, rgba(255,91,31,0.15) 100%) }
+.era { display: flex; flex-direction: column; gap: 10px }
+.era-dot { width: 24px; height: 24px; border-radius: 50%; background: #F3EFE7; margin-bottom: 18px }
+.era-y { font-family: 'Unbounded', Verdana, sans-serif; font-size: 60px; font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: #F3EFE7; white-space: nowrap }
+.era-t { font-family: 'Unbounded', Verdana, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.15; color: #F3EFE7 }
+
+/* fork */
+.frow { display: flex; align-items: center; gap: 0px }
+.fsvg { width: 420px; flex: none }
+.fcards { flex: 1; display: flex; flex-direction: column; gap: 24px }
+.fcard { background: #100F19; border: 1px solid rgba(243,239,231,0.14); border-radius: 24px; padding: 28px 40px; display: flex; flex-direction: column; gap: 10px }
+.fc-fire { border: 1px solid rgba(255,91,31,0.6); box-shadow: 0 0 60px rgba(255,91,31,0.18) }
+.fc-ion { border: 1px solid rgba(76,195,255,0.55); box-shadow: 0 0 60px rgba(76,195,255,0.14) }
+.fc-paper { border: 1px solid rgba(243,239,231,0.45) }
+
+/* finale */
+.final { justify-content: center; gap: 32px }
+.final-t { font-family: 'Unbounded', Verdana, sans-serif; font-size: 128px; font-weight: 800; line-height: 1.04; letter-spacing: -4px; color: #F3EFE7 }
+.final-q { width: 900px }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(40px) } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes bloom { from { opacity: 0; filter: blur(18px); transform: scale(1.08) } }
+@keyframes wipe { from { transform: translateX(-101%) } }
+@keyframes grow { from { transform: translateY(101%) } }
+@keyframes draw { from { stroke-dashoffset: 100 } }
+@keyframes pulse { from { box-shadow: 0 0 0 0 rgba(255,91,31,0.75) } to { box-shadow: 0 0 0 26px rgba(255,91,31,0) } }
+@keyframes orbit { 0% { transform: rotate(0deg) } 36% { transform: rotate(360deg) } 62% { transform: rotate(720deg) } 80% { transform: rotate(1080deg) } 92% { transform: rotate(1440deg) } 100% { transform: rotate(1800deg) } }
+.a-rise { --i: 0; animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms + 60ms) }
+.a-fade { --i: 0; animation: fade 0.7s ease-out both; animation-delay: calc(var(--i) * 110ms + 60ms) }
+.a-bloom { --i: 0; animation: bloom 1.1s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms + 60ms) }
+.a-wipe { --i: 0; animation: wipe 1.1s cubic-bezier(.3,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms + 300ms) }
+.a-grow { --i: 0; animation: grow 1s cubic-bezier(.3,.7,.2,1) both; animation-delay: calc(var(--i) * 130ms + 300ms) }
+.draw { --i: 0; stroke-dasharray: 100; animation: draw 1.8s cubic-bezier(.45,0,.25,1) both; animation-delay: calc(var(--i) * 110ms + 250ms) }
+.orbit { animation: orbit 10s linear infinite }
+
+/* click steps */
+.fragment { opacity: 0; transform: translateY(30px); filter: blur(10px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1), filter 0.7s ease }
+.fragment.visible { opacity: 1; transform: translateY(0px); filter: blur(0px) }
+
+/* count-up */
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 1.2s ease-out both }
+
+</style>
+<style>
+.content::after { content: attr(data-page) }
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cover" data-transition="fade">
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var N=2000,P=[],S=[],T0=-1,last=0,BK=12,cols=[];
+for(var b=0;b &lt; BK;b++){
+  var k=b/(BK-1),r,gg,bb;
+  if(k &lt; 0.35){var u=k/0.35;r=122-46*u;gg=92+103*u;bb=255;}
+  else if(k &lt; 0.75){var u2=(k-0.35)/0.4;r=255;gg=91+79*u2;bb=31+29*u2;}
+  else{var u3=(k-0.75)/0.25;r=255;gg=190+52*u3;bb=150+80*u3;}
+  cols.push(&quot;rgba(&quot;+Math.round(r)+&quot;,&quot;+Math.round(gg)+&quot;,&quot;+Math.round(bb)+&quot;,&quot;+(0.42+0.55*k).toFixed(2)+&quot;)&quot;);
+}
+function spawn(p,init){
+  var M=Math.max(W,H);
+  p.r=init?30+Math.pow(Math.random(),0.8)*M*0.62:M*(0.5+Math.random()*0.25);
+  p.a=Math.random()*6.2832;p.s=rnd(0.6,1.6);
+}
+window.onfit=function(){
+  P=[];for(var i=0;i &lt; N;i++){var p={};spawn(p,true);P.push(p);}
+  S=[];for(i=0;i &lt; 280;i++)S.push([Math.random()*W,Math.random()*H,Math.random()*1.3+0.3,Math.random()*6.28]);
+};
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0){T0=t;last=t;}
+  var dt=Math.min(0.05,(t-last)/1000);last=t;
+  var X=W*0.70,Y=H*0.42,M=Math.max(W,H),tilt=0.34,i,p;
+  g.globalCompositeOperation=&quot;source-over&quot;;
+  g.fillStyle=&quot;rgba(7,7,13,0.24)&quot;;g.fillRect(0,0,W,H);
+  for(i=0;i &lt; S.length;i++){var s=S[i];g.fillStyle=&quot;rgba(243,239,231,&quot;+(0.2+0.17*Math.sin(t/1500+s[3])).toFixed(3)+&quot;)&quot;;g.fillRect(s[0],s[1],s[2],s[2]);}
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  var paths=[];for(var b=0;b &lt; BK;b++)paths.push(new Path2D());
+  for(i=0;i &lt; N;i++){
+    p=P[i];
+    var ox=X+Math.cos(p.a)*p.r,oy=Y+Math.sin(p.a)*p.r*tilt;
+    p.a+=0.5*Math.pow(240/(p.r+30),1.5)*p.s*dt;
+    p.r-=(14+2400/(p.r+24))*0.4*p.s*dt;
+    if(p.r &lt; 12){spawn(p,false);continue;}
+    var nx=X+Math.cos(p.a)*p.r,ny=Y+Math.sin(p.a)*p.r*tilt;
+    var k=Math.max(0,Math.min(1,1-p.r/(M*0.45)));
+    k=Math.pow(k,1.6);
+    var bi=Math.round(k*(BK-1));
+    paths[bi].moveTo(ox,oy);paths[bi].lineTo(nx,ny);
+  }
+  for(b=0;b &lt; BK;b++){g.strokeStyle=cols[b];g.lineWidth=0.9+1.7*(b/(BK-1));g.stroke(paths[b]);}
+  var pu=0.88+0.12*Math.sin(t/650);
+  var rr=170*pu,gr=g.createRadialGradient(X,Y,0,X,Y,rr);
+  gr.addColorStop(0,&quot;rgba(255,250,242,1)&quot;);gr.addColorStop(0.1,&quot;rgba(255,214,180,0.75)&quot;);
+  gr.addColorStop(0.35,&quot;rgba(255,91,31,0.22)&quot;);gr.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.fillStyle=gr;g.beginPath();g.arc(X,Y,rr,0,6.2832);g.fill();
+  var ph=(((t-T0)/1000)%6.5)/6.5;
+  if(ph &lt; 0.62){
+    var q=ph/0.62,R=q*M*0.85;
+    g.strokeStyle=&quot;rgba(255,160,100,&quot;+(0.38*(1-q)).toFixed(3)+&quot;)&quot;;
+    g.lineWidth=1.5+7*(1-q);
+    g.beginPath();g.ellipse(X,Y,R,R*tilt*1.35,0,0,6.2832);g.stroke();
+  }
+  g.globalCompositeOperation=&quot;source-over&quot;;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="cover-scrim"></div>
+<div class="cover-top"><p class="eyebrow a-fade" style="--i:3">Будущее ИИ · ноябрь 2026</p><p class="cover-eq a-fade" style="--i:6">dI/dt = k · I²</p></div>
+<div class="cover-lock">
+<h1 class="cover-t1 a-bloom" style="--i:0">Взрыв</h1>
+<p class="cover-t2 a-bloom" style="--i:1">интеллекта</p>
+<p class="lead cover-sub a-rise" style="--i:4">Будущее ИИ без якорной предвзятости: от кривой вычислений к сингулярности — и дальше</p>
+</div>
+</section>
+
+<section id="good" class="content light" data-transition="fade">
+<p class="ghost">1965</p>
+<div class="kdot"></div>
+<p class="kicker">Пролог</p>
+<p class="quote a-rise" style="--i:0">«…сверхинтеллектуальная машина могла бы конструировать ещё более совершенные машины; тогда, несомненно, произошёл бы „взрыв интеллекта“, и разум человека остался бы далеко позади.»</p>
+<p class="quote-2 a-rise" style="--i:2">Первая сверхинтеллектуальная машина — последнее изобретение, которое человеку когда-либо понадобится сделать.</p>
+<div class="spacer"></div>
+<div class="attrib a-rise" style="--i:3"><p class="att-name">Ирвинг Джон Гуд</p><p class="body">математик; работал с Аланом Тьюрингом в Блетчли-парке</p></div>
+<p class="src">I. J. Good, «Speculations Concerning the First Ultraintelligent Machine» (1965) · пер. с англ.</p>
+</section>
+
+<section id="act1" class="act" data-transition="magic">
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,last=0,sp=[];
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0){T0=t;last=t;}
+  var dt=Math.min(0.05,(t-last)/1000);last=t;
+  var el=(t-T0)/1000,CY=10,ph=el%CY;
+  var p=Math.min(1,ph/5.6);
+  var fade=ph &gt; 8.6?Math.max(0,1-(ph-8.6)/1.2):Math.min(1,ph/0.35);
+  g.clearRect(0,0,W,H);
+  var x0=W*0.47,x1=W*0.92,y0=H*0.84,y1=H*0.1,i,u;
+  function Y(v){return y0-(y0-y1)*(Math.pow(2,10*v)-1)/1023;}
+  function X(v){return x0+(x1-x0)*v;}
+  g.globalAlpha=fade;
+  g.strokeStyle=&quot;rgba(243,239,231,0.07)&quot;;g.lineWidth=1;g.beginPath();
+  for(i=0;i &lt;= 10;i++){var gx=X(i/10);g.moveTo(gx,y1-30);g.lineTo(gx,y0);}
+  for(i=0;i &lt;= 6;i++){var gy=y0-(y0-y1)*i/6;g.moveTo(x0,gy);g.lineTo(x1+30,gy);}
+  g.stroke();
+  g.strokeStyle=&quot;rgba(243,239,231,0.28)&quot;;g.lineWidth=1.5;g.beginPath();g.moveTo(x0,y1-30);g.lineTo(x0,y0);g.lineTo(x1+30,y0);g.stroke();
+  var n=Math.max(2,Math.round(p*260));
+  var grd=g.createLinearGradient(0,y1,0,y0);grd.addColorStop(0,&quot;rgba(255,91,31,0.34)&quot;);grd.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.beginPath();g.moveTo(X(0),y0);
+  for(i=0;i &lt;= n;i++){u=p*i/n;g.lineTo(X(u),Y(u));}
+  g.lineTo(X(p),y0);g.closePath();g.fillStyle=grd;g.fill();
+  var path=new Path2D();
+  for(i=0;i &lt;= n;i++){u=p*i/n;if(i===0)path.moveTo(X(u),Y(u));else path.lineTo(X(u),Y(u));}
+  g.save();g.shadowColor=&quot;rgba(255,91,31,0.95)&quot;;g.shadowBlur=28;g.strokeStyle=&quot;#FF5B1F&quot;;g.lineWidth=5;g.stroke(path);g.restore();
+  g.strokeStyle=&quot;rgba(255,238,226,0.92)&quot;;g.lineWidth=1.6;g.stroke(path);
+  g.font=&quot;600 24px &quot;+FONT;g.textAlign=&quot;right&quot;;
+  for(var m=1;m &lt;= 10;m++){
+    var um=m/10;if(um &gt; p+0.0001)break;
+    var mx=X(um),my=Y(um);
+    g.fillStyle=&quot;#FFB08A&quot;;g.beginPath();g.arc(mx,my,5,0,6.2832);g.fill();
+    g.fillStyle=&quot;rgba(243,239,231,0.88)&quot;;g.fillText(&quot;×&quot;+Math.pow(2,m),mx-12,my-14);
+  }
+  var hx=X(p),hy=Y(p);
+  if(p &lt; 1){for(var q=0;q &lt; 3;q++)sp.push({x:hx,y:hy,vx:rnd(-170,70),vy:rnd(-130,170),l:1});}
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  for(i=sp.length-1;i &gt;= 0;i--){
+    var s=sp[i];s.l-=dt*1.3;
+    if(s.l &lt;= 0){sp.splice(i,1);continue;}
+    s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=70*dt;
+    g.fillStyle=&quot;rgba(255,150,90,&quot;+(s.l*0.85).toFixed(3)+&quot;)&quot;;g.fillRect(s.x,s.y,2.2,2.2);
+  }
+  var hg=g.createRadialGradient(hx,hy,0,hx,hy,70);
+  hg.addColorStop(0,&quot;rgba(255,246,236,1)&quot;);hg.addColorStop(0.18,&quot;rgba(255,140,80,0.65)&quot;);hg.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.fillStyle=hg;g.beginPath();g.arc(hx,hy,70,0,6.2832);g.fill();
+  g.globalCompositeOperation=&quot;source-over&quot;;g.globalAlpha=1;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="scrim"></div>
+<p class="act-eyebrow a-fade" style="--i:0;top:400px">Акт I</p>
+<p id="mm-a1" class="act-title a-bloom" style="--i:1;top:444px">Кривая</p>
+<p class="act-sub a-rise" style="--i:3;top:613px">Где мы находимся на экспоненте — в цифрах</p>
+</section>
+
+<section id="compute" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p id="mm-a1" class="kicker">Кривая</p>
+<h2 class="h2 a-rise">Вычисления для обучения моделей</h2>
+<div class="duo">
+<div class="chart a-fade" style="width:1060px;height:600px">
+<svg width="1060" height="600" viewBox="0 0 1060 600" aria-label="График: вычисления для обучения передовых моделей растут в 4–5 раз в год, от AlexNet (2012) до GPT-4 (2023), с продолжением тренда до 2030 года">
+<defs><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5B1F" stop-opacity="0.32"/><stop offset="1" stop-color="#FF5B1F" stop-opacity="0"/></linearGradient><filter id="cg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M104 500.3H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 381.2H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 262.2H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 143.1H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 24.0H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104.0 24V540" stroke="#F3EFE7" stroke-opacity="0.06" stroke-width="1"/>
+<path d="M338.0 24V540" stroke="#F3EFE7" stroke-opacity="0.06" stroke-width="1"/>
+<path d="M572.0 24V540" stroke="#F3EFE7" stroke-opacity="0.06" stroke-width="1"/>
+<path d="M806.0 24V540" stroke="#F3EFE7" stroke-opacity="0.06" stroke-width="1"/>
+<path d="M1040.0 24V540" stroke="#F3EFE7" stroke-opacity="0.06" stroke-width="1"/>
+<path d="M104 24V540H1040" fill="none" stroke="#F3EFE7" stroke-opacity="0.35" stroke-width="2"/>
+<path d="M197.6 500.1L894.9 113.7L894.9 540L197.6 540Z" fill="url(#ca)" class="a-fade" style="--i:4"/>
+<path d="M197.6 500.1L894.9 113.7" fill="none" stroke="#FF5B1F" stroke-width="5" stroke-linecap="round" filter="url(#cg)" pathLength="100" class="draw" style="--i:1"/>
+<path d="M894.9 113.7L1040.0 33.4" fill="none" stroke="#FF8A55" stroke-width="3" stroke-dasharray="10 12" class="a-fade" style="--i:14"/>
+<path d="M894.9 24V540" stroke="#F3EFE7" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 8" class="a-fade" style="--i:12"/>
+<circle cx="232.7" cy="513.3" r="9" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:5"/>
+<circle cx="590.7" cy="282.1" r="9" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:8"/>
+<circle cx="721.8" cy="209.7" r="9" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:11"/>
+<circle cx="1040.0" cy="51.7" r="10" fill="none" stroke="#FF8A55" stroke-width="3" class="a-fade" style="--i:15"/>
+</svg>
+<p class="lbl" style="left:0px;top:485px;width:92px;text-align:right">10¹⁸</p>
+<p class="lbl" style="left:0px;top:366px;width:92px;text-align:right">10²¹</p>
+<p class="lbl" style="left:0px;top:247px;width:92px;text-align:right">10²⁴</p>
+<p class="lbl" style="left:0px;top:128px;width:92px;text-align:right">10²⁷</p>
+<p class="lbl" style="left:0px;top:9px;width:92px;text-align:right">10³⁰</p>
+<p class="lbl" style="left:54px;top:556px;width:100px;text-align:center">2010</p>
+<p class="lbl" style="left:288px;top:556px;width:100px;text-align:center">2015</p>
+<p class="lbl" style="left:522px;top:556px;width:100px;text-align:center">2020</p>
+<p class="lbl" style="left:756px;top:556px;width:100px;text-align:center">2025</p>
+<p class="lbl" style="left:990px;top:556px;width:100px;text-align:center">2030</p>
+<p class="lbl" style="left:120px;top:30px;width:420px">FLOP на обучение, лог. шкала</p>
+<p class="lbl lbl-hi a-fade" style="left:250px;top:501px;width:260px;--i:5">AlexNet · 5·10¹⁷</p>
+<p class="lbl lbl-hi a-fade" style="left:608px;top:290px;width:260px;--i:8">GPT-3 · 3·10²³</p>
+<p class="lbl lbl-hi a-fade" style="left:739px;top:217px;width:260px;--i:11">GPT-4 · 2·10²⁵</p>
+<p class="lbl a-fade" style="left:742px;top:30px;width:140px;text-align:right;--i:12">сейчас</p>
+<p class="lbl lbl-fire a-fade" style="left:906px;top:135px;width:150px;--i:15">2·10²⁹?</p>
+</div>
+<div class="side">
+<div class="stat a-rise" style="--i:3"><p class="num-xl fire hot">×4–5</p><p class="body">в год растут вычисления на обучение передовых моделей (2010–2024)</p></div>
+<div class="stat a-rise" style="--i:4"><p class="num-l">×4·10⁷</p><p class="body">от AlexNet (2012) до GPT-4 (2023) — примерно в 40 миллионов раз</p></div>
+<div class="stat a-rise" style="--i:5"><p class="num-l">2·10²⁹</p><p class="body">FLOP — обучение, которое, по оценке Epoch AI, будет осуществимо к 2030 году</p></div>
+</div>
+</div>
+<p class="src">Epoch AI (2024): тренд, оценки и предел к 2030 году · Brown et al. (2020): GPT-3</p>
+</section>
+
+<section id="horizon" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Кривая</p>
+<h2 class="h2 a-rise">Горизонт автономных задач</h2>
+<div class="duo">
+<div class="chart a-fade" style="width:1060px;height:600px">
+<svg width="1060" height="600" viewBox="0 0 1060 600" aria-label="График METR: длина задач, которые ИИ-агенты выполняют с успехом 50%, выросла с секунд у GPT-2 (2019) до 16+ часов у Claude Mythos Preview (2026); продолжение тренда доходит до рабочего года к концу 2028">
+<defs><linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5B1F" stop-opacity="0.30"/><stop offset="1" stop-color="#FF5B1F" stop-opacity="0"/></linearGradient><filter id="hg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M104 540.0H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 408.9H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 277.8H1040" stroke="#F3EFE7" stroke-opacity="0.09" stroke-width="1"/>
+<path d="M104 211.3H1040" stroke="#F3EFE7" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 7"/>
+<path d="M104 159.8H1040" stroke="#F3EFE7" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 7"/>
+<path d="M104 114.0H1040" stroke="#F3EFE7" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 7"/>
+<path d="M104 34.5H1040" stroke="#F3EFE7" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 7"/>
+<path d="M104 24V540H1040" fill="none" stroke="#F3EFE7" stroke-opacity="0.35" stroke-width="2"/>
+<path d="M115.2 502.5L236.0 471.0L403.5 425.3L497.1 364.7L679.6 277.6L721.8 238.8L768.6 198.4L784.5 189.1L784.5 540L115.2 540Z" fill="url(#ha)" class="a-fade" style="--i:4"/>
+<path d="M115.2 502.5L236.0 471.0L403.5 425.3L497.1 364.7L679.6 277.6L721.8 238.8L768.6 198.4L784.5 189.1" fill="none" stroke="#FF5B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" filter="url(#hg)" pathLength="100" class="draw" style="--i:1"/>
+<path d="M784.5 189.1L1014.9 34.5" fill="none" stroke="#FF8A55" stroke-width="3" stroke-dasharray="10 12" class="a-fade" style="--i:14"/>
+<path d="M843.4 24V540" stroke="#F3EFE7" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 8" class="a-fade" style="--i:12"/>
+<circle cx="843.4" cy="149.5" r="9" fill="none" stroke="#FF8A55" stroke-width="3" class="a-fade" style="--i:15"/>
+<circle cx="115.2" cy="502.5" r="8" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:3"/>
+<circle cx="236.0" cy="471.0" r="6" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:4"/>
+<circle cx="403.5" cy="425.3" r="6" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:5"/>
+<circle cx="497.1" cy="364.7" r="8" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:6"/>
+<circle cx="679.6" cy="277.6" r="8" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:7"/>
+<circle cx="721.8" cy="238.8" r="8" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:8"/>
+<circle cx="768.6" cy="198.4" r="6" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:9"/>
+<circle cx="784.5" cy="189.1" r="8" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="4" class="a-fade" style="--i:10"/>
+</svg>
+<p class="lbl" style="left:0px;top:525px;width:92px;text-align:right">1 с</p>
+<p class="lbl" style="left:0px;top:393px;width:92px;text-align:right">1 мин</p>
+<p class="lbl" style="left:0px;top:262px;width:92px;text-align:right">1 ч</p>
+<p class="lbl" style="left:0px;top:196px;width:92px;text-align:right">1 день</p>
+<p class="lbl" style="left:0px;top:144px;width:92px;text-align:right">1 нед.</p>
+<p class="lbl" style="left:0px;top:99px;width:92px;text-align:right">1 мес.</p>
+<p class="lbl" style="left:0px;top:19px;width:92px;text-align:right">1 год</p>
+<p class="lbl" style="left:54px;top:556px;width:100px;text-align:center">2019</p>
+<p class="lbl" style="left:241px;top:556px;width:100px;text-align:center">2021</p>
+<p class="lbl" style="left:428px;top:556px;width:100px;text-align:center">2023</p>
+<p class="lbl" style="left:615px;top:556px;width:100px;text-align:center">2025</p>
+<p class="lbl" style="left:802px;top:556px;width:100px;text-align:center">2027</p>
+<p class="lbl" style="left:990px;top:556px;width:100px;text-align:center">2029</p>
+<p class="lbl lbl-hi a-fade" style="left:129px;top:508px;width:200px;--i:3">GPT-2 · 3 с</p>
+<p class="lbl lbl-hi a-fade" style="left:513px;top:372px;width:240px;--i:6">GPT-4 · 4 мин</p>
+<p class="lbl lbl-hi a-fade" style="left:695px;top:285px;width:340px;--i:7">Claude 3.7 Sonnet · 1 ч</p>
+<p class="lbl lbl-hi a-fade" style="left:507px;top:194px;width:200px;text-align:right;--i:8">GPT-5 · 3,4 ч</p>
+<p class="lbl lbl-fire a-fade" style="left:328px;top:143px;width:440px;text-align:right;--i:10">Claude Mythos Preview · 16+ ч</p>
+<p class="lbl a-fade" style="left:501px;top:30px;width:330px;text-align:right;--i:12">сейчас, по тренду ≈ 55 ч</p>
+</div>
+<div class="side">
+<div class="stat a-rise" style="--i:3"><p class="num-xl fire hot">×2</p><p class="body">каждые ~4 месяца с 2023 года удваивается длина задач, которые ИИ-агент доводит до конца (раньше — каждые ~6 месяцев)</p></div>
+<div class="stat a-rise" style="--i:4"><p class="num-l">16+ ч</p><p class="body">Claude Mythos Preview, апрель 2026: больше двух рабочих дней специалиста</p></div>
+<div class="stat a-rise" style="--i:5"><p class="num-l">≈2028</p><p class="body">рабочий год (~2000 часов) — если тренд не сломается</p></div>
+</div>
+</div>
+<p class="src">METR, Time Horizon 1.1 (2026): длина задачи для человека при 50% успеха ИИ; у верхних точек — широкие интервалы</p>
+</section>
+
+<section id="stack" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Кривая</p>
+<h2 class="h2 a-rise">Множители прогресса</h2>
+<div class="eq">
+<div class="card a-rise" style="--i:1"><p class="num-xl fire">×4–5</p><h3 class="card-t">Вычисления</h3><p class="body">в год: больше чипов, денег и дата-центров под одно обучение</p></div>
+<p class="op a-fade" style="--i:2">×</p>
+<div class="card a-rise" style="--i:3"><p class="num-xl ion">×2,8</p><h3 class="card-t">Алгоритмы</h3><p class="body">в год: тот же результат требует вдвое меньше вычислений каждые ~8 месяцев</p></div>
+<p class="op a-fade" style="--i:4">=</p>
+<div class="card card-hot a-bloom" style="--i:5"><p class="num-xl hot">≈×12</p><h3 class="card-t">Эффективные вычисления</h3><p class="body">в год. При таком темпе за пять лет — примерно ×250 000</p></div>
+</div>
+<div class="strip a-rise" style="--i:7"><p class="num-l fire">÷10</p><p class="lead strip-t">в год дешевеет ответ модели одного и того же уровня: тот же интеллект ежегодно стоит на порядок меньше</p></div>
+<p class="src">Epoch AI (2024): рост вычислений и алгоритмический прогресс · a16z, «LLMflation» (2024)</p>
+</section>
+
+<section id="bench" class="content" data-transition="fade">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Кривая</p>
+<h2 class="h2 a-rise">Сгорание бенчмарков</h2>
+<div class="bt">
+<div class="bt-head"><p class="bt-h bt-h-name">Тест</p><p class="bt-h bt-h-v">Было</p><p class="bt-h bt-h-v">Стало</p><p class="bt-h bt-h-bar">Доля решённого</p></div>
+<div class="bt-row a-rise" style="--i:1"><div class="bt-name"><p class="bt-t">SWE-bench Verified</p><p class="body">реальные задачи из репозиториев GitHub</p></div><div class="bt-v"><p class="bt-num ion">33%</p><p class="bt-d">авг 2024</p></div><div class="bt-v"><p class="bt-num fire">81%</p><p class="bt-d">ноя 2025</p></div><div class="trk"><div class="bar-a a-wipe" style="width:421px;--i:4"></div><div class="bar-b a-wipe" style="width:172px;--i:1"></div></div></div>
+<div class="bt-row a-rise" style="--i:2"><div class="bt-name"><p class="bt-t">GPQA Diamond</p><p class="body">вопросы уровня PhD по физике, химии, биологии</p></div><div class="bt-v"><p class="bt-num ion">≈39%</p><p class="bt-d">2023</p></div><div class="bt-v"><p class="bt-num fire">92%</p><p class="bt-d">ноя 2025</p></div><div class="trk"><div class="bar-a a-wipe" style="width:478px;--i:5"></div><div class="bar-b a-wipe" style="width:203px;--i:2"></div></div></div>
+<div class="bt-row a-rise" style="--i:3"><div class="bt-name"><p class="bt-t">ARC-AGI-1</p><p class="body">абстрактные головоломки на обобщение</p></div><div class="bt-v"><p class="bt-num ion">5%</p><p class="bt-d">2024</p></div><div class="bt-v"><p class="bt-num fire">87,5%</p><p class="bt-d">дек 2024</p></div><div class="trk"><div class="bar-a a-wipe" style="width:455px;--i:6"></div><div class="bar-b a-wipe" style="width:26px;--i:3"></div></div></div>
+<div class="bt-row a-rise" style="--i:4"><div class="bt-name"><p class="bt-t">FrontierMath</p><p class="body">исследовательская математика</p></div><div class="bt-v"><p class="bt-num ion">&lt;2%</p><p class="bt-d">ноя 2024</p></div><div class="bt-v"><p class="bt-num fire">≈25%</p><p class="bt-d">дек 2024</p></div><div class="trk"><div class="bar-a a-wipe" style="width:130px;--i:7"></div><div class="bar-b a-wipe" style="width:10px;--i:4"></div></div></div>
+<div class="bt-row a-rise" style="--i:5"><div class="bt-name"><p class="bt-t">IMO</p><p class="body">Международная математическая олимпиада</p></div><div class="bt-v"><p class="bt-num ion">28/42</p><p class="bt-d">2024 · серебро</p></div><div class="bt-v"><p class="bt-num fire">35/42</p><p class="bt-d">2025 · золото</p></div><div class="trk"><div class="bar-a a-wipe" style="width:433px;--i:8"></div><div class="bar-b a-wipe" style="width:347px;--i:5"></div></div></div>
+</div>
+<p class="src">Данные разработчиков и бенчмарков: OpenAI, Anthropic, Google DeepMind, ARC Prize, Epoch AI</p>
+</section>
+
+<section id="survey" class="accent" data-transition="fade">
+<p class="eyebrow eyebrow-ink a-fade" style="--i:0">Опрос 2 778 исследователей ИИ</p>
+<div class="big-row"><p class="giant-ink a-bloom" style="--i:1">−</p><p class="giant-ink n">13</p><p class="disp-ink a-fade" style="--i:3">лет</p></div>
+<p class="lead-ink a-rise" style="--i:4">На столько за один год сдвинулась оценка: 50% шанс, что машины без помощи людей превзойдут нас в любой задаче, эксперты теперь видят к 2047 году, а не к 2060-му.</p>
+<div class="tl a-rise" style="--i:6"><div class="tl-line"></div><p class="tl-y" style="left:-50px">2040</p><p class="tl-y" style="left:470px">2050</p><p class="tl-y" style="left:990px">2060</p><div class="tl-m tl-m-old" style="left:1024px"></div><div class="tl-m tl-m-new" style="left:348px"></div><p class="tl-lab" style="left:214px">2047 · опрос 2023</p><p class="tl-lab tl-lab-old" style="left:890px">2060 · опрос 2022</p><svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1" aria-hidden="true"><line x1="1014.0" y1="66.0" x2="412.0" y2="66.0" stroke="#07070D" stroke-width="4"/><path d="M394.0 66.0L412.0 55.2L412.0 76.8Z" fill="#07070D"/></svg></div>
+<p class="src src-ink">AI Impacts, «Thousands of AI Authors on the Future of AI» (2024): опросы 2022 и 2023 гг.</p>
+</section>
+
+<section id="act2" class="act" data-transition="magic">
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,last=0,P=[],NR=14;
+function sp(p,init){p.r=init?rnd(12,560):rnd(470,600);p.a=Math.random()*6.2832;p.s=rnd(0.7,1.3);}
+window.onfit=function(){P=[];for(var i=0;i &lt; 760;i++){var p={};sp(p,true);P.push(p);}};
+function mix(k){
+  var r,gg,b;
+  if(k &gt; 0.55){var u=(k-0.55)/0.45;r=255;gg=Math.round(91+120*u);b=Math.round(31+150*u);}
+  else{var v=k/0.55;r=Math.round(122+133*v);gg=Math.round(92-1*v);b=Math.round(255-224*v);}
+  return r+&quot;,&quot;+gg+&quot;,&quot;+b;
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0){T0=t;last=t;}
+  var dt=Math.min(0.05,(t-last)/1000);last=t;
+  var el=(t-T0)/1000,X=W*0.69,Y=H*0.5,sc=Math.min(W,H)/1080,i;
+  g.globalCompositeOperation=&quot;source-over&quot;;
+  g.fillStyle=&quot;rgba(7,7,13,0.3)&quot;;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  for(i=0;i &lt; NR;i++){
+    var r=28*Math.pow(1.235,i)*sc,w=0.085*Math.pow(1.34,NR-1-i);
+    var segs=5+i*2,ang=el*w,k=1-i/(NR-1);
+    g.strokeStyle=&quot;rgba(&quot;+mix(k)+&quot;,&quot;+(0.22+0.6*k).toFixed(3)+&quot;)&quot;;
+    g.lineWidth=1.2+2.4*k;
+    g.beginPath();
+    for(var s=0;s &lt; segs;s++){
+      var a0=ang+s*6.2832/segs;
+      g.moveTo(X+Math.cos(a0)*r,Y+Math.sin(a0)*r);
+      g.arc(X,Y,r,a0,a0+6.2832/segs*0.56);
+    }
+    g.stroke();
+  }
+  var b3=[new Path2D(),new Path2D(),new Path2D()];
+  for(i=0;i &lt; P.length;i++){
+    var p=P[i];
+    var ox=X+Math.cos(p.a)*p.r*sc,oy=Y+Math.sin(p.a)*p.r*sc;
+    p.r-=(16+3200/(p.r+30))*0.22*p.s*dt;
+    p.a+=1.25*Math.pow(200/(p.r+20),1.15)*p.s*dt;
+    if(p.r &lt; 8){sp(p,false);continue;}
+    var nx=X+Math.cos(p.a)*p.r*sc,ny=Y+Math.sin(p.a)*p.r*sc;
+    var bi=p.r &lt; 120?0:(p.r &lt; 300?1:2);
+    b3[bi].moveTo(ox,oy);b3[bi].lineTo(nx,ny);
+  }
+  g.lineWidth=1.6;g.strokeStyle=&quot;rgba(255,236,220,0.85)&quot;;g.stroke(b3[0]);
+  g.lineWidth=1.2;g.strokeStyle=&quot;rgba(255,120,60,0.6)&quot;;g.stroke(b3[1]);
+  g.lineWidth=1;g.strokeStyle=&quot;rgba(130,110,255,0.45)&quot;;g.stroke(b3[2]);
+  var gr=g.createRadialGradient(X,Y,0,X,Y,120*sc);
+  gr.addColorStop(0,&quot;rgba(255,248,240,0.95)&quot;);gr.addColorStop(0.25,&quot;rgba(255,120,60,0.4)&quot;);gr.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.fillStyle=gr;g.beginPath();g.arc(X,Y,120*sc,0,6.2832);g.fill();
+  g.globalCompositeOperation=&quot;source-over&quot;;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="scrim"></div>
+<p class="act-eyebrow a-fade" style="--i:0;top:400px">Акт II</p>
+<p id="mm-a2" class="act-title a-bloom" style="--i:1;top:444px">Петля</p>
+<p class="act-sub a-rise" style="--i:3;top:613px">Что происходит, когда ИИ начинает улучшать ИИ</p>
+</section>
+
+<section id="loop" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p id="mm-a2" class="kicker">Петля</p>
+<svg class="ring a-fade" style="left:1056px;top:272px;--i:1" width="588" height="588" viewBox="0 0 588 588" aria-label="Кольцевая схема рекурсивного самоулучшения">
+<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5B1F"/><stop offset="1" stop-color="#7A5CFF"/></linearGradient></defs>
+<circle cx="294" cy="294" r="270" fill="none" stroke="url(#rg)" stroke-width="3" stroke-opacity="0.8"/>
+<circle cx="294" cy="294" r="200" fill="none" stroke="#F3EFE7" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="2 10"/>
+<path d="M494.8 113.0L470.8 103.1L484.9 88.9Z" fill="#FF8A55"/>
+<path d="M475.0 494.8L484.9 470.8L499.1 484.9Z" fill="#FF8A55"/>
+<path d="M93.2 475.0L117.2 484.9L103.1 499.1Z" fill="#FF8A55"/>
+<path d="M113.0 93.2L103.1 117.2L88.9 103.1Z" fill="#FF8A55"/>
+</svg>
+<div class="rot orbit" style="left:1080px;top:296px;animation-delay:0ms"><div class="rot-dot" style="opacity:1"></div></div>
+<div class="rot orbit" style="left:1080px;top:296px;animation-delay:-90ms"><div class="rot-dot" style="opacity:0.55"></div></div>
+<div class="rot orbit" style="left:1080px;top:296px;animation-delay:-180ms"><div class="rot-dot" style="opacity:0.3"></div></div>
+<div class="node a-rise" style="left:1200px;top:212px;--i:2"><p class="node-n">01</p><p class="node-t">ИИ-учёный</p><p class="node-d">пишет код и ставит эксперименты</p></div>
+<div class="node a-rise" style="left:1470px;top:482px;--i:3"><p class="node-n">02</p><p class="node-t">Быстрее</p><p class="node-d">больше экспериментов в сутки</p></div>
+<div class="node a-rise" style="left:1200px;top:752px;--i:4"><p class="node-n">03</p><p class="node-t">Лучше</p><p class="node-d">алгоритмы, чипы, данные</p></div>
+<div class="node a-rise" style="left:930px;top:482px;--i:5"><p class="node-n">04</p><p class="node-t">Умнее</p><p class="node-d">следующая модель сильнее</p></div>
+<p class="ring-c a-fade" style="--i:6;left:1250px;top:520px">каждый<br>виток<br>короче</p>
+<div class="lcol">
+<h2 class="h2 a-rise">Рекурсивное самоулучшение</h2>
+<p class="lead a-rise" style="--i:1">Когда ИИ выполняет работу исследователя ИИ, каждое улучшение ускоряет следующее. Это механизм Гуда — теперь с конкретными деталями: код, эксперименты, чипы.</p>
+<div class="qcard a-rise" style="--i:2"><p class="qcard-l">Главный вопрос</p><p class="body">Что закончится раньше — идеи или вычисления для экспериментов? В сценарии AI 2027 ускорение упирается именно в вычисления.</p></div>
+</div>
+</section>
+
+<section id="math" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Петля</p>
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:940px;top:196px;width:852px;height:724px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,tb=-1,lastC=-1;
+var F=[
+  {f:function(x){return 1+4*x;},c:&quot;140,135,156&quot;,name:&quot;линейный рост&quot;,w:3},
+  {f:function(x){return Math.exp(2*x);},c:&quot;76,195,255&quot;,name:&quot;экспонента&quot;,w:3.5},
+  {f:function(x){return 1/(1-x/0.8);},c:&quot;255,91,31&quot;,name:&quot;гипербола&quot;,w:5}
+];
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0)T0=t;
+  var el=(t-T0)/1000,CY=10.5,ph=el%CY,cyc=Math.floor(el/CY);
+  if(cyc!==lastC){lastC=cyc;tb=-1;}
+  var tau=Math.min(1,ph/6.2);
+  var fade=ph &gt; 9.3?Math.max(0,1-(ph-9.3)/1.0):Math.min(1,ph/0.4);
+  g.clearRect(0,0,W,H);g.globalAlpha=fade;
+  var L=64,R=W-215,T=56,B=H-78,i;
+  function px(x){return L+(R-L)*x;}
+  function py(v){return B-(B-T)*(v-1)/11;}
+  g.strokeStyle=&quot;rgba(243,239,231,0.08)&quot;;g.lineWidth=1;g.beginPath();
+  for(i=1;i &lt;= 5;i++){var yy=B-(B-T)*i/5;g.moveTo(L,yy);g.lineTo(R,yy);}
+  for(i=1;i &lt;= 5;i++){var xx=L+(R-L)*i/5;g.moveTo(xx,T);g.lineTo(xx,B);}
+  g.stroke();
+  g.strokeStyle=&quot;rgba(243,239,231,0.38)&quot;;g.lineWidth=2;g.beginPath();g.moveTo(L,T-16);g.lineTo(L,B);g.lineTo(R,B);g.stroke();
+  g.fillStyle=&quot;rgba(189,184,204,0.95)&quot;;g.font=&quot;500 24px &quot;+FONT;g.textAlign=&quot;right&quot;;
+  g.fillText(&quot;время →&quot;,W-20,B+46);
+  g.save();g.translate(L-22,T-10);g.rotate(-Math.PI/2);g.fillText(&quot;способности →&quot;,0,0);g.restore();
+  var hitT=0.8*(11/12);
+  if(tau &gt;= hitT){
+    if(tb &lt; 0)tb=el;
+    var ax=px(0.8);
+    g.save();g.setLineDash([10,10]);g.strokeStyle=&quot;rgba(255,138,85,0.8)&quot;;g.lineWidth=2;g.beginPath();g.moveTo(ax,T-30);g.lineTo(ax,B);g.stroke();g.restore();
+    g.fillStyle=&quot;#FF8A55&quot;;g.font=&quot;700 28px &quot;+FONT;g.textAlign=&quot;center&quot;;g.fillText(&quot;t*&quot;,ax,B+46);
+    var age=el-tb,bl=Math.exp(-age*1.4);
+    var gr=g.createRadialGradient(px(hitT),T,0,px(hitT),T,300);
+    gr.addColorStop(0,&quot;rgba(255,200,160,&quot;+(0.7*bl).toFixed(3)+&quot;)&quot;);gr.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+    g.globalCompositeOperation=&quot;lighter&quot;;g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalCompositeOperation=&quot;source-over&quot;;
+  }
+  g.save();g.beginPath();g.rect(L,T-40,R-L+10,B-T+40);g.clip();
+  for(var k=0;k &lt; 3;k++){
+    var c=F[k],path=new Path2D(),n=220,end=tau,hx=0,hy=0;
+    for(i=0;i &lt;= n;i++){
+      var x=end*i/n,v=c.f(x);
+      if(k===2){if(x &gt;= 0.799)v=60;}
+      var yy2=py(Math.min(v,14));
+      if(i===0)path.moveTo(px(x),yy2);else path.lineTo(px(x),yy2);
+      hx=px(x);hy=yy2;
+    }
+    g.save();g.shadowColor=&quot;rgba(&quot;+c.c+&quot;,0.9)&quot;;g.shadowBlur=k===2?26:12;g.strokeStyle=&quot;rgb(&quot;+c.c+&quot;)&quot;;g.lineWidth=c.w;g.stroke(path);g.restore();
+    if(hy &gt; T-20){g.fillStyle=&quot;rgb(&quot;+c.c+&quot;)&quot;;g.beginPath();g.arc(hx,hy,7,0,6.2832);g.fill();}
+  }
+  g.restore();
+  g.font=&quot;600 26px &quot;+FONT;
+  var a1=Math.min(1,Math.max(0,(tau-0.55)/0.2));
+  if(a1 &gt; 0){
+    g.globalAlpha=fade*a1;
+    g.textAlign=&quot;left&quot;;
+    g.fillStyle=&quot;rgb(189,184,204)&quot;;g.fillText(F[0].name,px(tau)+16,py(F[0].f(tau))+9);
+    g.fillStyle=&quot;rgb(76,195,255)&quot;;g.fillText(F[1].name,px(tau)+16,py(F[1].f(tau))+9);
+    g.globalAlpha=fade;
+  }
+  if(tau &gt;= hitT){
+    g.textAlign=&quot;left&quot;;g.fillStyle=&quot;rgb(255,138,85)&quot;;
+    g.fillText(F[2].name+&quot; → ∞&quot;,px(0.8)+16,T+18);
+  }
+  g.globalAlpha=1;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="lcol" style="width:760px">
+<h2 class="h2 a-rise">Математика взрыва</h2>
+<div class="fxs"><div class="fx a-rise" style="--i:1"><p class="fx-l" style="color:#8C879C">линейно</p><p class="fx-f">dI/dt = k</p></div><div class="fx a-rise" style="--i:2"><p class="fx-l ion">экспонента</p><p class="fx-f">dI/dt = k · I</p></div><div class="fx a-rise" style="--i:3"><p class="fx-l fire">гипербола</p><p class="fx-f">dI/dt = k · I²</p></div></div>
+<p class="fx-sol a-rise" style="--i:4">I(t) = I₀ / (1 − k·I₀·t)<br>→ ∞ при t* = 1 / (k·I₀)</p>
+<p class="lead a-rise" style="--i:5">Если система улучшает себя сверхпропорционально, рост уходит в бесконечность за конечное время. Остановить его могут только физические пределы.</p>
+</div>
+</section>
+
+<section id="multiplier" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Петля</p>
+<h2 class="h2 a-rise">Множитель скорости исследований</h2>
+<div class="duo">
+<div class="mchart a-fade" style="--i:1">
+<div class="mgrid" style="top:0px"></div><div class="mgrid" style="top:220px"></div>
+<p class="lbl" style="left:0px;top:-15px;width:80px;text-align:right">×100</p><p class="lbl" style="left:0px;top:205px;width:80px;text-align:right">×10</p><p class="lbl" style="left:0px;top:425px;width:80px;text-align:right">×1</p>
+<div class="mtrack" style="height:440px"><div class="mcol"><p class="mval a-fade" style="--i:4">×1,5</p><div class="mbar a-grow" style="height:39px;--i:0"></div></div><div class="mcol"><p class="mval a-fade" style="--i:5">×3</p><div class="mbar a-grow" style="height:105px;--i:1"></div></div><div class="mcol"><p class="mval a-fade" style="--i:6">×4</p><div class="mbar a-grow" style="height:132px;--i:2"></div></div><div class="mcol"><p class="mval a-fade" style="--i:7">×10</p><div class="mbar a-grow" style="height:220px;--i:3"></div></div><div class="mcol"><p class="mval a-fade fire" style="--i:8">×50</p><div class="mbar mbar-hot a-grow" style="height:374px;--i:4"></div></div></div>
+<div class="mlabels"><div class="mlab"><p class="mlab-d">нач. 2026</p><p class="mlab-n">Agent-1</p></div><div class="mlab"><p class="mlab-d">янв 2027</p><p class="mlab-n">Agent-2</p></div><div class="mlab"><p class="mlab-d">мар 2027</p><p class="mlab-n">Agent-3</p></div><div class="mlab"><p class="mlab-d">июн 2027</p><p class="mlab-n">—</p></div><div class="mlab"><p class="mlab-d">сен 2027</p><p class="mlab-n">Agent-4</p></div></div>
+</div>
+<div class="side">
+<div class="stat a-rise" style="--i:4"><p class="mq">«…годовой объём алгоритмического прогресса — каждую неделю»</p><p class="body">сентябрь 2027 в сценарии: исследования ведёт Agent-4</p></div>
+<div class="stat a-rise" style="--i:5"><p class="num-l">300 000</p><p class="body">копий Agent-4, каждая думает примерно в 50 раз быстрее человека</p></div>
+<div class="stat a-rise" style="--i:6"><p class="body dim">Это сценарий, а не прогноз. 2027 был для авторов самым вероятным годом; их медианные оценки позже.</p></div>
+</div>
+</div>
+<p class="src">Сценарий AI 2027: Кокотайло, Александер, Ларсен, Лифланд, Дин (2025) · ai-2027.com</p>
+</section>
+
+<section id="copies" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Петля</p>
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:960px;top:196px;width:832px;height:724px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,cells=[],order=[],cols=0,rows=0,pitch=18,sz=12,top0=236,lastC=-1;
+window.onfit=function(){
+  cols=Math.floor((W+pitch-sz)/pitch);rows=Math.floor((H-top0+pitch-sz)/pitch);
+  var n=Math.max(0,cols*rows),i;cells=[];order=[];
+  for(i=0;i &lt; n;i++){cells.push({lit:-1,ph:Math.random()*6.2832,hot:Math.random() &gt; 0.84});order.push(i);}
+  for(i=n-1;i &gt; 0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=order[i];order[i]=order[j];order[j]=tmp;}
+};
+function fmt(n){var s=String(n),o=&quot;&quot;;while(s.length &gt; 3){o=&quot; &quot;+s.slice(-3)+o;s=s.slice(0,-3);}return s+o;}
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0)T0=t;
+  var el=(t-T0)/1000,CY=17,ph=el%CY,cyc=Math.floor(el/CY),i;
+  if(cyc!==lastC){lastC=cyc;for(i=0;i &lt; cells.length;i++)cells[i].lit=-1;}
+  var tau=Math.min(1,ph/6.5);tau=tau*tau*(3-2*tau);
+  var fade=ph &gt; 15.8?Math.max(0,1-(ph-15.8)/1.2):1;
+  var lit=Math.floor(tau*cells.length);
+  for(i=0;i &lt; lit;i++){var cc=cells[order[i]];if(cc.lit &lt; 0)cc.lit=el;}
+  g.clearRect(0,0,W,H);g.globalAlpha=fade;
+  var val=Math.round(Math.pow(10,6*tau));
+  g.textAlign=&quot;left&quot;;g.fillStyle=&quot;#F3EFE7&quot;;g.font=&quot;800 112px &quot;+FONT;
+  g.fillText(fmt(val),0,112);
+  g.fillStyle=&quot;#BDB8CC&quot;;g.font=&quot;500 30px &quot;+FONT;
+  g.fillText(&quot;копий одной модели работают параллельно&quot;,2,170);
+  var dim=new Path2D(),A=[],Bk=[],LV=6,q;
+  for(q=0;q &lt; LV;q++){A.push(new Path2D());Bk.push(new Path2D());}
+  for(var r=0;r &lt; rows;r++)for(var c=0;c &lt; cols;c++){
+    var id=r*cols+c,ce=cells[id],x=c*pitch,y=top0+r*pitch;
+    if(ce.lit &lt; 0){dim.rect(x,y,sz,sz);continue;}
+    var age=el-ce.lit,fl=Math.max(0,1-age*2.2);
+    var br=0.55+0.22*Math.sin(el*1.2+ce.ph)+0.45*fl;
+    var lv=Math.max(0,Math.min(LV-1,Math.floor(br*LV)));
+    (ce.hot?A:Bk)[lv].rect(x,y,sz,sz);
+  }
+  g.fillStyle=&quot;rgba(243,239,231,0.06)&quot;;g.fill(dim);
+  for(q=0;q &lt; LV;q++){
+    var al=(0.3+0.7*(q+1)/LV).toFixed(3);
+    g.fillStyle=&quot;rgba(255,91,31,&quot;+al+&quot;)&quot;;g.fill(A[q]);
+    g.fillStyle=&quot;rgba(243,239,231,&quot;+(al*0.85).toFixed(3)+&quot;)&quot;;g.fill(Bk[q]);
+  }
+  g.globalAlpha=1;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="lcol" style="width:760px">
+<h2 class="h2 a-rise">Страна гениев в дата-центре</h2>
+<p class="lead lead-hi a-rise" style="--i:1">«Ресурсы, на которых модель обучали, можно перенаправить на запуск миллионов её экземпляров, а воспринимать информацию и действовать она сможет примерно в 10–100 раз быстрее человека.»</p>
+<p class="body a-rise" style="--i:2">Дарио Амодеи, CEO Anthropic · «Machines of Loving Grace», 2024 · пер. с англ.</p>
+<div class="qcard a-rise" style="--i:3"><p class="qcard-l">Сценарий AI 2027 · март 2027</p><p class="body">200 000 копий Agent-3 работают параллельно — как 50 000 лучших программистов, ускоренных в 30 раз.</p></div>
+</div>
+</section>
+
+<section id="speed" class="content" data-transition="fade">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Петля</p>
+<h2 class="h2 a-rise">Скорость мысли</h2>
+<div class="cmpb a-rise" style="--i:1"><div class="cmp-h"><p class="cmp-l">Частота срабатывания</p><p class="cmp-x fire">×10⁷</p></div><div class="cb"><p class="cb-n">Нейрон</p><div class="cb-trk"><div class="cb-bar cb-human"></div></div><p class="cb-v">~200 Гц</p></div><div class="cb"><p class="cb-n">Процессор</p><div class="cb-trk"><div class="cb-bar cb-machine a-wipe" style="--i:3"></div></div><p class="cb-v">~2 ГГц</p></div></div>
+<div class="cmpb a-rise" style="--i:2"><div class="cmp-h"><p class="cmp-l">Скорость сигнала</p><p class="cmp-x fire">×2,5·10⁶</p></div><div class="cb"><p class="cb-n">Аксон</p><div class="cb-trk"><div class="cb-bar cb-human"></div></div><p class="cb-v">~120 м/с</p></div><div class="cb"><p class="cb-n">Свет</p><div class="cb-trk"><div class="cb-bar cb-machine a-wipe" style="--i:4"></div></div><p class="cb-v">~300 000 км/с</p></div></div>
+<div class="tiles">
+<div class="tile a-rise" style="--i:5"><div class="trow"><p class="num-xl fire hot n">53</p><p class="num-l">мин</p></div><p class="body">длится год субъективных размышлений при ускорении ×10 000</p></div>
+<div class="tile a-rise" style="--i:6"><div class="trow"><p class="num-xl fire hot n">32</p><p class="num-l">с</p></div><p class="body">длится тот же год при ускорении ×1 000 000</p></div>
+</div>
+<p class="src">Н. Бостром, «Superintelligence» (2014), гл. 3 · расчёт: 525 600 минут в году ÷ 10 000 ≈ 53</p>
+</section>
+
+<section id="act3" class="act" data-transition="magic">
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,last=0,P=[],S=[],N=1700,BK=10,cols=[];
+for(var b=0;b &lt; BK;b++){var u=b/(BK-1);cols.push(255+&quot;,&quot;+Math.round(80+160*u)+&quot;,&quot;+Math.round(28+190*u));}
+function mk(p){p.k=Math.pow(Math.random(),1.7);p.a=Math.random()*6.2832;p.s=rnd(0.85,1.15);}
+window.onfit=function(){
+  P=[];for(var i=0;i &lt; N;i++){var p={};mk(p);P.push(p);}
+  S=[];for(i=0;i &lt; 320;i++)S.push([Math.random()*W,Math.random()*H,Math.random()*1.4+0.3,Math.random()*6.28]);
+};
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0){T0=t;last=t;}
+  var dt=Math.min(0.05,(t-last)/1000);last=t;
+  var X=W*0.68,Y=H*0.5,R=Math.min(W,H)*0.135,tilt=0.13,i,b;
+  g.globalCompositeOperation=&quot;source-over&quot;;
+  g.fillStyle=&quot;rgba(7,7,13,0.32)&quot;;g.fillRect(0,0,W,H);
+  for(i=0;i &lt; S.length;i++){var s=S[i];g.fillStyle=&quot;rgba(243,239,231,&quot;+(0.22+0.16*Math.sin(t/1700+s[3])).toFixed(3)+&quot;)&quot;;g.fillRect(s[0],s[1],s[2],s[2]);}
+  var back=[],front=[],lens=[];
+  for(b=0;b &lt; BK;b++){back.push(new Path2D());front.push(new Path2D());lens.push(new Path2D());}
+  for(i=0;i &lt; N;i++){
+    var p=P[i],r=R*(1.55+2.75*p.k);
+    var w=1.2*Math.pow(R*1.55/r,1.5)*p.s;
+    var a0=p.a;p.a+=w*dt;
+    var c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(p.a),s1=Math.sin(p.a);
+    var hot=1-p.k,dop=0.5-0.5*c1;
+    var bi=Math.max(0,Math.min(BK-1,Math.round((hot*0.62+dop*0.38)*(BK-1))));
+    if(s1 &lt; 0){
+      back[bi].moveTo(X+c0*r,Y+s0*r*tilt);back[bi].lineTo(X+c1*r,Y+s1*r*tilt);
+      var rho=R*1.07+(r-R*1.55)*0.3;
+      lens[bi].moveTo(X+c0*rho,Y-Math.abs(s0)*rho);lens[bi].lineTo(X+c1*rho,Y-Math.abs(s1)*rho);
+    }else{
+      front[bi].moveTo(X+c0*r,Y+s0*r*tilt);front[bi].lineTo(X+c1*r,Y+s1*r*tilt);
+    }
+  }
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  var halo=g.createRadialGradient(X,Y,R*0.9,X,Y,R*4.2);
+  halo.addColorStop(0,&quot;rgba(255,120,60,0.07)&quot;);halo.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.fillStyle=halo;g.beginPath();g.arc(X,Y,R*4.2,0,6.2832);g.fill();
+  for(b=0;b &lt; BK;b++){g.strokeStyle=&quot;rgba(&quot;+cols[b]+&quot;,&quot;+(0.3+0.6*b/(BK-1)).toFixed(3)+&quot;)&quot;;g.lineWidth=1.1+0.6*b/(BK-1);g.stroke(back[b]);}
+  for(b=0;b &lt; BK;b++){g.strokeStyle=&quot;rgba(&quot;+cols[b]+&quot;,&quot;+(0.2+0.5*b/(BK-1)).toFixed(3)+&quot;)&quot;;g.lineWidth=1;g.stroke(lens[b]);}
+  g.globalCompositeOperation=&quot;source-over&quot;;
+  g.fillStyle=&quot;#000&quot;;g.beginPath();g.arc(X,Y,R,0,6.2832);g.fill();
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  g.save();g.shadowColor=&quot;rgba(255,190,140,0.95)&quot;;g.shadowBlur=26;g.strokeStyle=&quot;rgba(255,218,186,0.9)&quot;;g.lineWidth=2.4;
+  g.beginPath();g.arc(X,Y,R*1.025,0,6.2832);g.stroke();g.restore();
+  for(b=0;b &lt; BK;b++){g.strokeStyle=&quot;rgba(&quot;+cols[b]+&quot;,&quot;+(0.34+0.62*b/(BK-1)).toFixed(3)+&quot;)&quot;;g.lineWidth=1.2+0.8*b/(BK-1);g.stroke(front[b]);}
+  g.globalCompositeOperation=&quot;source-over&quot;;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="scrim"></div>
+<p class="act-eyebrow a-fade" style="--i:0;top:330px">Акт III</p>
+<p id="mm-a3" class="act-title a-bloom" style="--i:1;top:374px">Горизонт<br>событий</p>
+<p class="act-sub a-rise" style="--i:3;top:676px">Что за ним — если отпустить привычные якоря</p>
+</section>
+
+<section id="growth" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p id="mm-a3" class="kicker">Горизонт событий</p>
+<h2 class="h2 a-rise">Время удвоения экономики</h2>
+<p class="lead a-rise" style="--i:1">Каждый прошлый переход сокращал время удвоения мировой экономики в 60–250 раз. Модель Хэнсона для следующего режима даёт недели.</p>
+<div class="g-box">
+<div class="g-row a-rise" style="--i:1"><p class="g-n">Охотники-собиратели</p><div class="g-trk"><div class="g-bar  a-wipe" style="width:827px;--i:2"></div></div><p class="g-v">~224 000 лет</p></div>
+<div class="g-row a-rise" style="--i:2"><p class="g-n">Земледелие</p><div class="g-trk"><div class="g-bar  a-wipe" style="width:558px;--i:3"></div></div><p class="g-v">~909 лет</p></div>
+<div class="g-row a-rise" style="--i:3"><p class="g-n">Индустрия — сегодня</p><div class="g-trk"><div class="g-bar  a-wipe" style="width:357px;--i:4"></div></div><p class="g-v">~15 лет</p></div>
+<div class="g-row a-rise" style="--i:4"><p class="g-n fire">Следующий режим?</p><div class="g-trk"><div class="g-bar g-next a-wipe" style="width:66px;--i:5"></div></div><p class="g-v fire">~2 недели</p></div>
+<div class="g-axis"><p class="lbl" style="left:-48px;top:0px;width:160px;text-align:center">1 нед.</p><p class="lbl" style="left:145px;top:0px;width:160px;text-align:center">1 год</p><p class="lbl" style="left:370px;top:0px;width:160px;text-align:center">100 лет</p><p class="lbl" style="left:595px;top:0px;width:160px;text-align:center">10 000 лет</p><p class="lbl" style="left:820px;top:0px;width:160px;text-align:center">1 млн лет</p></div>
+</div>
+<div class="strip a-rise" style="--i:7"><p class="num-l fire">30%</p><p class="lead strip-t">роста ВВП в год — порог «взрывного роста» у Тома Дэвидсона: мировая экономика удваивалась бы каждые ~2,6 года</p></div>
+<p class="src">Р. Хэнсон, «Long-Term Growth As A Sequence of Exponential Modes» (2000) · Т. Дэвидсон, Open Philanthropy (2021)</p>
+</section>
+
+<section id="century" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Горизонт событий</p>
+<h2 class="h2 a-rise">Сжатый век</h2>
+<div class="cent">
+<div class="c-row a-rise" style="--i:1"><p class="c-l">Без ИИ</p><div class="c-trk"><div class="c-bar c-old"></div></div><p class="c-v">50–100 лет</p></div>
+<div class="c-row a-rise" style="--i:2"><p class="c-l fire">С мощным ИИ</p><div class="c-trk"><div class="c-bar c-new a-wipe" style="--i:4"></div></div><p class="c-v fire">5–10 лет</p></div>
+</div>
+<p class="lead a-rise" style="--i:3">Столько прогресса биологии и медицины Дарио Амодеи предлагает уместить в одно десятилетие. Его список целей:</p>
+<div class="goals"><div class="goal a-rise" style="--i:5"><h3 class="card-t">Инфекции</h3><p class="body">надёжная профилактика и лечение почти всех природных инфекций</p></div><div class="goal a-rise" style="--i:6"><h3 class="card-t">Рак</h3><p class="body">устранение большинства видов рака</p></div><div class="goal a-rise" style="--i:7"><h3 class="card-t">Гены</h3><p class="body">эффективная профилактика и лечение генетических болезней</p></div><div class="goal a-rise" style="--i:8"><h3 class="card-t">Альцгеймер</h3><p class="body">предотвращение болезни</p></div><div class="goal a-rise" style="--i:9"><h3 class="card-t">Жизнь ×2</h3><p class="body">удвоение продолжительности жизни — до ~150 лет</p></div></div>
+<p class="src">Д. Амодеи, «Machines of Loving Grace» (2024): 50–100 лет прогресса биологии — за 5–10 лет</p>
+</section>
+
+<section id="kardashev" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Горизонт событий</p>
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:1000px;top:196px;width:792px;height:724px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,PN=[],N=1400,S=[];
+window.onfit=function(){
+  PN=[];
+  for(var i=0;i &lt; N;i++){
+    var th=Math.acos(rnd(-1,1)),ph=Math.random()*6.2832;
+    var nx=Math.sin(th)*Math.cos(ph),ny=Math.sin(th)*Math.sin(ph),nz=Math.cos(th);
+    var ax=Math.abs(nz) &lt; 0.9?[0,0,1]:[1,0,0];
+    var ux=ny*ax[2]-nz*ax[1],uy=nz*ax[0]-nx*ax[2],uz=nx*ax[1]-ny*ax[0],ul=Math.sqrt(ux*ux+uy*uy+uz*uz);
+    ux/=ul;uy/=ul;uz/=ul;
+    var vx=ny*uz-nz*uy,vy=nz*ux-nx*uz,vz=nx*uy-ny*ux;
+    var r=rnd(1.8,3.0);
+    PN.push({ux:ux,uy:uy,uz:uz,vx:vx,vy:vy,vz:vz,r:r,a:Math.random()*6.2832,w:0.55*Math.pow(1.8/r,1.5)});
+  }
+  S=[];for(i=0;i &lt; 160;i++)S.push([Math.random()*W,Math.random()*H,Math.random()*1.2+0.3]);
+};
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0)T0=t;
+  var el=(t-T0)/1000,CY=18,ph=el%CY,i;
+  var tau=Math.min(1,ph/11);tau=tau*tau*(3-2*tau);
+  var vis=ph &gt; 16.4?Math.max(0,1-(ph-16.4)/1.4):1;
+  var n=Math.floor(N*tau*vis),f=n/N;
+  var X=W*0.5,Y=H*0.45,Rs=Math.min(W,H)*0.095;
+  g.clearRect(0,0,W,H);
+  g.fillStyle=&quot;rgba(243,239,231,0.35)&quot;;
+  for(i=0;i &lt; S.length;i++)g.fillRect(S[i][0],S[i][1],S[i][2],S[i][2]);
+  var ct=Math.cos(0.38),st=Math.sin(0.38);
+  var backP=new Path2D(),frontP=new Path2D(),rimP=new Path2D();
+  for(i=0;i &lt; n;i++){
+    var p=PN[i],a=p.a+p.w*el,ca=Math.cos(a),sa=Math.sin(a);
+    var x=p.r*(ca*p.ux+sa*p.vx),y=p.r*(ca*p.uy+sa*p.vy),z=p.r*(ca*p.uz+sa*p.vz);
+    var y2=y*ct-z*st,z2=y*st+z*ct;
+    var sx=X+x*Rs,sy=Y+y2*Rs,sz=2.2+0.9*(z2+3)/6;
+    if(z2 &lt; 0)backP.rect(sx-sz/2,sy-sz/2,sz,sz);
+    else{frontP.rect(sx-sz/2,sy-sz/2,sz,sz);rimP.rect(sx-sz/2-0.8,sy-sz/2-0.8,sz+1.6,sz+1.6);}
+  }
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  var ir=g.createRadialGradient(X,Y,Rs,X,Y,Rs*4.6);
+  ir.addColorStop(0,&quot;rgba(190,60,30,&quot;+(0.35*f).toFixed(3)+&quot;)&quot;);ir.addColorStop(1,&quot;rgba(190,60,30,0)&quot;);
+  g.fillStyle=ir;g.beginPath();g.arc(X,Y,Rs*4.6,0,6.2832);g.fill();
+  g.fillStyle=&quot;rgba(255,196,140,0.9)&quot;;g.fill(backP);
+  var br=1-0.72*f;
+  var cg=g.createRadialGradient(X,Y,0,X,Y,Rs*3.2);
+  cg.addColorStop(0,&quot;rgba(255,250,235,&quot;+br.toFixed(3)+&quot;)&quot;);cg.addColorStop(0.3,&quot;rgba(255,214,150,&quot;+(0.85*br).toFixed(3)+&quot;)&quot;);
+  cg.addColorStop(0.32,&quot;rgba(255,150,70,&quot;+(0.45*br).toFixed(3)+&quot;)&quot;);cg.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.fillStyle=cg;g.beginPath();g.arc(X,Y,Rs*3.2,0,6.2832);g.fill();
+  g.fillStyle=&quot;rgba(255,140,80,0.22)&quot;;g.fill(rimP);
+  g.globalCompositeOperation=&quot;source-over&quot;;
+  g.fillStyle=&quot;rgba(14,10,18,0.96)&quot;;g.fill(frontP);
+  g.textAlign=&quot;center&quot;;g.font=&quot;600 28px &quot;+FONT;g.fillStyle=&quot;#F3EFE7&quot;;
+  g.fillText(&quot;Рой Дайсона: перехвачено &quot;+Math.round(f*100)+&quot;% света&quot;,X,H-34);
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="lcol" style="width:820px">
+<h2 class="h2 a-rise">Шкала Кардашёва</h2>
+<div class="k-lad">
+<div class="k-row a-rise" style="--i:1"><div class="k-dot"></div><p class="k-t">III</p><p class="k-p">~10³⁷ Вт</p><p class="k-d">вся галактика</p></div>
+<div class="k-row a-rise" style="--i:2"><div class="k-dot"></div><p class="k-t">II</p><p class="k-p">3,8·10²⁶ Вт</p><p class="k-d">вся звезда — рой Дайсона</p></div>
+<div class="k-row a-rise" style="--i:3"><div class="k-dot"></div><p class="k-t">I</p><p class="k-p">~10¹⁶–10¹⁷ Вт</p><p class="k-d">энергия целой планеты</p></div>
+<div class="k-row a-rise" style="--i:4"><div class="k-dot pulse"></div><p class="k-t fire">Мы</p><p class="k-p">~2·10¹³ Вт</p><p class="k-d">K ≈ 0,73 — человечество сегодня</p></div>
+</div>
+<div class="stat a-rise" style="--i:6"><p class="num-l fire">2·10²⁵</p><p class="body">мозгов по 20 Вт можно питать светом одного Солнца — в ~2·10¹⁵ раз больше, чем сейчас живёт людей</p></div>
+</div>
+<p class="src">Н. Кардашёв (1964); шкала К. Сагана: K = (lg P − 6) / 10 · светимость Солнца 3,8·10²⁶ Вт</p>
+</section>
+
+<section id="limits" class="content" data-transition="push">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Горизонт событий</p>
+<h2 class="h2 a-rise">Пределы вычислений</h2>
+<div class="panels">
+<div class="card a-rise" style="--i:1"><p class="qcard-l">Энергия на операцию</p><p class="num-xl ion">~10⁸×</p><p class="body">столько ещё можно экономить: H100 тратит ~7·10⁻¹³ Дж на FLOP, а предел Ландауэра при 300 K — ~3·10⁻²¹ Дж на бит. Сравнение грубое, но порядок честный.</p></div>
+<div class="card card-hot a-bloom" style="--i:2"><p class="qcard-l">Предельный ноутбук · 1 кг</p><p class="num-xl hot">5·10⁵⁰</p><p class="body">операций в секунду допускает физика для килограмма вещества (С. Ллойд, 2000) — ~7·10²⁵ раз больше, чем все мозги человечества вместе.</p></div>
+</div>
+<div class="ruler a-rise" style="--i:4">
+<svg width="1664" height="60" viewBox="0 0 1664 60" aria-label="Логарифмическая шкала операций в секунду от 10 в 15-й до 10 в 51-й степени">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CC3FF"/><stop offset="1" stop-color="#FF5B1F"/></linearGradient></defs>
+<rect x="16" y="26" width="1600" height="8" rx="4" fill="url(#lg)" opacity="0.85"/>
+<rect x="15" y="14" width="2" height="32" fill="#F3EFE7" opacity="0.4"/>
+<rect x="148" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="282" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="415" y="14" width="2" height="32" fill="#F3EFE7" opacity="0.4"/>
+<rect x="548" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="682" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="815" y="14" width="2" height="32" fill="#F3EFE7" opacity="0.4"/>
+<rect x="948" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="1082" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="1215" y="14" width="2" height="32" fill="#F3EFE7" opacity="0.4"/>
+<rect x="1348" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="1482" y="20" width="2" height="20" fill="#F3EFE7" opacity="0.4"/>
+<rect x="1615" y="14" width="2" height="32" fill="#F3EFE7" opacity="0.4"/>
+<circle cx="16" cy="30" r="13" fill="#4CC3FF" stroke="#07070D" stroke-width="4"/>
+<circle cx="456" cy="30" r="13" fill="#F3EFE7" stroke="#07070D" stroke-width="4"/>
+<circle cx="1603" cy="30" r="13" fill="#FF5B1F" stroke="#07070D" stroke-width="4"/>
+</svg>
+<p class="lbl lbl-hi" style="left:0px;top:64px;width:300px">H100 · ~10¹⁵</p><p class="lbl lbl-hi" style="left:226px;top:64px;width:460px;text-align:center">все мозги человечества · ~10²⁵</p><p class="lbl lbl-fire" style="left:1217px;top:64px;width:400px;text-align:right">1 кг на пределе · 5·10⁵⁰</p><p class="lbl" style="left:516px;top:102px;width:600px;text-align:center">операций в секунду, логарифмическая шкала</p></div>
+<p class="src">Landauer (1961) · Lloyd, Nature (2000) · H100: ~10¹⁵ FLOP/с, 700 Вт · мозг ≈ 10¹⁵ FLOP/с (Carlsmith, 2020)</p>
+</section>
+
+<section id="scenario" class="content" data-transition="fade">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Горизонт событий</p>
+<h2 class="h2 a-rise">Сценарий без якорей</h2>
+<p class="warn a-fade" style="--i:1">Спекуляция: тренды выше, продолженные без поправки на скепсис. Не прогноз.</p>
+<div class="eras a-rise" style="--i:2"><div class="era-line"></div>
+<div class="era"><div class="era-dot pulse"></div><p class="era-y">2026</p><p class="era-t">Сейчас</p><p class="body">Агенты держат задачи на 10+ часов; ИИ пишет код для следующего ИИ.</p></div>
+<div class="era fragment"><div class="era-dot"></div><p class="era-y fire">2027–28</p><p class="era-t">ИИ-учёный</p><p class="body">Автоматизированный исследователь: тысячи копий ставят эксперименты круглосуточно.</p></div>
+<div class="era fragment"><div class="era-dot"></div><p class="era-y fire">2028–30</p><p class="era-t">Взрыв</p><p class="body">Годы алгоритмического прогресса — за недели. Появляется сверхинтеллект.</p></div>
+<div class="era fragment"><div class="era-dot"></div><p class="era-y fire">2030-е</p><p class="era-t">Сжатый век</p><p class="body">Лекарства, материалы, энергия; роботы строят заводы роботов; рост ВВП 30%+ в год.</p></div>
+<div class="era fragment"><div class="era-dot"></div><p class="era-y fire">2040+</p><p class="era-t">Звёздный масштаб</p><p class="body">Самовоспроизводящиеся фабрики в космосе, первые элементы роя Дайсона.</p></div>
+</div>
+</section>
+
+<section id="act4" class="act" data-transition="magic">
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,segs=[],lastC=-1,SPEED=240,COL=[&quot;255,91,31&quot;,&quot;243,239,231&quot;,&quot;76,195,255&quot;],DMAX=7;
+function grow(x,y,a,l,t0,d,c){
+  segs.push({x:x,y:y,a:a,l:l,t0:t0,d:d,c:c});
+  if(d &gt;= DMAX)return;
+  var ex=x+Math.cos(a)*l,ey=y+Math.sin(a)*l,nt=t0+l/SPEED,sp=rnd(0.26,0.48);
+  var a1=Math.max(-1.35,Math.min(1.35,a-sp+rnd(-0.08,0.08))),a2=Math.max(-1.35,Math.min(1.35,a+sp+rnd(-0.08,0.08)));
+  grow(ex,ey,a1,l*rnd(0.68,0.8),nt,d+1,c);
+  grow(ex,ey,a2,l*rnd(0.68,0.8),nt,d+1,c);
+}
+function build(){
+  segs=[];SPEED=W*0.13;
+  var X=W*0.6,Y=H*0.5,L0=W*0.08,tr=L0*1.3;
+  segs.push({x:X-tr,y:Y,a:0,l:tr,t0:0,d:0,c:1,trunk:1});
+  var t1=tr/SPEED,A=[-0.66,0,0.66];
+  for(var k=0;k &lt; 3;k++)grow(X,Y,A[k]+rnd(-0.05,0.05),L0*1.05,t1,1,k);
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0)T0=t;
+  var el=(t-T0)/1000,CY=10.5,ph=el%CY,cyc=Math.floor(el/CY),i;
+  if(cyc!==lastC){lastC=cyc;build();}
+  var fade=ph &gt; 9.1?Math.max(0,1-(ph-9.1)/1.2):1;
+  g.clearRect(0,0,W,H);g.globalAlpha=fade;
+  var paths=[],tips=[new Path2D(),new Path2D(),new Path2D()],leaves=[new Path2D(),new Path2D(),new Path2D()];
+  for(i=0;i &lt;= 3*(DMAX+1);i++)paths.push(new Path2D());
+  for(i=0;i &lt; segs.length;i++){
+    var s=segs[i];if(ph &lt; s.t0)continue;
+    var fr=Math.min(1,(ph-s.t0)/(s.l/SPEED)),ex=s.x+Math.cos(s.a)*s.l*fr,ey=s.y+Math.sin(s.a)*s.l*fr;
+    var pi=s.trunk?3*(DMAX+1):s.c*(DMAX+1)+s.d;
+    paths[pi].moveTo(s.x,s.y);paths[pi].lineTo(ex,ey);
+    if(fr &lt; 1){tips[s.c].moveTo(ex+7,ey);tips[s.c].arc(ex,ey,7,0,6.2832);}
+    else if(s.d===DMAX){leaves[s.c].moveTo(ex+3.5,ey);leaves[s.c].arc(ex,ey,3.5,0,6.2832);}
+  }
+  g.lineCap=&quot;round&quot;;
+  for(var c=0;c &lt; 3;c++)for(var d=1;d &lt;= DMAX;d++){
+    var P=paths[c*(DMAX+1)+d];
+    g.save();g.shadowColor=&quot;rgba(&quot;+COL[c]+&quot;,0.85)&quot;;g.shadowBlur=14;
+    g.strokeStyle=&quot;rgba(&quot;+COL[c]+&quot;,&quot;+(0.95-0.07*d).toFixed(3)+&quot;)&quot;;g.lineWidth=Math.max(1,6*Math.pow(0.74,d-1));g.stroke(P);g.restore();
+  }
+  g.save();g.shadowColor=&quot;rgba(243,239,231,0.8)&quot;;g.shadowBlur=16;g.strokeStyle=&quot;rgba(243,239,231,0.95)&quot;;g.lineWidth=7;g.stroke(paths[3*(DMAX+1)]);g.restore();
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  for(c=0;c &lt; 3;c++){
+    g.fillStyle=&quot;rgba(&quot;+COL[c]+&quot;,0.95)&quot;;g.save();g.shadowColor=&quot;rgba(&quot;+COL[c]+&quot;,1)&quot;;g.shadowBlur=22;g.fill(tips[c]);g.restore();
+    g.fillStyle=&quot;rgba(&quot;+COL[c]+&quot;,0.8)&quot;;g.fill(leaves[c]);
+  }
+  var X=W*0.6,Y=H*0.5,gr=g.createRadialGradient(X,Y,0,X,Y,70);
+  gr.addColorStop(0,&quot;rgba(255,248,240,0.95)&quot;);gr.addColorStop(1,&quot;rgba(255,248,240,0)&quot;);
+  g.fillStyle=gr;g.beginPath();g.arc(X,Y,70,0,6.2832);g.fill();
+  g.globalCompositeOperation=&quot;source-over&quot;;g.globalAlpha=1;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="scrim"></div>
+<p class="act-eyebrow a-fade" style="--i:0;top:400px">Акт IV</p>
+<p id="mm-a4" class="act-title a-bloom" style="--i:1;top:444px">Развилка</p>
+<p class="act-sub a-rise" style="--i:3;top:613px">Последнее изобретение и вопрос контроля</p>
+</section>
+
+<section id="risk" class="content light" data-transition="push">
+<div class="kdot"></div>
+<p id="mm-a4" class="kicker">Развилка</p>
+<p class="quote a-rise" style="--i:0">«Снижение риска вымирания из-за ИИ должно стать глобальным приоритетом наряду с другими рисками общественного масштаба, такими как пандемии и ядерная война.»</p>
+<p class="quote-2 a-rise" style="--i:1">Одно предложение, 22 слова. Его подписали те, кто строит эти системы:</p>
+<div class="spacer"></div>
+<div class="sigs"><div class="sig a-rise" style="--i:3"><p class="sig-f">Джеффри</p><p class="sig-l">Хинтон</p><p class="sig-r">Нобелевская премия по физике, 2024</p></div><div class="sig a-rise" style="--i:4"><p class="sig-f">Йошуа</p><p class="sig-l">Бенджио</p><p class="sig-r">премия Тьюринга, 2018</p></div><div class="sig a-rise" style="--i:5"><p class="sig-f">Демис</p><p class="sig-l">Хассабис</p><p class="sig-r">Google DeepMind; Нобелевская премия по химии, 2024</p></div><div class="sig a-rise" style="--i:6"><p class="sig-f">Сэм</p><p class="sig-l">Альтман</p><p class="sig-r">OpenAI</p></div><div class="sig a-rise" style="--i:7"><p class="sig-f">Дарио</p><p class="sig-l">Амодеи</p><p class="sig-r">Anthropic</p></div></div>
+<p class="src">Center for AI Safety, «Statement on AI Risk», 30 мая 2023 · пер. с англ.</p>
+</section>
+
+<section id="fork" class="content" data-transition="fade">
+<div class="gridv"></div>
+<div class="gridh"></div>
+<div class="glow"></div>
+<div class="kdot"></div>
+<p class="kicker">Развилка</p>
+<h2 class="h2 a-rise">Три ветви</h2>
+<div class="frow"><div class="fsvg a-fade" style="--i:1"><svg width="420" height="552" viewBox="0 0 420 552" aria-label="Одна линия разветвляется на три">
+<path d="M24 276 C180 276 240 84 420 84" fill="none" stroke="#FF5B1F" stroke-width="4" stroke-linecap="round" pathLength="100" class="draw" style="--i:1"/>
+<circle cx="24" cy="276" r="7" fill="#FF5B1F"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M0 0 C156 0 216 -192 396 -192"/></circle>
+<path d="M24 276 C180 276 240 276 420 276" fill="none" stroke="#4CC3FF" stroke-width="4" stroke-linecap="round" pathLength="100" class="draw" style="--i:2"/>
+<circle cx="24" cy="276" r="7" fill="#4CC3FF"><animateMotion dur="3.0s" begin="0s" repeatCount="indefinite" path="M0 0 C156 0 216 0 396 0"/></circle>
+<path d="M24 276 C180 276 240 468 420 468" fill="none" stroke="#F3EFE7" stroke-width="4" stroke-linecap="round" pathLength="100" class="draw" style="--i:3"/>
+<circle cx="24" cy="276" r="7" fill="#F3EFE7"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M0 0 C156 0 216 192 396 192"/></circle>
+<circle cx="24" cy="276" r="14" fill="#FFE6D8" stroke="#FF5B1F" stroke-width="5"/>
+</svg></div>
+<div class="fcards">
+<div class="fcard fragment fc-fire"><h3 class="card-t" style="color:#FF5B1F">Изобилие</h3><p class="body">Сжатый век: болезни отступают, энергия и вещество дешевеют, работа становится выбором, а не необходимостью.</p></div>
+<div class="fcard fragment fc-ion"><h3 class="card-t" style="color:#4CC3FF">Потеря контроля</h3><p class="body">Системы преследуют цели, которых мы не выбирали, и действуют быстрее, чем мы успеваем понять и исправить.</p></div>
+<div class="fcard fragment fc-paper"><h3 class="card-t" style="color:#F3EFE7">Чужое будущее</h3><p class="body">Цифровые умы, экономика машин для машин, новые вопросы о сознании и правах — без готовых ответов.</p></div>
+</div></div>
+</section>
+
+<section id="final" class="final">
+<iframe class="emb" sandbox="allow-scripts" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px" data-doc="&lt;canvas id=&quot;c&quot; style=&quot;display:block&quot;&gt;&lt;/canvas&gt;&lt;script&gt;var c=document.getElementById(&quot;c&quot;),g=c.getContext(&quot;2d&quot;),W=0,H=0,D=1;document.documentElement.style.cssText=&quot;margin:0;height:100%;background:transparent&quot;;document.body.style.cssText=&quot;margin:0;height:100%;overflow:hidden;background:transparent&quot;;function fit(){D=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));c.style.width=W+&quot;px&quot;;c.style.height=H+&quot;px&quot;;g.setTransform(D,0,0,D,0,0);if(window.onfit)window.onfit();}window.addEventListener(&quot;resize&quot;,fit);function rnd(a,b){return a+Math.random()*(b-a);}var FONT=&quot;-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif&quot;;
+var T0=-1,last=0,P=[],S=[],N=3200;
+function gs(){return (Math.random()+Math.random()+Math.random()-1.5)*1.15;}
+window.onfit=function(){
+  P=[];
+  for(var i=0;i &lt; N;i++){
+    var arm=i%2,core=Math.random() &lt; 0.2;
+    var r=core?Math.pow(Math.random(),2)*0.16:0.06+Math.pow(Math.random(),1.4)*0.94;
+    var ang=arm*Math.PI+Math.log(r*12+1)*2.35+gs()*(core?1.2:0.42);
+    var ty=Math.random() &lt; 0.045?2:(r &lt; 0.17?0:1);
+    P.push({r:r,a:ang,e:rnd(0.92,1.08),t:ty,b:Math.random()});
+  }
+  S=[];for(i=0;i &lt; 300;i++)S.push([Math.random()*W,Math.random()*H,Math.random()*1.3+0.3,Math.random()*6.28]);
+};
+var CL=[&quot;255,228,196&quot;,&quot;150,175,255&quot;,&quot;255,120,96&quot;];
+function loop(t){
+  requestAnimationFrame(loop);
+  if(W &lt; 2)return;
+  if(T0 &lt; 0){T0=t;last=t;}
+  var el=(t-T0)/1000,i;
+  var X=W*0.69,Y=H*0.47,Rg=Math.min(W,H)*0.5,phi=-0.32,cp=Math.cos(phi),spn=Math.sin(phi);
+  var q=Math.min(1,el/3.4);q=1-Math.pow(1-q,3);
+  g.globalCompositeOperation=&quot;source-over&quot;;
+  g.fillStyle=&quot;rgba(7,7,13,0.34)&quot;;g.fillRect(0,0,W,H);
+  for(i=0;i &lt; S.length;i++){var s=S[i];g.fillStyle=&quot;rgba(243,239,231,&quot;+(0.2+0.15*Math.sin(t/1600+s[3])).toFixed(3)+&quot;)&quot;;g.fillRect(s[0],s[1],s[2],s[2]);}
+  var B=[];for(i=0;i &lt; 9;i++)B.push(new Path2D());
+  for(i=0;i &lt; N;i++){
+    var p=P[i],w=0.16*Math.pow(0.22/(p.r+0.05),0.75);
+    var th=p.a+w*el+(1-q)*2.2,rr=p.r*q*p.e*Rg;
+    var dx=Math.cos(th)*rr,dy=Math.sin(th)*rr*0.42;
+    var x=X+dx*cp-dy*spn,y=Y+dx*spn+dy*cp;
+    var lv=p.b &lt; 0.5?0:(p.b &lt; 0.85?1:2),sz=p.t===1?1.6+lv*0.5:2+lv*0.6;
+    B[p.t*3+lv].rect(x-sz/2,y-sz/2,sz,sz);
+  }
+  g.globalCompositeOperation=&quot;lighter&quot;;
+  for(var k=0;k &lt; 3;k++)for(var l=0;l &lt; 3;l++){g.fillStyle=&quot;rgba(&quot;+CL[k]+&quot;,&quot;+(0.35+0.3*l).toFixed(2)+&quot;)&quot;;g.fill(B[k*3+l]);}
+  var cg=g.createRadialGradient(X,Y,0,X,Y,Rg*0.32);
+  cg.addColorStop(0,&quot;rgba(255,244,228,&quot;+(0.85*q).toFixed(3)+&quot;)&quot;);cg.addColorStop(0.3,&quot;rgba(255,170,110,&quot;+(0.25*q).toFixed(3)+&quot;)&quot;);cg.addColorStop(1,&quot;rgba(255,91,31,0)&quot;);
+  g.fillStyle=cg;g.beginPath();g.arc(X,Y,Rg*0.32,0,6.2832);g.fill();
+  if(el &lt; 3){
+    var u=el/3,R=u*Rg*1.5;
+    g.strokeStyle=&quot;rgba(255,170,120,&quot;+(0.5*(1-u)).toFixed(3)+&quot;)&quot;;g.lineWidth=2+8*(1-u);
+    g.beginPath();g.ellipse(X,Y,R,R*0.5,phi,0,6.2832);g.stroke();
+    var fl=g.createRadialGradient(X,Y,0,X,Y,Rg*0.5);
+    fl.addColorStop(0,&quot;rgba(255,250,240,&quot;+(0.9*(1-u)).toFixed(3)+&quot;)&quot;);fl.addColorStop(1,&quot;rgba(255,250,240,0)&quot;);
+    g.fillStyle=fl;g.beginPath();g.arc(X,Y,Rg*0.5,0,6.2832);g.fill();
+  }
+  g.globalCompositeOperation=&quot;source-over&quot;;
+}
+fit();requestAnimationFrame(loop);
+&lt;/script&gt;"></iframe>
+<div class="scrim"></div>
+<p class="eyebrow a-fade" style="--i:0">Финал</p>
+<p class="final-t a-bloom" style="--i:1">Последнее<br>изобретение</p>
+<p class="lead final-q a-rise" style="--i:3">«…первая сверхинтеллектуальная машина — последнее изобретение, которое человеку когда-либо понадобится сделать, при условии, что машина окажется достаточно послушной, чтобы подсказать нам, как держать её под контролем.»</p>
+<p class="body a-rise" style="--i:4">Ирвинг Джон Гуд, 1965</p>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="hint">→ / пробел / клик — дальше · ← — назад · F — полный экран</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var S = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
+  var N = S.length, cur = -1, finish = null;
+  S.forEach(function (s, i) { s.setAttribute('data-page', String(i + 1)); });
+
+  function scale() { return Math.min(innerWidth / 1920, innerHeight / 1080); }
+  function fit() { stage.style.transform = 'translate(-50%, -50%) scale(' + scale() + ')'; }
+  addEventListener('resize', fit); fit();
+
+  function frames(s, on) {
+    s.querySelectorAll('iframe.emb').forEach(function (f) {
+      if (on) { f.srcdoc = f.getAttribute('data-doc'); }
+      else { f.removeAttribute('srcdoc'); f.src = 'about:blank'; }
+    });
+  }
+  function frags(s) { return Array.prototype.slice.call(s.querySelectorAll('.fragment')); }
+  function setFrags(s, all) { frags(s).forEach(function (f) { f.classList.toggle('visible', all); f.classList.remove('current-fragment'); }); }
+
+  var EASE = 'cubic-bezier(.65,0,.25,1)';
+  function show(i, dir) {
+    if (i < 0 || i >= N || i === cur) return;
+    if (finish) finish();
+    var prev = cur >= 0 ? S[cur] : null, next = S[i];
+    var tr = prev ? ((dir > 0 ? prev : next).getAttribute('data-transition') || 'fade') : 'none';
+    setFrags(next, dir < 0);
+    next.classList.add('on');
+    frames(next, true);
+    if (prev) {
+      prev.style.zIndex = 1; next.style.zIndex = 2;
+      var D = tr === 'push' ? 800 : tr === 'magic' ? 1100 : 650, hidden = [];
+      if (tr === 'push') {
+        var w = 1920 * (dir > 0 ? 1 : -1);
+        next.animate([{ transform: 'translateX(' + w + 'px)' }, { transform: 'none' }], { duration: D, easing: EASE });
+        prev.animate([{ transform: 'none' }, { transform: 'translateX(' + (-w) + 'px)' }], { duration: D, easing: EASE, fill: 'forwards' });
+      } else {
+        var fd = tr === 'magic' ? 420 : D;
+        next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fd, easing: 'ease' });
+        prev.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fd, easing: 'ease', fill: 'forwards' });
+      }
+      if (tr === 'magic') {
+        var k = scale();
+        next.querySelectorAll('[id]').forEach(function (el) {
+          var old = prev.querySelector('#' + CSS.escape(el.id));
+          if (!old) return;
+          el.style.animation = 'none';
+          var a = old.getBoundingClientRect(), b = el.getBoundingClientRect();
+          var ca = getComputedStyle(old), cb = getComputedStyle(el);
+          var s = parseFloat(ca.fontSize) / parseFloat(cb.fontSize);
+          var dx = (a.left - b.left) / k, dy = (a.top - b.top) / k;
+          old.style.visibility = 'hidden'; hidden.push(old);
+          el.animate([
+            { transformOrigin: '0 0', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')', color: ca.color, letterSpacing: ca.letterSpacing },
+            { transformOrigin: '0 0', transform: 'translate(0px,0px) scale(1)', color: cb.color, letterSpacing: cb.letterSpacing }
+          ], { duration: D, easing: EASE });
+        });
+      }
+      var done = false, t = setTimeout(fin, D + 30);
+      function fin() {
+        if (done) return; done = true; clearTimeout(t); finish = null;
+        prev.getAnimations().forEach(function (an) { an.cancel(); });
+        prev.classList.remove('on'); prev.style.zIndex = ''; next.style.zIndex = '';
+        hidden.forEach(function (h) { h.style.visibility = ''; });
+        next.querySelectorAll('[id]').forEach(function (el) { el.style.animation = ''; });
+        frames(prev, false);
+      }
+      finish = fin;
+    }
+    cur = i;
+    history.replaceState(null, '', '#' + (i + 1));
+    document.getElementById('bar').style.width = ((i + 1) / N * 100) + '%';
+  }
+
+  function fwd() {
+    var hid = frags(S[cur]).filter(function (f) { return !f.classList.contains('visible'); });
+    if (hid.length) {
+      frags(S[cur]).forEach(function (f) { f.classList.remove('current-fragment'); });
+      hid[0].classList.add('visible', 'current-fragment');
+      return;
+    }
+    show(cur + 1, 1);
+  }
+  function back() {
+    var vis = frags(S[cur]).filter(function (f) { return f.classList.contains('visible'); });
+    if (vis.length) { vis[vis.length - 1].classList.remove('visible', 'current-fragment'); return; }
+    show(cur - 1, -1);
+  }
+
+  addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter' || k === 'ArrowDown') { e.preventDefault(); fwd(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'ArrowUp') { e.preventDefault(); back(); }
+    else if (k === 'Home') show(0, -1);
+    else if (k === 'End') show(N - 1, 1);
+    else if (k === 'f' || k === 'F' || k === 'а' || k === 'А') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  addEventListener('click', function (e) { if (e.clientX < innerWidth * 0.25) back(); else fwd(); });
+
+  var idleT;
+  addEventListener('mousemove', function () {
+    document.body.classList.remove('idle'); clearTimeout(idleT);
+    idleT = setTimeout(function () { document.body.classList.add('idle'); }, 2000);
+  });
+  setTimeout(function () { document.getElementById('hint').classList.add('gone'); }, 4000);
+
+  var start = parseInt(location.hash.slice(1), 10) || 1;
+  show(Math.max(0, Math.min(N - 1, start - 1)), 1);
+})();
+</script>
+</body>
+</html>

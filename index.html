@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Взрыв интеллекта — бенчмарк одной презентации</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0 }
+body { background: #07070D; color: #F3EFE7; font-family: 'Inter', Arial, sans-serif; min-height: 100vh;
+  background-image: radial-gradient(circle at 80% 0%, rgba(255,91,31,.18), rgba(255,91,31,0) 45%); }
+main { max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px }
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 4px; text-transform: uppercase; color: #FF5B1F }
+h1 { font-family: 'Unbounded', Verdana, sans-serif; font-weight: 900; font-size: clamp(44px, 8vw, 104px); line-height: .98; letter-spacing: -2px; text-transform: uppercase; margin: 18px 0 24px;
+  background: linear-gradient(90deg, #FFE6D8, #FF9A66 45%, #FF5B1F); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+.lead { font-size: 20px; line-height: 1.5; color: #BDB8CC; max-width: 760px }
+.lead a { color: #FF8A55 }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; margin-top: 56px }
+.card { display: block; text-decoration: none; color: inherit; background: #100F19; border: 1px solid rgba(243,239,231,.12); border-radius: 20px; overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s }
+.card:hover { border-color: rgba(255,91,31,.7); transform: translateY(-4px); box-shadow: 0 0 60px rgba(255,91,31,.2) }
+.card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover }
+.card .body { padding: 20px 22px 24px }
+.card h2 { font-family: 'Unbounded', Verdana, sans-serif; font-size: 22px; font-weight: 700 }
+.meta { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C879C; margin-top: 8px; line-height: 1.6 }
+.tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #07070D; background: #FF5B1F; padding: 3px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle }
+footer { margin-top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C879C }
+footer a { color: #BDB8CC }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Бенчмарк одной презентации</p>
+  <h1>Взрыв<br>интеллекта</h1>
+  <p class="lead">Один и тот же промпт — «самая вычурная, безумно потрясающая презентация о будущем ИИ и интеллектуальном взрыве» — даётся новым моделям по мере их выхода. Здесь копится история. Промпт и правила — в <a href="https://github.com/Rai220/intelligence-explosion-bench#readme">README</a>.</p>
+
+  <div class="grid">
+    <!-- новые модели добавлять сверху -->
+    <a class="card" href="opus-5.5/">
+      <img src="opus-5.5/screen.jpg" alt="Opus 5.5 — титульный слайд">
+      <div class="body">
+        <h2>Claude Opus 5.5 <span class="tag">первый</span></h2>
+        <p class="meta">2026-11-27 · Claude Code · effort xhigh<br>24 слайда · 9 живых сцен</p>
+      </div>
+    </a>
+  </div>
+
+  <footer>→ / пробел — листать, F — полный экран · <a href="https://github.com/Rai220/intelligence-explosion-bench">GitHub</a></footer>
+</main>
+</body>
+</html>

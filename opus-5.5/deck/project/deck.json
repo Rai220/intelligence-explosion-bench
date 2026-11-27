@@ -1,0 +1,79 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-27T12:00:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Взрыв интеллекта",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "good",
+  "act1",
+  "compute",
+  "horizon",
+  "stack",
+  "bench",
+  "survey",
+  "act2",
+  "loop",
+  "math",
+  "multiplier",
+  "copies",
+  "speed",
+  "act3",
+  "growth",
+  "century",
+  "kardashev",
+  "limits",
+  "scenario",
+  "act4",
+  "risk",
+  "fork",
+  "final"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Пролог: идея интеллектуального взрыва, 1965",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Кривая: вычисления, горизонт задач и бенчмарки растут экспоненциально",
+   "start": "act1"
+  },
+  "s2": {
+   "description": "Петля: ИИ ускоряет исследования ИИ, и рост становится сверхэкспоненциальным",
+   "start": "act2"
+  },
+  "s3": {
+   "description": "Горизонт событий: экономика, биология и энергия после взрыва",
+   "start": "act3"
+  },
+  "s4": {
+   "description": "Развилка: риск, три ветви будущего и вопрос контроля",
+   "start": "act4"
+  }
+ },
+ "faces": {
+  "unbounded": {
+   "family": "Unbounded",
+   "href": "https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}
