@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f0e6">
+  <title>Взрыв интеллекта · Атлас рекурсии</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./atlas.css">
+  <script defer src="./atlas.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.7">
+        <ellipse cx="20" cy="20" rx="18" ry="7"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(90 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(120 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(150 20 20)"/>
+      </g>
+    </symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="previous" viewBox="0 0 24 24"><path d="m12 6-6 6 6 6M7 12h13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m12 6 6 6-6 6M17 12H4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="#1" aria-label="Атлас рекурсии, титульный слайд"><svg aria-hidden="true"><use href="#mark"/></svg><span>Атлас рекурсии</span></a>
+    <div class="top-actions">
+      <button id="menu-toggle" type="button" aria-haspopup="dialog" title="Оглавление (O)"><svg class="icon"><use href="#list"/></svg><span>Оглавление</span></button>
+      <button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран (F)"><svg class="icon"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+
+  <main id="slides">
+    <section class="slide cover is-active" data-theme="paper" data-name="Взрыв интеллекта" data-kind="Пролог" aria-labelledby="s1">
+      <div class="cover-copy">
+        <p class="eyebrow"><i></i> Будущее искусственного интеллекта</p>
+        <h1 id="s1">Взрыв<br>интеллекта<span>.</span></h1>
+        <p class="cover-lead">Что произойдёт со скоростью открытий, когда ИИ начнёт улучшать следующий ИИ?</p>
+        <p class="byline">GPT-6.2 ASTRA <b>·</b> ДЕКАБРЬ 2026</p>
+      </div>
+      <figure class="frontispiece">
+        <svg class="plate-grid" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
+          <path class="guide" d="M13 274H585M292 14V503M44 462 542 58"/>
+          <ellipse class="orbit" cx="297" cy="265" rx="288" ry="194" transform="rotate(-25 297 265)"/>
+          <path class="register" d="M15 98h12m-6-6v12m506-66h14m-7-7v14m30 355h14m-7-7v14M80 469h12m-6-6v12"/>
+        </svg>
+        <img src="./assets/recursion.webp" alt="Киноварное кольцо из сорока двух складок, замкнутых вокруг общей оси." fetchpriority="high" width="1120" height="1026">
+        <figcaption>Рис. 01 <span>/</span> Замкнутая петля</figcaption>
+      </figure>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Замкнуть петлю" data-kind="Гипотеза" aria-labelledby="s2" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Гипотеза <b>/</b> 1965</p><h2 id="s2">Замкнуть петлю</h2></div>
+      <div class="split loop-layout">
+        <div class="narrative"><p class="standfirst">Что, если проектирование следующей машины станет задачей для самой машины?</p>
+          <p>Ирвинг Джон Гуд предположил, что достаточно способная система сможет проектировать ещё более способные системы. Он назвал возможное следствие «взрывом интеллекта».</p>
+          <a class="source" href="https://www.sciencedirect.com/science/article/pii/S0065245808604180" target="_blank" rel="noreferrer">И. Дж. Гуд, 1965 <span>↗</span></a>
+        </div>
+        <figure class="loop-chart chart-frame">
+          <svg viewBox="0 0 560 304" role="img" aria-labelledby="loop-title"><title id="loop-title">Система предлагает изменение, исследователи его проверяют. Подтверждённое изменение переходит в новую версию системы.</title>
+            <defs><marker id="arrow-loop" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+            <g class="diagram-lines" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-loop)">
+              <path d="M123 138C151 95 179 79 222 75"/><path d="M331 75c53 6 83 29 104 62"/><path d="M448 204c-48 91-290 91-342 0"/>
+            </g>
+            <g class="loop-objects" fill="none"></g>
+            <g class="labels" text-anchor="middle"><text x="100" y="193">Система</text><text x="277" y="121">Проект</text><text x="451" y="193">Проверка</text></g>
+            <rect x="186" y="251" width="183" height="27" class="figure-paper"/><text class="mono-svg accent-fill" x="278" y="267" text-anchor="middle">СЛЕДУЮЩАЯ ВЕРСИЯ</text>
+          </svg>
+          <figcaption>Рис. 02 <span>/</span> Исследовательский цикл</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide standard" data-theme="night" data-name="Первый оборот" data-kind="Наблюдение" aria-labelledby="s3" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Наблюдение <b>/</b> AlphaEvolve</p><h2 id="s3">Первый оборот</h2></div>
+      <div class="split kernel-layout">
+        <div class="narrative"><p class="standfirst">Алгоритм уже помог ускорить обучение модели из собственного семейства.</p>
+          <p>В 2025 году Google DeepMind сообщила, что агент AlphaEvolve на базе Gemini нашёл улучшение для ядра матричного умножения, которое используется при обучении Gemini.</p>
+          <a class="source" href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noreferrer">Google DeepMind, 2025 <span>↗</span></a>
+        </div>
+        <figure class="kernel-figure">
+          <svg class="kernel-field" viewBox="0 0 540 112" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="metric-pair"><div><strong>23<span>%</span></strong><p>ускорение одного ядра</p></div><div><strong>1<span>%</span></strong><p>сокращение времени всего обучения</p></div></div>
+          <figcaption>Рис. 03 <span>/</span> Два масштаба эффекта</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Горизонт задачи" data-kind="Измерение" aria-labelledby="s4" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Измерение <b>/</b> METR</p><h2 id="s4">Горизонт задачи</h2></div>
+      <div class="split chart-layout">
+        <figure class="chart-frame metr-figure"><div class="chart-unit">Минуты работы специалиста</div><svg id="metr" viewBox="0 0 620 254" role="img" aria-label="50-процентный горизонт по данным METR. GPT-4 — 4 минуты, Claude 3.5 Sonnet — 11,4, Claude 3.7 Sonnet — 60,4, o3 — 119,7, GPT-5 — 203."></svg><figcaption>Рис. 04 <span>/</span> Пять моделей, METR TH 1.1</figcaption></figure>
+        <div class="narrative"><p class="standfirst">Какую задачу агент решает с вероятностью 50%?</p><p>METR измеряет её длину временем, которое тратит специалист. В выборке программных и логических задач горизонт GPT-5 составил около 3 часов 23 минут.</p><p class="fine">На графике — точечные оценки. Разброс велик: 95%-й интервал для GPT-5 составляет 113–406 минут.</p>
+          <a class="source" href="https://metr.org/assets/benchmark_results_1_1.yaml" target="_blank" rel="noreferrer">Данные METR TH 1.1 <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Усиление обратной связи" data-kind="Модель" aria-labelledby="s5" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Мысленный эксперимент <b>/</b> Усиление</p><h2 id="s5">Сила одного витка</h2></div>
+      <div class="split chart-layout">
+        <figure class="chart-frame model-figure"><div class="chart-unit">Размер прибавки, условные единицы</div><svg id="gain-chart" viewBox="0 0 620 242" role="img"></svg><figcaption>Рис. 05 <span>/</span> Δₙ = gⁿ, первая прибавка равна 1</figcaption></figure>
+        <div class="narrative model-control"><p class="standfirst">Сколько улучшений порождает одно улучшение?</p><p>Пусть каждый виток умножает предыдущую прибавку на постоянный коэффициент <i>g</i>. Измените его.</p>
+          <div class="switch" role="group" aria-label="Коэффициент усиления" id="gain-switch"><button data-value="0.7">0,7</button><button data-value="1">1,0</button><button data-value="1.3" aria-pressed="true">1,3</button></div>
+          <p class="readout" id="gain-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide standard" data-theme="red" data-name="Сжатие календаря" data-kind="Модель" aria-labelledby="s6" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Мысленный эксперимент <b>/</b> Время</p><h2 id="s6">Сжатие календаря</h2></div>
+      <div class="calendar-grid">
+        <div class="calendar-intro"><p class="standfirst">Шесть поколений модели могут занять шесть лет. Или меньше двух.</p><p>Предположим, что первый цикл длится год. Дальше длительность либо постоянна, либо каждый раз сокращается вдвое.</p></div>
+        <figure class="time-figure"><div class="time-line"><div class="row-name"><span>Постоянный цикл</span><strong>72 мес.</strong></div><div class="time-blocks steady" aria-label="72 месяца, шесть циклов по 12 месяцев"></div></div><div class="time-line"><div class="row-name"><span>Каждый цикл вдвое короче</span><strong>23,625 мес.</strong></div><div class="time-blocks compressed" aria-label="23,625 месяца за шесть циклов"></div></div><figcaption>Рис. 06 <span>/</span> Одинаковая шкала времени, один блок — один цикл</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Цена последних 20%" data-kind="Предел" aria-labelledby="s7" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Ограничение <b>/</b> Закон Амдала</p><h2 id="s7">Цена последних 20%</h2></div>
+      <div class="split chart-layout"><figure class="chart-frame amdahl"><div class="chart-unit">Время на неизменный объём работ</div>
+          <div class="amdahl-item"><div class="bar-label"><span>До ускорения</span><span>100%</span></div><div class="duration-bar"><i class="fixed"></i><i class="variable" style="width:80%"></i></div></div>
+          <div class="amdahl-item"><div class="bar-label"><span>После ускорения</span><span id="work-total">28%</span></div><div class="duration-bar"><i class="fixed"></i><i class="variable" id="new-work"></i></div></div>
+          <div class="legend"><span><i class="fixed"></i> Остальные этапы</span><span><i class="variable"></i> Ускоряемый этап</span></div><figcaption>Рис. 07 <span>/</span> Выигрыш = 1 / (0,2 + 0,8 / k)</figcaption>
+        </figure><div class="narrative model-control"><p class="standfirst">Ускорим этап, который занимал 80% времени.</p><p>Остальным этапам по-прежнему требуется пятая часть исходного срока. Выберите ускорение первого этапа.</p>
+          <div class="switch" role="group" aria-label="Ускорение этапа" id="work-switch"><button data-value="2">2×</button><button data-value="10" aria-pressed="true">10×</button><button data-value="Infinity">∞</button></div>
+          <p class="readout" id="work-note" aria-live="polite"></p>
+          <a class="source" href="https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf" target="_blank" rel="noreferrer">Джин Амдал, 1967 <span>↗</span></a>
+        </div></div>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Энергия следующего витка" data-kind="Инфраструктура" aria-labelledby="s8" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Инфраструктура <b>/</b> Электричество</p><h2 id="s8">Энергия следующего витка</h2></div>
+      <div class="split chart-layout"><figure class="chart-frame energy-figure"><div class="chart-unit">Потребление электроэнергии, ТВт·ч в год</div><svg id="energy" viewBox="0 0 620 255" role="img" aria-label="Мировые дата-центры, ТВт·ч: 2023 — 360, 2024 — 416, 2025 — 485. В базовом сценарии МЭА на 2030 год — 945."></svg><figcaption>Рис. 08 <span>/</span> Все дата-центры мира</figcaption></figure><div class="narrative"><p class="standfirst">У программного цикла есть физическая цена.</p><p>МЭА оценивает энергопотребление всех дата-центров в 485 ТВт·ч за 2025 год. В базовом сценарии агентства к 2030 году оно почти удваивается.</p><p class="fine">ИИ составляет часть нагрузки дата-центров. Показатель включает и другие вычисления.</p>
+          <a class="source" href="https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=110" target="_blank" rel="noreferrer">МЭА, 2026 · таблица A.4 <span>↗</span></a></div></div>
+    </section>
+
+    <section class="slide standard" data-theme="night" data-name="Мир отвечает медленнее" data-kind="Предел" aria-labelledby="s9" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Мысленный эксперимент <b>/</b> Проверка</p><h2 id="s9">Мир отвечает медленнее</h2></div>
+      <div class="split verification-layout"><div class="narrative"><p class="standfirst">Идея может родиться мгновенно. У испытания есть длительность.</p><p>Сравним два вымышленных процесса. Предложенный алгоритм можно тут же проверить на тестах. Чтобы проверить ресурс нового аккумулятора, потребуется изготовить образец и провести циклы зарядки.</p></div>
+        <figure class="chain-figure"><div class="chain-row"><div class="chain-title">Алгоритм</div><div class="chain"><span>Идея</span><em>→</em><span>Тест</span><em>→</em><span>Ответ</span></div></div><div class="chain-row"><div class="chain-title">Аккумулятор</div><div class="chain"><span>Идея</span><em>→</em><span>Образец</span><em>→</em><span>Испытание</span><em>→</em><span>Ответ</span></div></div><figcaption>Рис. 09 <span>/</span> Этапы проверки гипотезы</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Три траектории" data-kind="Спекуляция" aria-labelledby="s10" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Спекуляция <b>/</b> Возможные будущие</p><h2 id="s10">Три траектории</h2></div>
+      <div class="triptych">
+        <article><svg class="mini-plot" data-curve="plateau" viewBox="0 0 300 110" role="img" aria-label="Иллюстративная кривая выходит на плато"></svg><h3>Плато</h3><p>Агенты предлагают всё больше идей. Время в очереди на проверку растёт, и календарь открытий почти перестаёт сжиматься.</p></article>
+        <article><svg class="mini-plot" data-curve="stairs" viewBox="0 0 300 110" role="img" aria-label="Иллюстративная ступенчатая кривая"></svg><h3>Ступени</h3><p>После каждого прорыва приходится ждать нового оборудования или эксперимента. Ускорения чередуются с паузами.</p></article>
+        <article><svg class="mini-plot" data-curve="takeoff" viewBox="0 0 300 110" role="img" aria-label="Иллюстративная кривая с ускоряющимся ростом"></svg><h3>Разгон</h3><p>За ночь в лаборатории сменяются три поколения ИИ-исследователей. Утром команда выбирает из их результатов идеи для физических испытаний.</p></article>
+      </div><p class="panel-footnote">Рис. 10 <span>/</span> По горизонтали — время, по вертикали — условный результат исследований. Кривые иллюстративны.</p>
+    </section>
+
+    <section class="slide standard" data-theme="paper" data-name="Как заметить взрыв" data-kind="Проверка гипотезы" aria-labelledby="s11" hidden>
+      <div class="slide-heading"><p class="eyebrow"><i></i> Исследовательская программа</p><h2 id="s11">Как заметить взрыв?</h2></div>
+      <div class="watch-list">
+        <div><span class="index-glyph" aria-hidden="true">Δt</span><div><h3>Время между версиями</h3><p>Сколько проходит от предложения до независимо подтверждённого улучшения?</p></div></div>
+        <div><span class="index-glyph" aria-hidden="true">×g</span><div><h3>Наследуемый выигрыш</h3><p>Помогает ли новая версия находить следующее улучшение быстрее при тех же ресурсах?</p></div></div>
+        <div><span class="index-glyph" aria-hidden="true">η</span><div><h3>Цена неудач</h3><p>Сколько вычислений, человеческого труда и неудачных попыток приходится на один подтверждённый результат?</p></div></div>
+      </div>
+    </section>
+
+    <section class="slide ending" data-theme="night" data-name="Следующий виток" data-kind="Эпилог" aria-labelledby="s12" hidden>
+      <div class="end-art" aria-hidden="true"><div class="end-orbit"></div><img src="./assets/recursion.webp" alt="" width="1120" height="1026"></div>
+      <div class="end-copy"><p class="eyebrow"><i></i> Эпилог <b>/</b> Открытый вопрос</p><h2 id="s12">Кто ускорит<br>следующий<br><em>виток?</em></h2><p>Петля набирает силу, когда от поколения к поколению растёт выигрыш и сокращается путь от идеи до её проверки и внедрения.</p><button type="button" class="source" id="show-sources">Источники и допущения <span>↗</span></button></div>
+    </section>
+  </main>
+
+  <footer class="transport">
+    <div class="counter" aria-label="Номер слайда"><strong id="current">01</strong><span>/</span><span id="total">12</span></div>
+    <nav id="progress" aria-label="Переход к слайду"></nav>
+    <div class="arrows"><button type="button" id="back" aria-label="Предыдущий слайд" title="Предыдущий слайд (←)" disabled><svg class="icon"><use href="#previous"/></svg></button><button type="button" id="forward" aria-label="Следующий слайд" title="Следующий слайд (→)"><svg class="icon"><use href="#next"/></svg></button></div>
+  </footer>
+  <span class="sr-only" id="announce" aria-live="polite"></span>
+
+  <dialog id="atlas-menu" aria-labelledby="menu-title">
+    <div class="dialog-top"><h2 id="menu-title">Оглавление</h2><button type="button" id="close-menu" aria-label="Закрыть" title="Закрыть (Esc)"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="menu-tabs" role="group" aria-label="Раздел"><button type="button" data-panel="contents" aria-pressed="true">Слайды</button><button type="button" data-panel="references" aria-pressed="false">Источники</button></div>
+    <nav id="contents" aria-label="Оглавление презентации"></nav>
+    <div id="references" hidden>
+      <ul>
+        <li><strong>Гипотеза рекурсии.</strong> I. J. Good, <i>Speculations Concerning the First Ultraintelligent Machine</i>, 1965, с. 33. <a href="https://www.sciencedirect.com/science/article/pii/S0065245808604180" target="_blank" rel="noreferrer">Статья ↗</a></li>
+        <li><strong>AlphaEvolve.</strong> Собственный отчёт Google DeepMind о ядре матричного умножения и обучении Gemini, май 2025. <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noreferrer">Отчёт ↗</a></li>
+        <li><strong>Горизонты задач.</strong> Выбраны пять моделей из METR TH 1.1. Величина — оценка 50%-го горизонта в минутах. <a href="https://metr.org/assets/benchmark_results_1_1.yaml" target="_blank" rel="noreferrer">Данные ↗</a> <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noreferrer">Метод ↗</a></li>
+        <li><strong>Предел ускорения.</strong> Gene M. Amdahl, <i>Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities</i>, 1967. Доли 80/20 выбраны для примера. <a href="https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf" target="_blank" rel="noreferrer">Статья ↗</a></li>
+        <li><strong>Электроэнергия.</strong> МЭА, <i>Key Questions on Energy and AI</i>, 2026, таблица A.4. На 2030 год использован базовый сценарий. <a href="https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=110" target="_blank" rel="noreferrer">Доклад ↗</a></li>
+      </ul>
+      <p>Постоянное усиление, сокращение длительности цикла и три траектории будущего — авторские мысленные эксперименты. Их параметры заданы для иллюстрации механизма.</p>
+    </div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> листать <kbd>F</kbd> полный экран <kbd>Esc</kbd> закрыть</p>
+  </dialog>
+</body>
+</html>

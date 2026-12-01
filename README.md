@@ -61,6 +61,9 @@
 
 | Модель | Запуск (МСК) | Оболочка и настройки | Слайдов | Смотреть | Директория |
 |---|---|---|---|---|---|
+| **GPT-6.2 Astra** (`gpt-6.2-astra`) | 2026-12-01 | Codex CLI 0.171.0, effort `ultra` | 12 | [смотреть](https://krestnikov.org/intelligence-explosion-bench/gpt-6.2-astra/) | [`gpt-6.2-astra/`](gpt-6.2-astra/) |
 | **Claude Opus 5.5** (`claude-opus-5-5`) | 2026-11-27 | Claude Code, effort `xhigh`, auto mode | 24 | [смотреть](https://rai220.github.io/intelligence-explosion-bench/opus-5.5/) | [`opus-5.5/`](opus-5.5/) |
+
+![GPT-6.2 Astra — титульный слайд](gpt-6.2-astra/screen.jpg)
 
 ![Opus 5.5 — титульный слайд](opus-5.5/screen.jpg)
