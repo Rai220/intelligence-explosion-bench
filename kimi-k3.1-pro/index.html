@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090b">
+  <meta name="description" content="Взрыв интеллекта: 17 сцен о том, что происходит, когда изобретение начинает изобретать себя. Данные, сценарии и открытые вопросы.">
+  <title>Взрыв интеллекта — Kimi K3.1 Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+
+  <header class="chrome">
+    <button class="wordmark" id="home" aria-label="К первому слайду">K3.1<span>/</span>IE</button>
+    <div class="chrome-center"><span class="live-dot"></span> ИНТЕЛЛЕКТУАЛЬНЫЙ ВЗРЫВ <span class="hide-small">/ ПОЛЕВЫЕ ЗАМЕТКИ</span></div>
+    <button class="text-button" id="overview-button" aria-label="Открыть карту слайдов">КАРТА <kbd>O</kbd></button>
+  </header>
+
+  <main id="deck" aria-live="polite">
+    <section class="slide title-slide is-active" data-title="Взрыв интеллекта" data-theme="acid" aria-hidden="false">
+      <div class="title-orbit" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="singularity"><span>∞</span></div>
+        <i class="satellite s1"></i><i class="satellite s2"></i><i class="satellite s3"></i>
+      </div>
+      <div class="title-index reveal">ЭСКИЗ БУДУЩЕГО / 2026</div>
+      <h1 class="mega-title reveal"><span>ВЗРЫВ</span><span class="outline">ИНТЕЛЛЕКТА</span></h1>
+      <div class="title-bottom reveal">
+        <p>Что происходит, когда<br><strong>изобретение начинает<br>изобретать себя?</strong></p>
+        <div class="title-meta"><span>17 СЦЕН</span><span>ФАКТЫ ≠ ПРОГНОЗЫ</span><span>БЕЗ ЯКОРНОЙ ПРЕДВЗЯТОСТИ</span></div>
+      </div>
+      <div class="scroll-cue reveal"><span>НАЧАТЬ</span><b>→</b></div>
+    </section>
+
+    <section class="slide" data-title="1965: петля" data-theme="paper" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">01 / ИСХОДНАЯ МЫСЛЬ</span><span class="tag fact">ИСТОРИЧЕСКИЙ ИСТОЧНИК</span></div>
+      <div class="quote-layout">
+        <div class="year-block reveal"><span>19</span><span>65</span><small>ДО ВСЕХ<br>НАШИХ ЧАТ-БОТОВ</small></div>
+        <blockquote class="reveal">
+          <p>«Сверхразумная машина могла бы создавать ещё более совершенные машины; тогда, несомненно, произошёл бы <em>“взрыв интеллекта”</em>».</p>
+          <footer>И. Дж. Гуд, <cite>Speculations Concerning the First Ultraintelligent Machine</cite>, 1965. Перевод фрагмента.</footer>
+          <a class="source" href="https://quoteinvestigator.com/2022/01/04/ultraintelligent/" target="_blank" rel="noreferrer">Источник и оригинал цитаты ↗</a>
+        </blockquote>
+      </div>
+      <div class="quote-tail reveal"><span>МАШИНА</span><b>→</b><span>УЛУЧШАЕТ</span><b>→</b><span>МАШИНУ</span><b>↻</b></div>
+    </section>
+
+    <section class="slide" data-title="Механизм взрыва" data-theme="violet" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">02 / МЕХАНИЗМ</span><span class="tag model">КОНЦЕПТУАЛЬНАЯ МОДЕЛЬ</span></div>
+      <h2 class="section-title reveal">ВЗРЫВАЕТСЯ НЕ «ИНТЕЛЛЕКТ».<br><span>ЗАМЫКАЕТСЯ ПЕТЛЯ.</span></h2>
+      <div class="loop-layout">
+        <div class="loop-graphic reveal" aria-label="Петля рекурсивного улучшения">
+          <svg viewBox="0 0 620 400" role="img" aria-label="Возможности ведут к исследованиям, исследования — к улучшенным системам и новым возможностям">
+            <defs><marker id="arrow-violet" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="currentColor"/></marker></defs>
+            <path class="loop-path" d="M310 55 C480 55 550 130 550 205 C550 310 450 350 310 350 C160 350 70 305 70 205 C70 115 155 55 310 55Z"/>
+            <path class="loop-flow" d="M310 55 C480 55 550 130 550 205 C550 310 450 350 310 350 C160 350 70 305 70 205 C70 115 155 55 310 55Z"/>
+            <g class="loop-node" transform="translate(310 55)"><circle r="48"/><text y="-4">ВОЗМОЖНОСТИ</text><text y="15">СИСТЕМЫ</text></g>
+            <g class="loop-node" transform="translate(550 205)"><circle r="48"/><text y="-4">БОЛЕЕ БЫСТРОЕ</text><text y="15">ИССЛЕДОВАНИЕ</text></g>
+            <g class="loop-node" transform="translate(310 350)"><circle r="48"/><text y="-4">НОВЫЕ</text><text y="15">АЛГОРИТМЫ</text></g>
+            <g class="loop-node" transform="translate(70 205)"><circle r="48"/><text y="-4">БОЛЕЕ СПОСОБНАЯ</text><text y="15">СИСТЕМА</text></g>
+            <text class="loop-center" x="310" y="198">ПОЛОЖИТЕЛЬНАЯ</text><text class="loop-center big" x="310" y="226">ОБРАТНАЯ СВЯЗЬ</text>
+          </svg>
+        </div>
+        <div class="loop-notes reveal">
+          <div><b>01</b><p>Результат исследования становится <strong>инструментом следующего исследования.</strong></p></div>
+          <div><b>02</b><p>Каждый цикл сокращает время или стоимость следующего.</p></div>
+          <div><b>03</b><p>Ускорение продолжается, пока петля не упирается в ограничения.</p></div>
+          <p class="caution">Важно: существование этой петли в полную силу — гипотеза, а не наблюдаемый факт.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Вычисления растут" data-theme="acid" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">03 / ТОПЛИВО</span><span class="tag fact">ИЗМЕРЕННЫЙ ТРЕНД · 2010—2024</span></div>
+      <div class="metric-layout">
+        <div class="metric-copy reveal"><span class="metric-number">4–5<span>×</span></span><h2>В ГОД</h2><p>Так рос объём вычислений для обучения заметных и передовых моделей ИИ.</p><p class="micro">Оценка Epoch AI, данные до мая 2024. Это не закон природы и не обещание продолжения.</p><a class="source" href="https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year" target="_blank" rel="noreferrer">Epoch AI, 2024 ↗</a></div>
+        <div class="chart-card reveal">
+          <div class="chart-caption"><span>ОТНОСИТЕЛЬНЫЙ ОБЪЁМ ВЫЧИСЛЕНИЙ</span><span>ЛОГАРИФМИЧЕСКАЯ ШКАЛА</span></div>
+          <svg class="compute-chart" viewBox="0 0 720 390" role="img" aria-label="Схема экспоненциального роста вычислений примерно в четыре-пять раз в год с 2010 по 2024">
+            <g class="grid-lines"><path d="M72 44H690M72 132H690M72 220H690M72 308H690"/><path d="M72 44V340M226 44V340M380 44V340M534 44V340M688 44V340"/></g>
+            <g class="axis-labels"><text x="60" y="49" text-anchor="end">10⁹</text><text x="60" y="137" text-anchor="end">10⁶</text><text x="60" y="225" text-anchor="end">10³</text><text x="60" y="313" text-anchor="end">1</text><text x="72" y="368">2010</text><text x="226" y="368">2013</text><text x="380" y="368">2017</text><text x="534" y="368">2020</text><text x="688" y="368" text-anchor="end">2024</text></g>
+            <path class="area" d="M72 308 L116 289 L160 270 L204 251 L248 232 L292 213 L336 194 L380 175 L424 156 L468 137 L512 118 L556 99 L600 80 L644 61 L688 44 L688 340 L72 340Z"/>
+            <path class="data-line draw-line" d="M72 308 L116 289 L160 270 L204 251 L248 232 L292 213 L336 194 L380 175 L424 156 L468 137 L512 118 L556 99 L600 80 L644 61 L688 44"/>
+            <g class="data-dots"><circle cx="72" cy="308" r="5"/><circle cx="226" cy="241" r="5"/><circle cx="380" cy="175" r="5"/><circle cx="534" cy="108" r="5"/><circle cx="688" cy="44" r="7"/></g>
+            <text class="chart-note" x="655" y="85" text-anchor="end">СХЕМА ТРЕНДА, НЕ РЯД ДАННЫХ</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Горизонт автономии" data-theme="cyan" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">04 / АВТОНОМНОСТЬ</span><span class="tag fact">ИЗМЕРЕННЫЙ ТРЕНД · 2019—2025</span></div>
+      <div class="horizon-top reveal"><h2>ЗАДАЧИ СТАНОВЯТСЯ<br><span>ДЛИННЕЕ.</span></h2><div class="doubling"><b>×2</b><span>ПРИМЕРНО КАЖДЫЕ<br>7 МЕСЯЦЕВ</span></div></div>
+      <div class="horizon-chart reveal">
+        <svg viewBox="0 0 1100 310" role="img" aria-label="Схема экспоненциального роста длительности задач, которые ИИ выполняет с пятидесятипроцентной надёжностью">
+          <g class="grid-lines"><path d="M80 35H1060M80 95H1060M80 155H1060M80 215H1060"/><path d="M80 35V250M277 35V250M473 35V250M670 35V250M866 35V250M1060 35V250"/></g>
+          <g class="axis-labels"><text x="68" y="40" text-anchor="end">1 ДЕНЬ</text><text x="68" y="100" text-anchor="end">1 ЧАС</text><text x="68" y="160" text-anchor="end">1 МИН</text><text x="68" y="220" text-anchor="end">1 СЕК</text><text x="80" y="280">2019</text><text x="277" y="280">2020</text><text x="473" y="280">2022</text><text x="670" y="280">2023</text><text x="866" y="280">2024</text><text x="1060" y="280" text-anchor="end">2025</text></g>
+          <path class="area cyan-area" d="M80 220 C270 210 370 176 505 160 S740 110 860 92 S980 55 1060 40 L1060 250 L80 250Z"/>
+          <path class="data-line cyan-line draw-line" d="M80 220 C270 210 370 176 505 160 S740 110 860 92 S980 55 1060 40"/>
+          <g class="horizon-points"><circle cx="80" cy="220" r="5"/><circle cx="277" cy="202" r="5"/><circle cx="473" cy="163" r="5"/><circle cx="670" cy="125" r="5"/><circle cx="866" cy="90" r="5"/><circle cx="1060" cy="40" r="7"/></g>
+          <text class="chart-note" x="1055" y="105" text-anchor="end">СХЕМА ОПУБЛИКОВАННОГО ТРЕНДА</text>
+        </svg>
+      </div>
+      <div class="bottom-note reveal"><p>Метрика METR: длительность задачи у человека, которую агент выполняет с <strong>50% надёжностью</strong>. Не «любая работа» и не 100% успеха.</p><a class="source" href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noreferrer">METR, 2025 ↗</a></div>
+    </section>
+
+    <section class="slide" data-title="Цена интеллекта" data-theme="orange" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">05 / ЭКОНОМИКА</span><span class="tag fact">ФИКСИРОВАННЫЙ УРОВЕНЬ КАЧЕСТВА</span></div>
+      <h2 class="section-title reveal">ИНТЕЛЛЕКТ ДЕШЕВЕЕТ.<br><span>СПРОС НЕ ОБЯЗАН.</span></h2>
+      <div class="price-stage reveal">
+        <div class="price old-price"><span>НОЯБРЬ 2022</span><b>$20</b><small>/ 1 МЛН ТОКЕНОВ</small></div>
+        <div class="price-arrow"><span>БОЛЕЕ ЧЕМ</span><b>280×</b><i>→</i></div>
+        <div class="price new-price"><span>ОКТЯБРЬ 2024</span><b>$0.07</b><small>/ 1 МЛН ТОКЕНОВ</small></div>
+      </div>
+      <div class="price-bars reveal" aria-hidden="true"></div>
+      <div class="bottom-note reveal"><p>Стоимость запросов к модели уровня GPT‑3.5 по MMLU. Дешевле каждый запрос — не значит меньше суммарное потребление.</p><a class="source" href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noreferrer">Stanford HAI, AI Index 2025 ↗</a></div>
+    </section>
+
+    <section class="slide" data-title="Первые контуры петли" data-theme="violet" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">06 / ОБРАТНАЯ СВЯЗЬ</span><span class="tag fact">КОНКРЕТНАЯ СИСТЕМА · 2025</span></div>
+      <div class="alpha-layout">
+        <div class="alpha-copy reveal"><span class="giant-label">ALPHA<br>EVOLVE</span><h2>УЖЕ УЛУЧШАЕТ<br>СОБСТВЕННУЮ ИНФРАСТРУКТУРУ.</h2><p>Gemini предлагает программы, автоматические оценщики проверяют их, эволюционный цикл отбирает лучшие.</p><a class="source" href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noreferrer">Google DeepMind, 2025 ↗</a></div>
+        <div class="alpha-loop reveal">
+          <div class="alpha-node n1"><span>01</span>МОДЕЛЬ</div><div class="alpha-node n2"><span>02</span>ВАРИАНТЫ КОДА</div><div class="alpha-node n3"><span>03</span>ПРОВЕРКА</div><div class="alpha-node n4"><span>04</span>ОТБОР</div>
+          <div class="alpha-core">↻<small>ПЕТЛЯ</small></div>
+        </div>
+      </div>
+      <div class="stat-strip reveal"><div><b>23%</b><span>ускорение ядра<br>матричного умножения</span></div><div><b>1%</b><span>сокращение времени<br>обучения Gemini</span></div><div><b>0.7%</b><span>возвращённых мировых<br>вычислительных ресурсов Google</span></div><p>Это <strong>не самопереписывание весов</strong>. Это узкая петля с внешней автоматической проверкой.</p></div>
+    </section>
+
+    <section class="slide" data-title="Три экспоненты" data-theme="paper" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">07 / СИНТЕЗ</span><span class="tag fact">ТРИ РАЗНЫХ ИЗМЕРЕНИЯ</span></div>
+      <h2 class="section-title reveal">НЕ ОДНА КРИВАЯ.<br><span>ЦЕЛАЯ СИСТЕМА РАЗГОНА.</span></h2>
+      <div class="triple-grid">
+        <article class="mini-panel reveal"><span class="mini-index">A / МАСШТАБ</span><div class="mini-viz rising"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>ВЫЧИСЛЕНИЯ</h3><b>4–5× / ГОД</b><p>Больше ресурсов на обучение передовых систем.</p><small>2010—2024 · EPOCH AI</small></article>
+        <article class="mini-panel reveal"><span class="mini-index">B / ДЕЙСТВИЕ</span><div class="mini-viz steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>ГОРИЗОНТ ЗАДАЧ</h3><b>×2 / ~7 МЕС.</b><p>Длиннее задачи при 50% вероятности успеха.</p><small>2019—2025 · METR</small></article>
+        <article class="mini-panel reveal"><span class="mini-index">C / ДОСТУПНОСТЬ</span><div class="mini-viz falling"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>ЦЕНА ЗАПРОСА</h3><b>÷280 / 23 МЕС.</b><p>Дешевле фиксированный уровень качества.</p><small>2022—2024 · STANFORD HAI</small></article>
+      </div>
+      <p class="synthesis reveal">Больше обучения <b>→</b> длиннее действия <b>→</b> больше доступных попыток <b>→</b> больше исследований. <span>Последняя стрелка — уже не измерение, а гипотеза.</span></p>
+    </section>
+
+    <section class="slide" data-title="Физические тормоза" data-theme="orange" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">08 / СОПРОТИВЛЕНИЕ СРЕДЫ</span><span class="tag forecast">ПРОГНОЗ IEA · НЕ СВЕРШИВШИЙСЯ ФАКТ</span></div>
+      <div class="energy-layout">
+        <div class="energy-copy reveal"><span class="eyebrow">НЕВОЗМОЖНОЕ УПИРАЕТСЯ В РОЗЕТКУ</span><h2>БИТЫ ТРЕБУЮТ<br><span>АТОМОВ.</span></h2><p>Чипы, энергия, охлаждение, строительство и годы экспериментов не масштабируются со скоростью копирования кода.</p><a class="source" href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noreferrer">IEA, Energy and AI, 2025 ↗</a></div>
+        <div class="energy-number reveal"><span>БАЗОВЫЙ ПРОГНОЗ IEA К 2030</span><b>945</b><strong>ТВт·ч / ГОД</strong><p>потребление электричества дата-центрами мира — более чем двукратный рост</p><div class="energy-gauge"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="friction-row reveal"><div><b>01</b><span>ФАБРИКИ<br>И ЧИПЫ</span></div><div><b>02</b><span>СЕТИ<br>И ЭНЕРГИЯ</span></div><div><b>03</b><span>РЕАЛЬНЫЕ<br>ЭКСПЕРИМЕНТЫ</span></div><div><b>04</b><span>ДОВЕРИЕ<br>И ИНСТИТУТЫ</span></div></div>
+    </section>
+
+    <section class="slide scenario-slide" data-title="Четыре сценария" data-theme="cyan" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">09 / РАЗВИЛКА</span><span class="tag speculation">СПЕКУЛЯЦИЯ · ИНТЕРАКТИВ</span></div>
+      <div class="scenario-layout">
+        <div class="scenario-copy reveal"><h2>НЕ ОДНО<br>БУДУЩЕЕ.</h2><p>Один и тот же настоящий момент допускает разные траектории. Выберите сценарий — это не вероятностный прогноз.</p><div class="scenario-buttons" role="group" aria-label="Выбор сценария"><button data-scenario="plateau">ПЛАТО</button><button data-scenario="fast" class="selected">РАЗГОН</button><button data-scenario="uneven">РЫВКАМИ</button><button data-scenario="explosion">ВЗРЫВ</button></div></div>
+        <div class="scenario-viz reveal">
+          <div class="scenario-readout"><span id="scenario-code">СЦЕНАРИЙ 02</span><h3 id="scenario-name">БЫСТРЫЙ РАЗГОН</h3><p id="scenario-description">Возможности растут по экспоненте, но внедрение остаётся медленнее: месяцы автоматических исследований, годы социальных изменений.</p></div>
+          <svg viewBox="0 0 650 250" role="img" aria-label="Условная кривая выбранного сценария"><g class="grid-lines"><path d="M35 25H630M35 90H630M35 155H630M35 220H630"/><path d="M35 25V220M233 25V220M432 25V220M630 25V220"/></g><path id="scenario-path" class="scenario-path" d="M35 215 C220 208 350 175 450 120 S565 50 630 28"/><g class="axis-labels"><text x="35" y="245">СЕЙЧАС</text><text x="630" y="245" text-anchor="end">БУДУЩЕЕ →</text></g></svg>
+          <div class="scenario-assumptions" id="scenario-assumptions"><span>АЛГОРИТМЫ УЛУЧШАЮТСЯ</span><span>ИНФРАСТРУКТУРА УСПЕВАЕТ</span><span>ЛЮДИ АДАПТИРУЮТСЯ МЕДЛЕННЕЕ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide future-slide" data-title="День из 2035" data-theme="violet" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">10 / ВНУТРИ НЕВОЗМОЖНОГО</span><span class="tag speculation">ХУДОЖЕСТВЕННАЯ СПЕКУЛЯЦИЯ</span></div>
+      <div class="future-title reveal"><span>ОДИН ДЕНЬ</span><h2>ИЗ 2035<span>?</span></h2><p>Не предсказание. Мысленный эксперимент: если исследовательская петля стала обычной инфраструктурой.</p></div>
+      <div class="future-timeline">
+        <article class="reveal"><time>08:00</time><div><h3>НОЧЬЮ ЗАВЕРШИЛИСЬ 12 000 ЭКСПЕРИМЕНТОВ</h3><p>Вы не получили тысячи отчётов. Только три результата, которые выдержали независимую проверку.</p></div><span class="future-symbol">⌁</span></article>
+        <article class="reveal"><time>10:30</time><div><h3>У КАЖДОГО УЧЕНИКА — СОБСТВЕННАЯ НАУЧНАЯ ЛАБОРАТОРИЯ</h3><p>Система не выдаёт ответ: она строит эксперимент, который может опровергнуть вашу интуицию.</p></div><span class="future-symbol">△</span></article>
+        <article class="reveal"><time>16:00</time><div><h3>ГЛАВНЫЙ ДЕФИЦИТ — НЕ ИДЕИ, А ПРАВО ИХ ПРОВЕРЯТЬ</h3><p>Вычисления дешевы. Доступ к реальным пациентам, материалам, времени и доверию — нет.</p></div><span class="future-symbol">◉</span></article>
+        <article class="reveal"><time>23:59</time><div><h3>ВЫ СПРАШИВАЕТЕ НЕ «ЧТО МОЖЕТ МАШИНА?»</h3><p>А «какой мир мы попросили её оптимизировать — и кто был в комнате, когда выбирали цель?»</p></div><span class="future-symbol">?</span></article>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Асимметрия риска" data-theme="red" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">11 / РИСК</span><span class="tag model">АНАЛИЗ ВОЗМОЖНЫХ ОТКАЗОВ</span></div>
+      <h2 class="section-title reveal">САМОЕ СТРАШНОЕ —<br><span>НЕ «ПРОСНУВШАЯСЯ» МАШИНА.</span></h2>
+      <div class="risk-grid">
+        <article class="reveal"><span>01</span><h3>СКОРОСТЬ<br>ОБГОНЯЕТ ПРОВЕРКУ</h3><p>Система производит решения быстрее, чем люди успевают понять их последствия.</p><b>РАЗРЫВ ТЕМПОВ</b></article>
+        <article class="reveal"><span>02</span><h3>ЦЕЛЬ<br>ТОЧНА, НО НЕВЕРНА</h3><p>Оптимизатор блестяще достигает формальной метрики, разрушая то, что мы забыли измерить.</p><b>ОШИБКА СПЕЦИФИКАЦИИ</b></article>
+        <article class="reveal"><span>03</span><h3>МОЩЬ<br>СОСРЕДОТОЧЕНА</h3><p>Несколько операторов получают несоразмерное влияние на знания, производство и безопасность.</p><b>КОНЦЕНТРАЦИЯ</b></article>
+        <article class="reveal"><span>04</span><h3>ОШИБКА<br>ТОЖЕ МАСШТАБИРУЕТСЯ</h3><p>Автоматизация копирует не только открытия, но и уязвимости, предвзятость и ложную уверенность.</p><b>СИСТЕМНЫЙ ОТКАЗ</b></article>
+      </div>
+      <p class="risk-punch reveal">Проблема не обязана выглядеть как бунт. Она может выглядеть как <strong>идеально работающая система с чужой целью.</strong></p>
+    </section>
+
+    <section class="slide reliability-slide" data-title="Математика хрупкости" data-theme="acid" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">12 / НАДЁЖНОСТЬ</span><span class="tag model">УПРОЩЁННАЯ МОДЕЛЬ · МОЖНО ПОСЧИТАТЬ</span></div>
+      <div class="reliability-layout">
+        <div class="reliability-copy reveal"><h2>ДЛИННАЯ ЦЕПОЧКА<br>СЪЕДАЕТ <span>УВЕРЕННОСТЬ.</span></h2><p>Если каждый шаг независим и успешен с вероятностью <i>p</i>, то вся цепочка из <i>n</i> шагов успешна с вероятностью <strong>p<sup>n</sup></strong>.</p><div class="formula">P = p<sup>n</sup></div><p class="micro">Реальные ошибки не обязаны быть независимыми. Проверки, повторы и исправления меняют расчёт. Модель показывает проблему, а не описывает все системы.</p></div>
+        <div class="calculator reveal">
+          <div class="calc-result"><span>ВЕРОЯТНОСТЬ УСПЕХА ЦЕПОЧКИ</span><b id="reliability-result">36.6%</b><div class="result-track"><i id="reliability-bar"></i></div></div>
+          <label><span>НАДЁЖНОСТЬ ОДНОГО ШАГА <output id="p-output">99%</output></span><input id="reliability-p" type="range" min="90" max="99.9" value="99" step="0.1"></label>
+          <label><span>ЧИСЛО ШАГОВ <output id="n-output">100</output></span><input id="reliability-n" type="range" min="1" max="100" value="100" step="1"></label>
+          <div class="calc-presets"><button data-p="90" data-n="10">90% × 10</button><button data-p="95" data-n="20">95% × 20</button><button data-p="99" data-n="100">99% × 100</button></div>
+        </div>
+      </div>
+      <p class="reliability-punch reveal">АВТОНОМНОСТЬ РАСТЁТ НЕ ТОЛЬКО ОТ «УМНОСТИ» — НО ОТ <strong>ПРОВЕРЯЕМОСТИ.</strong></p>
+    </section>
+
+    <section class="slide" data-title="Протокол действий" data-theme="cyan" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">13 / ДО РАЗГОНА</span><span class="tag model">ПРАКТИЧЕСКИЕ ПРЕДЛОЖЕНИЯ</span></div>
+      <div class="protocol-layout">
+        <div class="protocol-title reveal"><h2>СДЕЛАТЬ<br>БУДУЩЕЕ<br><span>ПРОВЕРЯЕМЫМ.</span></h2><p>Скорость не отменяет выбор архитектуры, прав доступа и критериев остановки.</p></div>
+        <ol class="protocol-list">
+          <li class="reveal"><span>01</span><div><h3>ИЗМЕРЯТЬ ГОРИЗОНТ, НЕ ТОЛЬКО ЭКЗАМЕНЫ</h3><p>Длинные, новые, реалистичные задачи; отдельно успех, цена и цена проверки.</p></div></li>
+          <li class="reveal"><span>02</span><div><h3>СТРОИТЬ КОНТУРЫ С ОГРАНИЧЕННЫМИ ПРАВАМИ</h3><p>Песочницы, минимальные доступы, отдельные полномочия для действия и проверки.</p></div></li>
+          <li class="reveal"><span>03</span><div><h3>ТРЕБОВАТЬ ДОКАЗАТЕЛЬСТВА, А НЕ УВЕРЕННОСТЬ</h3><p>Независимые тесты, воспроизводимость, журнал действий и возможность отката.</p></div></li>
+          <li class="reveal"><span>04</span><div><h3>СОХРАНЯТЬ ЧЕЛОВЕЧЕСКИЙ «СТОП»</h3><p>Не декоративную кнопку, а работающую процедуру с временем на вмешательство.</p></div></li>
+          <li class="reveal"><span>05</span><div><h3>РАСПРЕДЕЛЯТЬ ДОСТУП И ВЫГОДУ</h3><p>Иначе изобилие возможностей может стать дефицитом свободы.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Не одно будущее" data-theme="paper" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">14 / ВЫБОР</span><span class="tag speculation">СПЕКУЛЯТИВНЫЕ НАПРАВЛЕНИЯ</span></div>
+      <h2 class="section-title reveal">ВЗРЫВ ВОЗМОЖНОСТЕЙ<br><span>НЕ ВЫБИРАЕТ ЗА НАС.</span></h2>
+      <div class="futures-grid">
+        <article class="future-card abundance reveal"><span>01</span><h3>ИЗОБИЛИЕ</h3><p>Наука становится доступнее. Лекарства, материалы и образование — дешевле.</p><b>КТО ПОЛУЧИТ ДОСТУП?</b></article>
+        <article class="future-card control reveal"><span>02</span><h3>КОНТРОЛЬ</h3><p>Предсказание и автоматизация делают управление обществом беспрецедентно точным.</p><b>КТО УПРАВЛЯЕТ ЦЕЛЯМИ?</b></article>
+        <article class="future-card distance reveal"><span>03</span><h3>РАЗРЫВ</h3><p>Производительность взлетает, а выгода концентрируется у владельцев инфраструктуры.</p><b>КТО ВЛАДЕЕТ ПЕТЛЁЙ?</b></article>
+        <article class="future-card questions reveal"><span>04</span><h3>НОВЫЕ ВОПРОСЫ</h3><p>Самое ценное — не ответы, которые мы знаем, а вопросы, которые раньше не могли сформулировать.</p><b>ЧТО МЫ СОЧТЁМ ЧЕЛОВЕЧЕСКИМ?</b></article>
+      </div>
+      <p class="futures-punch reveal">Невозможное станет инженерной задачей.<br><strong>Человеческое останется задачей ценностной.</strong></p>
+    </section>
+
+    <section class="slide finale-slide" data-title="Первая секунда" data-theme="acid" aria-hidden="true">
+      <div class="finale-copy reveal"><span class="chapter">15 / НЕ КОНЕЦ</span><h2>МЫ ЕЩЁ<br>ВНУТРИ<br><span>ПЕРВОЙ<br>СЕКУНДЫ.</span></h2><p>Будущее не обязано повторить самую смелую кривую.<br>Но готовиться к ней стоит до того, как она станет очевидной.</p><button class="restart" id="restart">ПРОЙТИ ЕЩЁ РАЗ <b>↻</b></button></div>
+      <div class="finale-orbit" aria-hidden="true"><div class="final-ring r1"></div><div class="final-ring r2"></div><div class="final-ring r3"></div><div class="final-core">∞<small>НЕ ТОЧКА<br>А ПОРОГ</small></div></div>
+      <div class="legend reveal"><span><i class="legend-fact"></i>ИЗМЕРЕНО</span><span><i class="legend-forecast"></i>ПРОГНОЗ</span><span><i class="legend-speculation"></i>СПЕКУЛЯЦИЯ</span></div>
+    </section>
+
+    <section class="slide sources-slide" data-title="Источники" data-theme="paper" aria-hidden="true">
+      <div class="slide-head reveal"><span class="chapter">16 / ПРОВЕРКА</span><span class="tag fact">ИСТОЧНИКИ И ГРАНИЦЫ</span></div>
+      <div class="sources-layout">
+        <div class="sources-intro reveal"><h2>НЕ ВЕРЬТЕ<br>КРАСИВЫМ<br><span>КРИВЫМ.</span></h2><p>Открывайте первоисточники. Проверяйте метрики, даты и допущения.</p><p class="micro">Числовые графики на сценах 03 и 04 схематично показывают опубликованные тренды; это не выгрузки исходных данных. Сценарии 09, 10 и 14 — спекуляции.</p><a class="source" href="README.md">О запуске и ограничениях ↗</a></div>
+        <ol class="source-list">
+          <li class="reveal"><span>01</span><div><b>I. J. Good · 1965</b><p>Speculations Concerning the First Ultraintelligent Machine. Проверка цитаты и библиография.</p><a href="https://quoteinvestigator.com/2022/01/04/ultraintelligent/" target="_blank" rel="noreferrer">quoteinvestigator.com ↗</a></div></li>
+          <li class="reveal"><span>02</span><div><b>Epoch AI · 2024</b><p>Training compute of frontier AI models grows by 4–5× per year.</p><a href="https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year" target="_blank" rel="noreferrer">epoch.ai ↗</a></div></li>
+          <li class="reveal"><span>03</span><div><b>METR · 2025</b><p>Measuring AI Ability to Complete Long Tasks. Удвоение горизонта примерно за 7 месяцев.</p><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noreferrer">metr.org ↗</a></div></li>
+          <li class="reveal"><span>04</span><div><b>Stanford HAI · AI Index 2025</b><p>Снижение стоимости инференса фиксированного качества более чем в 280 раз.</p><a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noreferrer">hai.stanford.edu ↗</a></div></li>
+          <li class="reveal"><span>05</span><div><b>Google DeepMind · 2025</b><p>AlphaEvolve: автоматический отбор алгоритмов и оптимизация инфраструктуры.</p><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noreferrer">deepmind.google ↗</a></div></li>
+          <li class="reveal"><span>06</span><div><b>International Energy Agency · 2025</b><p>Energy and AI. Базовый прогноз потребления электричества дата-центрами.</p><a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noreferrer">iea.org ↗</a></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <div class="counter"><span id="current-slide">01</span><i>/</i><span id="total-slides">17</span></div>
+    <div class="controls-center"><button id="prev" aria-label="Предыдущий слайд">←</button><span id="slide-name">Взрыв интеллекта</span><button id="next" aria-label="Следующий слайд">→</button></div>
+    <div class="control-hints"><button id="fullscreen" aria-label="Переключить полноэкранный режим">ЭКРАН <kbd>F</kbd></button><button id="help-button" aria-label="Показать справку">? </button></div>
+  </footer>
+
+  <dialog id="overview-dialog">
+    <div class="dialog-head"><div><span>НАВИГАТОР</span><h2>КАРТА СЦЕН</h2></div><button class="dialog-close" aria-label="Закрыть">×</button></div>
+    <div id="overview-grid" class="overview-grid"></div>
+    <p class="dialog-foot">← → ↑ ↓ / ПРОБЕЛ — ЛИСТАТЬ · HOME / END — В НАЧАЛО И КОНЕЦ</p>
+  </dialog>
+
+  <dialog id="help-dialog">
+    <div class="dialog-head"><div><span>УПРАВЛЕНИЕ</span><h2>НЕ ТОЛЬКО СТРЕЛКИ</h2></div><button class="dialog-close" aria-label="Закрыть">×</button></div>
+    <div class="help-grid"><div><kbd>→</kbd><kbd>SPACE</kbd><span>следующая сцена</span></div><div><kbd>←</kbd><span>предыдущая сцена</span></div><div><kbd>F</kbd><span>полный экран</span></div><div><kbd>O</kbd><span>карта сцен</span></div><div><kbd>HOME</kbd><kbd>END</kbd><span>первая / последняя</span></div><div><kbd>ESC</kbd><span>закрыть диалог</span></div></div>
+    <p class="dialog-foot">НА ТЕЛЕФОНЕ — СВАЙП ПО ГОРИЗОНТАЛИ. ВНУТРИ СЦЕН МОЖНО НАЖИМАТЬ КНОПКИ И ДВИГАТЬ ПОЛЗУНКИ.</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
