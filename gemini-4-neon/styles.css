@@ -1,0 +1,1710 @@
+/* ==========================================================================
+   ВЗРЫВ ИНТЕЛЛЕКТА — Gemini 4 Neon Edition
+   Design System: Precision Orbital Telemetry × Editorial Futurism
+   ========================================================================== */
+
+:root {
+  --bg-deep: #04060b;
+  --bg-surface: rgba(10, 15, 28, 0.72);
+  --bg-surface-strong: rgba(12, 18, 34, 0.9);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-glow: rgba(0, 240, 255, 0.35);
+
+  --text-primary: #eef4ff;
+  --text-secondary: #9fb0cc;
+  --text-muted: #657696;
+
+  /* Dynamic Act Accent Variables (mutated per slide via data-act) */
+  --accent: #00f0ff;
+  --accent-2: #ffb800;
+  --accent-rgb: 0, 240, 255;
+  --accent2-rgb: 255, 184, 0;
+
+  /* Semantic Epistemic Badges */
+  --fact-color: #00e5b0;
+  --spec-color: #ff9f1c;
+  --warn-color: #ff3b5c;
+  --phys-color: #8b7aff;
+
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Act Color Themes */
+body[data-act="1"] {
+  --accent: #00f0ff;
+  --accent-2: #3b82f6;
+  --accent-rgb: 0, 240, 255;
+  --accent2-rgb: 59, 130, 246;
+}
+body[data-act="2"] {
+  --accent: #ffb800;
+  --accent-2: #ff2a6d;
+  --accent-rgb: 255, 184, 0;
+  --accent2-rgb: 255, 42, 109;
+}
+body[data-act="3"] {
+  --accent: #a855f7;
+  --accent-2: #00ffa3;
+  --accent-rgb: 168, 85, 247;
+  --accent2-rgb: 0, 255, 163;
+}
+body[data-act="4"] {
+  --accent: #ffd166;
+  --accent-2: #38bdf8;
+  --accent-rgb: 255, 209, 102;
+  --accent2-rgb: 56, 189, 248;
+}
+body[data-act="5"] {
+  --accent: #ff3b5c;
+  --accent-2: #00e5b0;
+  --accent-rgb: 255, 59, 92;
+  --accent2-rgb: 0, 229, 176;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Persistent Ambient Canvas & Atmospheric Layers
+   ========================================================================== */
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 35%, rgba(3, 5, 10, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 6, 11, 0.52) 0%, transparent 14%, transparent 86%, rgba(4, 6, 11, 0.78) 100%);
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.5) 0px,
+    rgba(255, 255, 255, 0.5) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ==========================================================================
+   Top & Bottom Telemetry HUD
+   ========================================================================== */
+
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  padding: 0 clamp(18px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hud-top > * {
+  pointer-events: auto;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hud-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.hud-act-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  padding: 4px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  transition: all 0.45s var(--ease-expo);
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 15, 28, 0.65);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.hud-btn:hover, .hud-btn.active {
+  color: var(--text-primary);
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.14);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.18);
+}
+
+.hud-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  padding: 0 clamp(18px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hud-bottom > * {
+  pointer-events: auto;
+}
+
+.hud-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 15, 28, 0.72);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.16);
+  transform: translateY(-1px);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.slide-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 64px;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.slide-counter strong {
+  color: var(--text-primary);
+}
+
+.progress-rail {
+  flex: 1;
+  max-width: 520px;
+  margin: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+}
+
+.progress-seg {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-expo);
+  position: relative;
+}
+
+.progress-seg:hover {
+  height: 6px;
+  background: rgba(var(--accent-rgb), 0.65);
+}
+
+.progress-seg.passed {
+  background: rgba(var(--accent-rgb), 0.45);
+}
+
+.progress-seg.current {
+  flex: 2.2;
+  height: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.hud-hints {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-hints kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+body.hud-hidden .hud-top,
+body.hud-hidden .hud-bottom {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Deck Viewport & Slide Transitions
+   ========================================================================== */
+
+#deck {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  perspective: 1600px;
+}
+
+.slide {
+  position: absolute;
+  inset: 52px 0 48px 0;
+  padding: clamp(10px, 1.8vh, 22px) clamp(20px, 3.6vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 26px, -60px) scale(0.975);
+  filter: blur(6px);
+  transition:
+    opacity 0.65s var(--ease-cinematic),
+    transform 0.75s var(--ease-expo),
+    filter 0.65s var(--ease-cinematic),
+    visibility 0s linear 0.7s;
+  will-change: transform, opacity, filter;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity 0.65s var(--ease-cinematic),
+    transform 0.75s var(--ease-expo),
+    filter 0.55s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.slide.exit-left {
+  opacity: 0;
+  transform: translate3d(-48px, 0, -90px) scale(0.96);
+  filter: blur(6px);
+}
+
+.slide.exit-right {
+  opacity: 0;
+  transform: translate3d(48px, 0, -90px) scale(0.96);
+  filter: blur(6px);
+}
+
+.slide.warp-in {
+  transform: scale(1.06) translateZ(80px);
+}
+
+.slide-inner {
+  width: 100%;
+  max-width: 1260px;
+  height: 100%;
+  max-height: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.6vh, 18px);
+}
+
+/* Staggered reveal for active slide children */
+.slide .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease-expo), transform 0.7s var(--ease-expo);
+}
+.slide.active .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+.slide.active .reveal.d1 { transition-delay: 0.08s; }
+.slide.active .reveal.d2 { transition-delay: 0.16s; }
+.slide.active .reveal.d3 { transition-delay: 0.24s; }
+.slide.active .reveal.d4 { transition-delay: 0.34s; }
+.slide.active .reveal.d5 { transition-delay: 0.44s; }
+
+/* ==========================================================================
+   Typography & Shared Structural Components
+   ========================================================================== */
+
+.slide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.slide-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.badge-fact {
+  color: var(--fact-color);
+  background: rgba(0, 229, 176, 0.11);
+  border-color: rgba(0, 229, 176, 0.34);
+}
+
+.badge-spec {
+  color: var(--spec-color);
+  background: rgba(255, 159, 28, 0.12);
+  border-color: rgba(255, 159, 28, 0.38);
+}
+
+.badge-phys {
+  color: var(--phys-color);
+  background: rgba(139, 122, 255, 0.12);
+  border-color: rgba(139, 122, 255, 0.38);
+}
+
+.badge-warn {
+  color: var(--warn-color);
+  background: rgba(255, 59, 92, 0.12);
+  border-color: rgba(255, 59, 92, 0.38);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.slide-title {
+  font-size: clamp(22px, 2.75vw, 35px);
+  color: var(--text-primary);
+}
+
+.slide-title .accent {
+  color: var(--accent);
+  text-shadow: 0 0 28px rgba(var(--accent-rgb), 0.35);
+}
+
+.slide-subtitle {
+  margin-top: 5px;
+  font-size: clamp(13px, 1.25vw, 15.5px);
+  color: var(--text-secondary);
+  line-height: 1.42;
+  max-width: 780px;
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slide-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.slide-footer > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.source-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.source-line strong {
+  color: var(--text-secondary);
+}
+
+/* Panels & Glass Cards */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: clamp(12px, 1.5vw, 18px);
+  backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.45), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.panel-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.grid-2-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.grid-2-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Interactive Buttons & Segmented Controls */
+.seg-control {
+  display: inline-flex;
+  background: rgba(4, 7, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.45), 0 0 12px rgba(var(--accent-rgb), 0.18);
+}
+
+.seg-btn.spec-active.active {
+  background: rgba(255, 159, 28, 0.22);
+  color: var(--spec-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 159, 28, 0.55);
+}
+
+.pill-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.pill-btn:hover, .pill-btn.active {
+  color: var(--text-primary);
+  border-color: rgba(var(--accent-rgb), 0.65);
+  background: rgba(var(--accent-rgb), 0.16);
+}
+
+/* Custom Range Sliders */
+input[type="range"].neon-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].neon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  border: 2px solid #04060b;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].neon-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Chart Canvas Containers */
+.chart-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.chart-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Metric Big Numbers */
+.metric-big {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.45vw, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   SLIDE 1: Hero Title (Event Horizon)
+   ========================================================================== */
+
+.hero-inner {
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 2.2vh, 24px) !important;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 255, 0.34);
+  background: rgba(0, 240, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7df9ff;
+  backdrop-filter: blur(12px);
+}
+
+.hero-title {
+  font-size: clamp(46px, 7.6vw, 102px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 15%, #b9f3ff 62%, #00e5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 38px rgba(0, 240, 255, 0.32));
+}
+
+.hero-title-sub {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(18px, 2.3vw, 30px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffd166;
+  -webkit-text-fill-color: #ffd166;
+  filter: drop-shadow(0 0 22px rgba(255, 209, 102, 0.36));
+}
+
+.hero-lead {
+  max-width: 720px;
+  font-size: clamp(14.5px, 1.45vw, 18px);
+  line-height: 1.55;
+  color: #c7d6ec;
+}
+
+.hero-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 6px;
+}
+
+.hero-stat {
+  background: rgba(8, 13, 25, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 12px;
+  padding: 12px 14px;
+  backdrop-filter: blur(14px);
+  text-align: left;
+}
+
+.hero-stat-val {
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hero-stat-val.gold { color: #ffd166; }
+.hero-stat-val.mint { color: #00ffa3; }
+
+.hero-stat-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.hero-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  background: rgba(0, 240, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-expo);
+}
+
+.hero-cta:hover {
+  background: rgba(0, 240, 255, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+}
+
+/* ==========================================================================
+   SLIDE 2: Prophecy Monoliths
+   ========================================================================== */
+
+.monolith {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  transition: transform 0.3s var(--ease-expo), border-color 0.3s ease;
+}
+
+.monolith:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+.monolith-year {
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.monolith-author {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.monolith-work {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.monolith-quote {
+  font-size: clamp(12.5px, 1.15vw, 14px);
+  line-height: 1.5;
+  color: #dbe6f7;
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  font-style: italic;
+}
+
+.monolith-orig {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.monolith-tag {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+}
+
+.timeline-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  gap: 12px;
+}
+
+.timeline-ribbon .now-pin {
+  color: #04060b;
+  background: var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLIDE 4: Triple Exponentials
+   ========================================================================== */
+
+.exp-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.exp-card {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: rgba(12, 18, 34, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.exp-card.c2 { border-left-color: #00ffa3; }
+.exp-card.c3 { border-left-color: #ffb800; }
+
+.exp-card:hover, .exp-card.active {
+  background: rgba(20, 29, 52, 0.92);
+  transform: translateX(3px);
+}
+
+.exp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.exp-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exp-card-stat {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.exp-card.c2 .exp-card-stat { color: #00ffa3; }
+.exp-card.c3 .exp-card-stat { color: #ffb800; }
+
+.exp-card-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   SLIDE 6: Recursive Simulator Controls
+   ========================================================================== */
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.slider-label strong {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.regime-box {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+.regime-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.regime-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   SLIDE 7: Speed Superintelligence Dual Clocks
+   ========================================================================== */
+
+.clock-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.clock-readout {
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.clock-readout.hyper {
+  color: var(--accent);
+  text-shadow: 0 0 22px rgba(var(--accent-rgb), 0.45);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.spec-table th, .spec-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+}
+
+.spec-table th {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.spec-table td.bio { color: #ff8aa0; font-family: var(--font-mono); }
+.spec-table td.si { color: #00ffa3; font-family: var(--font-mono); font-weight: 600; }
+
+/* ==========================================================================
+   SLIDE 8: Country of Geniuses
+   ========================================================================== */
+
+.domain-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.domain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.compression-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comp-row-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.comp-track {
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.comp-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.65s var(--ease-expo);
+}
+
+/* ==========================================================================
+   SLIDE 9: Bostrom Triad & Cognitive Ladder
+   ========================================================================== */
+
+.triad-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.triad-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(12, 16, 30, 0.72);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.28s var(--ease-expo);
+}
+
+.triad-card:hover, .triad-card.active {
+  border-color: rgba(var(--accent-rgb), 0.65);
+  background: rgba(var(--accent-rgb), 0.12);
+  transform: translateY(-3px);
+}
+
+.triad-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.triad-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.triad-short {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.ladder-track {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  height: 100%;
+}
+
+.ladder-step {
+  flex: 1;
+  border-radius: 11px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.ladder-step.horizon {
+  background: linear-gradient(155deg, rgba(168, 85, 247, 0.22), rgba(0, 255, 163, 0.14));
+  border-color: rgba(0, 255, 163, 0.5);
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.18);
+}
+
+.ladder-entity {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ladder-cap {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.38;
+  margin-top: 6px;
+}
+
+.ladder-blind {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-2);
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   SLIDE 10: AI 2027 Phase Scrubber
+   ========================================================================== */
+
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.phase-node {
+  padding: 12px;
+  border-radius: 11px;
+  background: rgba(10, 15, 28, 0.72);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-expo);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.phase-node:hover, .phase-node.active {
+  border-color: rgba(var(--accent-rgb), 0.7);
+  background: rgba(var(--accent-rgb), 0.13);
+  transform: translateY(-2px);
+}
+
+.phase-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.phase-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.phase-mini {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.phase-detail {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ==========================================================================
+   SLIDE 11: Scientific Discovery Avalanche
+   ========================================================================== */
+
+.avalanche-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+}
+
+.ava-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ava-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.ava-list li {
+  padding-left: 12px;
+  position: relative;
+}
+
+.ava-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent-2);
+}
+
+.ava-shift {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+}
+
+/* ==========================================================================
+   SLIDE 13: Cosmic Power Ruler (Landauer to Kardashev II)
+   ========================================================================== */
+
+.ruler-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.ruler-item {
+  display: grid;
+  grid-template-columns: 155px 1fr 98px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(10, 15, 28, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ruler-item:hover, .ruler-item.active {
+  border-color: rgba(var(--accent-rgb), 0.65);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.ruler-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ruler-bar-bg {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ruler-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #38bdf8, #ffd166);
+  transition: width 0.6s var(--ease-expo);
+}
+
+.ruler-watts {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-align: right;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   SLIDE 14: Orthogonality & Instrumental Convergence
+   ========================================================================== */
+
+.goal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.converge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+}
+
+.converge-card {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 59, 92, 0.07);
+  border: 1px solid rgba(255, 59, 92, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.converge-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ff6b84;
+}
+
+.converge-card p {
+  font-size: 12px;
+  color: #dbe6f7;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   SLIDE 15: Four Branches of the Horizon
+   ========================================================================== */
+
+.branch-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-expo);
+}
+
+.branch-card.b-good { border-top: 3px solid #00e5b0; }
+.branch-card.b-lock { border-top: 3px solid #ffb800; }
+.branch-card.b-loss { border-top: 3px solid #ff3b5c; }
+.branch-card.b-flat { border-top: 3px solid #60a5fa; }
+
+.branch-card:hover, .branch-card.active {
+  transform: translateY(-4px);
+  background: rgba(18, 25, 44, 0.92);
+}
+
+.branch-head {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.branch-body {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.branch-lever {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   SLIDE 16: Finale
+   ========================================================================== */
+
+.finale-inner {
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 2.2vh, 22px) !important;
+}
+
+.finale-quote {
+  max-width: 860px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+.finale-quote em {
+  font-style: normal;
+  color: #00e5b0;
+  text-shadow: 0 0 24px rgba(0, 229, 176, 0.35);
+}
+
+.finale-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.finale-pillar {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(10, 15, 28, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.finale-pillar-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+}
+
+.finale-pillar h4 {
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.finale-pillar p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Overview Grid Modal & Sources Modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(3, 5, 11, 0.88);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(20px, 4vw, 54px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-header h3 {
+  font-size: 20px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+
+.overview-tile {
+  padding: 14px;
+  border-radius: 11px;
+  background: rgba(12, 18, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overview-tile:hover, .overview-tile.current {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.14);
+  transform: translateY(-2px);
+}
+
+.overview-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.overview-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.overview-act {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.sources-scroll {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-right: 6px;
+}
+
+.source-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(12, 18, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.source-item strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   Responsive Safeguards
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hud-hints { display: none; }
+}
+
+@media (max-width: 780px) {
+  .grid-2, .grid-2-wide, .grid-2-aside, .grid-3, .finale-pillars, .hero-telemetry, .sources-scroll {
+    grid-template-columns: 1fr;
+  }
+  .slide { overflow-y: auto; justify-content: flex-start; }
+  .slide-inner { max-height: none; height: auto; }
+}
