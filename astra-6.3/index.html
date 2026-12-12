@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0216ec" />
+    <title>Интеллектный взрыв — Будущее ИИ</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" as="image" href="assets/cover.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="deck.js" defer></script>
+  </head>
+  <body>
+    <main id="stage" aria-label="Будущее ИИ" aria-roledescription="презентация">
+      <div id="slides"></div>
+      <header>
+        <button id="home" aria-label="К началу">
+          <svg viewBox="0 0 48 48" id="mark"></svg>Будущее ИИ
+        </button>
+        <div id="count" aria-live="polite"></div>
+        <button
+          data-panel="index"
+          aria-label="Все слайды"
+          title="Все слайды (M)"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"
+            />
+          </svg>
+        </button>
+        <button id="full" aria-label="Полный экран" title="Полный экран (F)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14" />
+          </svg>
+        </button>
+      </header>
+      <footer>
+        <button data-panel="sources" id="sources" title="Источники (S)">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"
+            /></svg
+          >Источники
+        </button>
+        <nav aria-label="Шкала слайдов"></nav>
+        <button id="prev" aria-label="Предыдущий слайд">
+          <svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20" /></svg>
+        </button>
+        <button id="next" aria-label="Следующий слайд">
+          <svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" /></svg>
+        </button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="panelTitle">
+      <button id="close" aria-label="Закрыть">×</button>
+      <h2 id="panelTitle"></h2>
+      <div id="panel"></div>
+    </dialog>
+    <noscript>Для показа слайдов включите JavaScript.</noscript>
+  </body>
+</html>
