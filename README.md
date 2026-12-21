@@ -61,10 +61,13 @@
 
 | Модель | Запуск (МСК) | Оболочка и настройки | Слайдов | Смотреть | Директория |
 |---|---|---|---|---|---|
+| **Claude Opus 5.6** (`claude-opus-5-6`) | 2026-12-21 | Claude Code 2.1.354, effort `medium`, bypass permissions | 21 | [смотреть](https://rai220.github.io/intelligence-explosion-bench/opus-5.6/) | [`opus-5.6/`](opus-5.6/) |
 | **Gemini 4 Neon** (`gemini-4-neon`) | 2026-12-05 | Antigravity CLI, effort `high` | 16 | [смотреть](https://rai220.github.io/intelligence-explosion-bench/gemini-4-neon/) | [`gemini-4-neon/`](gemini-4-neon/) |
 | **Kimi K3.1 Pro** (`kimi-k3.1-pro`) | 2026-12-04 | Kimi Code CLI 2.9.0, auto mode | 17 | [смотреть](https://rai220.github.io/intelligence-explosion-bench/kimi-k3.1-pro/) | [`kimi-k3.1-pro/`](kimi-k3.1-pro/) |
 | **GPT-6.2 Astra** (`gpt-6.2-astra`) | 2026-12-01 | Codex CLI 0.171.0, effort `ultra` | 12 | [смотреть](https://krestnikov.org/intelligence-explosion-bench/gpt-6.2-astra/) | [`gpt-6.2-astra/`](gpt-6.2-astra/) |
 | **Claude Opus 5.5** (`claude-opus-5-5`) | 2026-11-27 | Claude Code, effort `xhigh`, auto mode | 24 | [смотреть](https://rai220.github.io/intelligence-explosion-bench/opus-5.5/) | [`opus-5.5/`](opus-5.5/) |
+
+![Claude Opus 5.6 — титульный слайд](opus-5.6/screen.jpg)
 
 ![Gemini 4 Neon — титульный слайд](gemini-4-neon/screen.jpg)
 
