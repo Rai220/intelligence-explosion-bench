@@ -49,40 +49,49 @@
 
   const LOGX = sec => 110 + Math.log10(sec) / 12 * 1390;           // ось «рога»
 
+  /* ---------- рельеф предгорий: единицы мира, море на нуле ---------- */
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const vn = (x, y) => { const a = Math.floor(x), b = Math.floor(y); let u = x - a, v = y - b; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (hash(a, b) * (1 - u) + hash(a + 1, b) * u) * (1 - v) + (hash(a, b + 1) * (1 - u) + hash(a + 1, b + 1) * u) * v; };
+  function terrain(x, z) {
+    let h = 0, a = 1, f = .055; for (let o = 0; o < 5; o++) { const r = 1 - Math.abs(vn(x * f + 40, z * f + 90) * 2 - 1); h += r * r * a; a *= .48; f *= 2.05; }
+    const near = Math.min(1, Math.max(0, (-z - 20) / 26)), pk = Math.exp(-((x - 36) ** 2 / 330 + (z + 72) ** 2 / 520)), base = 2.2 + 4.2 * Math.min(1, Math.max(0, (x + 70) / 110));
+    return (h * base + pk * (17 + h * 7)) * near * near * (3 - 2 * near) - 1.6;
+  }
+  // плотная упаковка k шаров: притяжение к центру и отталкивание
+  function pack(k, r, seed) { const R = rng(seed), P = Array.from({ length: k }, () => [gauss(R) * r * 2, gauss(R) * r * 2, gauss(R) * r * 2]); for (let it = 0; it < 260; it++) { for (const p of P) for (let c = 0; c < 3; c++) p[c] *= .985; for (let i = 0; i < k; i++) for (let j = 0; j < i; j++) { const d = [0, 1, 2].map(c => P[i][c] - P[j][c]), l = Math.hypot(...d) || 1; if (l < 2 * r) for (let c = 0; c < 3; c++) { const m = d[c] / l * (2 * r - l) * .5; P[i][c] += m; P[j][c] -= m; } } } return P; }
+  const PA = pack(31, 24, 5), PB = pack(97, 24, 9);
+
   /* ---------- формы ---------- */
   const F = {
     cover: () => make(1, () => [1262, 700, 0, 0, 1]),
-    good: n => make(n, i => i ? [1400, 210, 0, 1, 2.2] : [1180, 690, 0, 0, 1]),
+    good: n => make(n, i => i ? [1400, 210, 60, 1, 2.6] : [1180, 690, 0, 0, 1]),
     loop: n => make(n, i => { const a = i / n * TAU - TAU / 4; return [1150 + 270 * Math.cos(a), 450 + 270 * Math.sin(a), 0, 0, 1]; }),
     zeno: n => make(n, i => [820 + (2 - 2 ** (1 - i)) / 2 * 620, 740 - i * 66, 0, i ? 1 : 0, 1]),
     metr: (n, st) => make(n, i => [metrX(METR[i].y), metrY(METR[i].v, st), 0, 0, i > 14 ? 1.5 : 1]),
     aeci: n => make(n, i => { if (i < 18) return [aeciX(AECI[i].y), aeciY(AECI[i].v), 0, 0, 1]; const y = 2026.86 + (i - 17) / 14 * 2.13; return [aeciX(y), aeciY(184.6 + (y - 2026.86) * 32.3), 0, 1, .62]; }),
-    code: n => make(n, i => [112 + (i % 8) * 82, 112 + (i >> 3) * 82, 0, i < 58 ? 1 : 2, i < 58 ? 1 : .8]),
-    agents: n => make(n, i => { const h = i < 31, k = h ? i : i - 31, r = Math.sqrt(k + .5) * 23, a = k * 2.39996; return [(h ? 250 : 860) + r * Math.cos(a), 262 + r * Math.sin(a), 0, h ? 0 : 1, 1]; }),
-    speed: n => make(n, i => { const a = i < 13, b = !a && i < 30, k = a ? i : b ? i - 13 : i - 30, y = a ? 426 : b ? 566 : 706; return [92 + Math.floor(k / 4) * 25.6, y + (k % 4) * 17, 0, a || b ? 0 : 1, 1]; }),
+    code: n => make(n, i => { const x = i % 8, y = i >> 3; return [112 + x * 82, 112 + y * 82, 40 * Math.sin(x * .9 + y * .6), i < 58 ? 1 : 2, i < 58 ? 1 : .86]; }),
+    agents: n => make(n, i => { const h = i < 31, q = h ? PA[i] : PB[i - 31]; return [(h ? 240 : 860) + q[0], (h ? 330 : 270) + q[1], q[2], h ? 0 : 1, 1]; }),
+    speed: n => make(n, i => { const a = i < 13, b = !a && i < 30, k = a ? i : b ? i - 13 : i - 30, y = a ? 438 : b ? 578 : 718; return [96 + Math.floor(k / 4) * 25.4, y + (k % 2) * 25, (k >> 1 & 1) * 25, a || b ? 0 : 1, 1]; }),
     fuel: n => {
       const L = FUEL.map(f => Math.log(f[1])), T = L.reduce((a, b) => a + b, 0), c = []; let left = n;
       L.forEach((l, i) => { const k = i === L.length - 1 ? left : Math.round(n * l / T); c.push(k); left -= k; });
       const map = []; c.forEach((k, r) => { for (let j = 0; j < k; j++) map.push([r, j, k]); });
-      return make(n, i => { const [r, j, k] = map[i], w = fuelX(FUEL[r][1]) - fuelX(1), col = Math.ceil(k / 4); return [fuelX(1) + 6 + Math.floor(j / 4) / Math.max(1, col - 1) * (w - 12), fuelY(r) - 21 + (j % 4) * 14, 0, FUEL[r][3], 1]; });
+      return make(n, i => { const [r, j, k] = map[i], w = fuelX(FUEL[r][1]) - fuelX(1), col = Math.ceil(k / 4); return [fuelX(1) + 10 + Math.floor(j / 4) / Math.max(1, col - 1) * (w - 20), fuelY(r) - 9 + (j % 2) * 18, (j >> 1 & 1) * 18, FUEL[r][3], 1]; });
     },
-    riemann: n => make(n, (i, R, u) => { const z = zeta(u * 60); return [1010 + z[0] * 122, 440 - z[1] * 122, 0, 0, .7 + u * .7]; }),
-    foothills: n => {
-      const ridge = (x, k) => { let h = 0; for (let o = 1; o < 6; o++) h += Math.abs(Math.sin(x * .0021 * o * 1.7 + k * 3.1 + o * o)) / o; return h; };
-      return make(n, (i, R) => { const k = Math.floor(R() * 5), x = -250 + R() * 2100, up = Math.exp((x - 1540) / 190) * 330; const top = 640 + k * 34 - ridge(x, k) * (52 - k * 6) - (k < 2 ? Math.min(430, up) : 0); return [x, R() < .55 ? top : top + R() ** 1.6 * (800 - top), 0, k > 2 ? 0 : k > 0 ? 2 : 1, .7 + R() * .9]; });
-    },
+    riemann: n => make(n, (i, R, u) => { const z = zeta(u * 60); return [985 + z[0] * 88, 420 - z[1] * 88, 460 - u * 840, 0, .75 + u * .5]; }),
+    foothills: n => make(n, (i, R) => { let x, z, h, k = 0; if (i < n * .3) { const u = (i / n) / .3, a = u * 15; x = 36 + (1 - u) * (26 * Math.cos(a) - 34 * (1 - u)); z = -72 + (1 - u) * 24 * Math.sin(a) + 14 * (1 - u); h = terrain(x, z); return [800 + x * 100, 770 - Math.max(.2, h + .35) * 100, -z * 100, 1, 1.35]; } do { x = (R() - .5) * 170; z = -26 - R() * 92; h = terrain(x, z); k++; } while (h < .4 && k < 60); return [800 + x * 100, 770 - (Math.max(0, h) + .15) * 100, -z * 100, 0, .5 + R() * .5]; }),
     sim: (n, st, sim) => {
       const P = sim.pts.filter(p => p[1] <= 325), at = x => { const j = Math.min(P.length - 1, Math.max(0, Math.round((x - P[0][0]) / .02))); return P[j][1]; };
       const x0 = P[0][0], x1 = P[P.length - 1][0], cum = [0];
       for (let j = 1; j < P.length; j++) cum.push(cum[j - 1] + Math.hypot(simX(P[j][0]) - simX(P[j - 1][0]), simY(P[j][1]) - simY(P[j - 1][1])));
       const line = n * .3;
       return make(n, (i, R) => {
-        if (i < line) { const L = i / line * cum[cum.length - 1]; let a = 0, b = cum.length - 1; while (b - a > 1) { const m = (a + b) >> 1; cum[m] < L ? a = m : b = m; } const f = (L - cum[a]) / ((cum[b] - cum[a]) || 1); return [simX(P[a][0] + (P[b][0] - P[a][0]) * f), simY(P[a][1] + (P[b][1] - P[a][1]) * f), 0, 1, 1.9]; }
-        const x = x0 + (x1 - x0) * Math.sqrt(R()), v = at(x); return [simX(x), simY(180 + (v - 180) * R()), 0, 0, .8];
+        if (i < line) { const L = i / line * cum[cum.length - 1]; let a = 0, b = cum.length - 1; while (b - a > 1) { const m = (a + b) >> 1; cum[m] < L ? a = m : b = m; } const f = (L - cum[a]) / ((cum[b] - cum[a]) || 1); return [simX(P[a][0] + (P[b][0] - P[a][0]) * f), simY(P[a][1] + (P[b][1] - P[a][1]) * f), (i % 5) * 26, 1, 1.7]; }
+        const x = x0 + (x1 - x0) * Math.sqrt(R()), v = at(x); return [simX(x), simY(180 + (v - 180) * R()), R() * 104, 0, .9];
       });
     },
-    squeeze: n => make(n, i => { const d = i, y = Math.floor(d / 365.25), k = d - Math.floor(y * 365.25), col = Math.floor(k / 27), row = k % 27; const q = .86, W = 1450 * (1 - q) / (1 - q ** 22.43), x0 = 76 + W * (1 - q ** y) / (1 - q), w = W * q ** y; return [x0 + col / 14 * w * .9, 470 + row * 12.2, 0, y > 18 ? 1 : 0, y > 18 ? .9 : 1]; }),
-    horn: n => make(n, (i, R) => { const u = Math.pow(R(), .62), a = R() * TAU, r = 5 + 185 * Math.pow(u, 5) + gauss(R) * (1 + 8 * u * u); return [LOGX(1) + u * 1390, 592 + r * Math.cos(a), r * Math.sin(a), u > .955 ? 1 : 0, .7 + R() * .7]; }),
+    squeeze: n => make(n, i => { const y = Math.floor(i / 365.25), k = i - Math.floor(y * 365.25), q = .86, W = 1440 * (1 - q) / (1 - q ** 22.43), x0 = 84 + W * (1 - q ** y) / (1 - q), w = W * q ** y; return [x0 + (k % 4) / 4 * w * .8, 790 - Math.floor(k / 16) * 14, (k >> 2 & 3) * 26, y > 18 ? 1 : 0, y > 18 ? .95 : 1]; }),
+    horn: n => make(n, (i, R) => { const u = Math.pow(R(), .62), a = R() * TAU, r = 5 + 185 * Math.pow(u, 5) + gauss(R) * (1 + 7 * u * u); return [LOGX(1) + u * 1390, 592 + r * Math.cos(a), r * Math.sin(a), u > .955 ? 1 : 0, .7 + R() * .7]; }),
     cube: n => make(n, i => [1130 + ((i & 31) - 15.5) * 15.5, 440 + ((i >> 5 & 31) - 15.5) * 15.5, ((i >> 10) - 15.5) * 15.5, ((i * 2654435761 >>> 0) % 29) ? 0 : 1, ((i * 2654435761 >>> 0) % 29) ? 1 : 2]),
     days: (n, st) => [
       () => make(n, (i, R, u) => { const t = u * TAU, r = 215 + 82 * Math.cos(3 * t), b = R() * TAU, w = 30 * Math.sqrt(R()); return [1160 + r * Math.cos(2 * t) + w * Math.cos(b), 440 + r * Math.sin(2 * t) + w * Math.sin(b), 110 * Math.sin(3 * t) + gauss(R) * 14, R() < .12 ? 1 : 0, .7 + R() * .7]; }),
@@ -90,9 +99,9 @@
       () => make(n, (i, R) => { const y = (R() - .5) * 860, a = y * .0135, rung = R() < .3; const j = 9 * gauss(R); if (rung) { const q = Math.round(y / 26) * 26, b = q * .0135, w = (R() * 2 - 1) * 150; return [1160 + w * Math.cos(b), 440 + q + gauss(R) * 2.5, w * Math.sin(b), w > 0 ? 1 : 0, 1]; } const s = R() < .5 ? 0 : Math.PI; return [1160 + 155 * Math.cos(a + s) + j, 440 + y + gauss(R) * 7, 155 * Math.sin(a + s) + gauss(R) * 9, s ? 0 : 1, .8 + R() * .7]; }),
       () => make(n, (i, R) => { if (i < n * .14) { const z = R() * 2 - 1, a = R() * TAU, q = Math.sqrt(1 - z * z); return [1160 + 74 * q * Math.cos(a), 440 + 74 * z, 74 * q * Math.sin(a), 1, 1.2]; } const k = Math.floor(R() * 9), a = R() * TAU, r = 150 + k * 21 + gauss(R) * 3, i1 = k * .72, x = r * Math.cos(a), z = r * Math.sin(a); return [1160 + x, 440 + z * Math.sin(i1), z * Math.cos(i1), 0, .7 + R() * .6]; })
     ][st](),
-    eclipse: n => { const near = (a, c, w) => { const d = Math.atan2(Math.sin(a - c), Math.cos(a - c)) / w; return Math.exp(-d * d); }; const red = Math.round(n * .05); return make(n, (i, R) => { const isR = i < red, a = (isR ? R() * .05 : .05 + R() * .95) * TAU - .62, st = .45 + .9 * Math.pow(Math.abs(Math.sin(a * 3.5 + 1) * Math.cos(a * 1.5)), 1.6) + .25 * Math.sin(a * 23); let r = 252 - Math.log(R() + 1e-6) * 70 * Math.max(.25, st) * (.42 + .9 * Math.abs(Math.sin(a))) * (1 - .82 * near(a, -2.82, .5)) * (1 - .8 * near(a, .36, .42)) * (1 - .6 * near(a, 2.2, .45)); { const x = 800 + r * Math.cos(a), y = 450 + r * Math.sin(a); if ((x < 440 && (y < 440 || y > 840)) || (x > 1165 && y > 500) || (x < 630 && y > 850)) r = 252 + R() * R() * 90; } return [800 + r * Math.cos(a), 450 + r * Math.sin(a), 0, isR ? 1 : 0, .7 + R() * .6]; }); },
-    brake: n => { const top = x => x < 600 ? 822 : 800 - 240 * Math.pow(Math.min(1, (x - 600) / 900), .55) - 22 * Math.sin(x * .02); return make(n, (i, R) => { if (i < n * .05) return [600 + R() * 9, 500 + R() * 510, 0, 1, 1]; const x = R() < .12 ? -250 + R() * 850 : 612 + R() * 1240, t = top(x); return [x, t + (1010 - t) * R(), 0, R() < .1 ? 2 : 0, .6 + R() * .8]; }); },
-    fork: n => make(n, (i, R) => { const x = -250 + R() * 2100, b = i & 1 ? 1 : -1, d = Math.max(0, x - 640), m = 560 * (1 - Math.exp(-d / 900)) * .62, w = 26 + d * (b > 0 ? .045 : .05), g = gauss(R); return [x, 458 + b * m * .58 + g * w * .55 + (b > 0 ? Math.sin(d * .03 + g * 4) * d * .018 : Math.sin(d * .008) * 10), g * 40, d < 1 ? 2 : b > 0 ? 0 : 1, .7 + R() * .6]; }),
+    eclipse: n => { const near = (a, c, w) => { const d = Math.atan2(Math.sin(a - c), Math.cos(a - c)) / w; return Math.exp(-d * d); }; const red = Math.round(n * .05); return make(n, (i, R) => { const isR = i < red, a = (isR ? R() * .05 : .05 + R() * .95) * TAU - .62, st = .45 + .9 * Math.pow(Math.abs(Math.sin(a * 3.5 + 1) * Math.cos(a * 1.5)), 1.6) + .25 * Math.sin(a * 23); let r = 252 - Math.log(R() + 1e-6) * 70 * Math.max(.25, st) * (.42 + .9 * Math.abs(Math.sin(a))) * (1 - .82 * near(a, -2.82, .5)) * (1 - .8 * near(a, .36, .42)) * (1 - .6 * near(a, 2.2, .45)); { const x = 800 + r * Math.cos(a), y = 450 + r * Math.sin(a); if ((x < 440 && (y < 440 || y > 840)) || (x > 1165 && y > 500) || (x < 650 && y > 825)) r = 252 + R() * R() * 90; } return [800 + r * Math.cos(a), 450 + r * Math.sin(a), gauss(R) * (6 + (r - 250) * .35), isR ? 1 : 0, .7 + R() * .6]; }); },
+    brake: n => make(n, (i, R) => { const x = 622 + R() ** .8 * 1500, z = i < n * .4 ? R() * 30 : R() ** 1.5 * 1500, u = Math.min(1, (x - 622) / 900), top = 40 + 330 * u ** .6 + 26 * Math.sin(x * .013 + z * .004) + z * .06 * u, y = i < n * .4 ? 822 - top * Math.sqrt(R()) : 822 - top; return [x, y + gauss(R) * 3, z, R() < .16 - .0001 * (822 - y) ? 2 : y < 832 - top ? 1 : 0, .7 + R() * .7]; }),
+    fork: n => make(n, (i, R) => { const u = R(), z = -420 + u ** 2.1 * 14000, s = i & 1 ? 1 : -1, d = Math.max(0, z - 700), g = gauss(R), w = 58 + z * .05, side = s * (d * .5 + 260 * (1 - Math.exp(-d / 700))); const chaos = s < 0 ? Math.sin(z * .004 + g * 3) * d * .07 : Math.sin(z * .0016) * d * .02; return [800 + side + g * w + chaos, 884 - Math.abs(gauss(R)) * (6 + (s < 0 ? d * .035 : d * .008)), z, d < 1 ? 2 : s > 0 ? 1 : 0, .6 + R() * .8]; }),
     end: n => {
       const c = document.createElement('canvas'); c.width = 1600; c.height = 640; const x = c.getContext('2d', { willReadFrequently: true });
       x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
@@ -102,36 +111,39 @@
       for (let i = 0; i < 1600 * 640; i++) if (D[i * 4 + 3] > 128) on.push(i);
       if (!on.length) on.push(800 + 1600 * 300);
       return make(n, (i, R) => {
-        if (R() < .2) { const a = R() * TAU, r = 330 + (-Math.log(R() + 1e-6)) * 330 * (.55 + .45 * Math.pow(Math.abs(Math.sin(a * 12)), 6)); const y = 340 + r * Math.sin(a); return [800 + r * 1.35 * Math.cos(a), R() < Math.min(.85, (y - 430) / 260) ? 340 - r * Math.sin(a) : y, 0, 1, .8]; }
-        const k = on[R() * on.length | 0]; return [k % 1600 + R(), (k / 1600 | 0) + R(), 0, 0, 1];
+        if (R() < .05) { const a = R() * TAU, r = 330 + (-Math.log(R() + 1e-6)) * 330 * (.55 + .45 * Math.pow(Math.abs(Math.sin(a * 12)), 6)); const y = 340 + r * Math.sin(a); return [800 + r * 1.35 * Math.cos(a), y > 600 ? 600 - R() * 500 : y, 160 + R() * 2600, 1, 1.3]; }
+        const k = on[R() * on.length | 0]; return [k % 1600 + R(), (k / 1600 | 0) + R(), R() < .55 ? -30 : -30 + R() * 90, 0, 1];
       });
     }
   };
 
-  /* ---------- небо и чернила: от ночи к утру ---------- */
-  const N = '#FFF1D8', D = '#1B0B2E';
+  /* ---------- кадры: небо, горизонт, море, лодка, материалы ----------
+     hor / sea — экранная высота горизонта и уровня моря в плоскости сцены, px.
+     boat: [x на экране, глубина, масштаб]; m: материалы бусин по классам
+     (0 жемчуг, 1 золото, 2 коралл, 3 слива, -1 — просто цвет). */
+  const N = '#FFF3DE', D = '#1B0B2E';
   const T = {
-    cover: { bg: '#0B0D2A', halo: '#2B2F86', disc: '#2B2F86', ink: N, sun: [1262, 700, 0, 74], dot: '#FFE3B0', acc: '#FFC46B', size: 54, play: 1 },
-    good: { bg: '#10123C', halo: '#333A9C', disc: '#333A9C', ink: N, sun: [1400, 210, 0, 82], dot: '#8FA0FF', acc: '#FFD08A', size: 44, drift: 5, play: 1 },
-    loop: { bg: '#181650', halo: '#4238A6', disc: '#4238A6', ink: N, sun: [1150, 450, 0, 90], dot: '#FFD08A', acc: '#FFD08A', size: 44, piv: [1150, 450, 0], spin: [0, 0, 1.1] },
-    zeno: { bg: '#2A1A66', halo: '#6238B2', disc: '#6238B2', ink: N, sun: [1440, 1010, 60, 96], dot: '#FFF1D8', acc: '#FFC978', size: 30 },
-    metr: { bg: '#43186B', halo: '#7E3099', disc: '#94389F', ink: N, sun: [1530, 1010, 110, 100], dot: '#FFD27A', acc: '#FFD27A', size: 21 },
-    aeci: { bg: '#641A6C', halo: '#9A2F83', disc: '#B4408A', ink: N, sun: [1500, 1030, 150, 104], dot: '#FFD98A', acc: '#FFB3C4', size: 18 },
-    code: { bg: '#8A1C62', halo: '#A92E68', disc: '#C24470', ink: N, sun: [400, 1010, 190, 110], dot: N, acc: '#FFD35C', dim: '#5A0E45', size: 56 },
-    agents: { bg: '#AE2250', halo: '#C43A50', disc: '#D95452', ink: N, sun: [1560, 1060, 250, 112], dot: N, acc: '#FFD35C', size: 34 },
-    speed: { bg: '#C42C3C', halo: '#CE4238', disc: '#DB5A3A', ink: '#FFFAEE', sun: [860, 1120, 330, 116], dot: '#FFFAEE', acc: '#FFE07A', size: 14 },
-    fuel: { bg: '#F0642F', halo: '#FF9440', disc: '#FFA94C', ink: D, sun: [1500, 980, 260, 120], dot: D, acc: '#FFF6D6', size: 10 },
-    riemann: { bg: '#FF8424', halo: '#FFB347', disc: '#FFC65C', ink: D, sun: [1010, 440, 122, 122], dot: '#3A0B3C', acc: '#FFF6D6', size: 6.4 },
-    foothills: { bg: '#FFA52B', halo: '#FFD061', disc: '#FFE48E', ink: D, sun: [1330, 520, 120, 126], dot: '#4A0E3A', acc: '#E8562A', dim: '#A5243F', size: 6.5, drift: .8, play: 1 },
-    sim: { bg: '#FFBF3A', halo: '#FFD873', disc: '#FFE79C', ink: D, sun: [1420, 210, 90, 130], dot: '#C2410F', acc: '#5B0F4A', size: 3.4 },
-    squeeze: { bg: '#FFD24F', halo: '#FFE58F', disc: '#FFEFB4', ink: D, sun: [1530, 650, 120, 134], dot: '#6B1548', acc: '#D8322A', size: 6.6 },
-    horn: { bg: '#FFE07A', halo: '#FFEFB4', disc: '#FFF8DC', ink: D, sun: [1500, 592, 205, 138], dot: '#7A1B52', acc: '#E8432A', size: 2.7, piv: [800, 592, 0], spin: [.5, 0, 0] },
-    cube: { bg: '#FFEAA0', halo: '#FFF6D4', disc: '#FFFBEA', ink: D, sun: [1130, 440, 330, 142], dot: '#5B1452', acc: '#F0532B', size: 3.6, piv: [1130, 440, 0], rot: [.5, .4, 0], spin: [0, .22, 0] },
-    days: { bg: '#FFF0BC', halo: '#FFF9E0', disc: '#FFFDF2', ink: D, sun: [1160, 440, 340, 146], dot: '#4B1160', acc: '#E8432A', size: 2.5, alpha: .85, piv: [1160, 440, 0], rot: [.35, 0, 0], spin: [0, .4, 0], play: 1 },
-    eclipse: { bg: '#0A070F', halo: '#431426', disc: '#000000', ink: '#FFF1D8', acc: '#FF3B30', sun: [800, 450, 250, 74], dot: '#FFE9C4', size: 2, alpha: .75, piv: [800, 450, 0], play: 1 },
-    brake: { bg: '#CFDADD', halo: '#EDF2F1', disc: '#FBFCFA', ink: '#12222E', foot: '#F6FBFA', acc: '#C4261D', sun: [300, 740, 90, 120], dot: '#1D4C60', dim: '#2F6B80', size: 2.3, alpha: .85, rot: [0, 0, 0, 9] },
-    fork: { bg: '#FFD3AE', halo: '#FFEAD6', disc: '#FFF6EC', ink: D, acc: '#D94A10', sun: [640, 458, 60, 150], dot: '#3B1658', dim: '#7A2B4A', size: 1.7, alpha: .6, drift: 2, play: 1 },
-    end: { bg: '#FFF9EA', halo: '#FFE08A', disc: '#FFCB3D', ink: D, sun: [800, 340, 330, 120], dot: '#D92F1C', acc: '#F58A1F', size: 1.35, alpha: .62, drift: 1.2, play: 1 }
+    cover: { sky: 'sky_night', bg: '#0A1330', halo: '#22395F', disc: '#6C8CC4', deep: '#050B1E', ink: N, side: '#5E78B4', stars: .8, tint: .12, hor: 500, sea: 930, stand: 15, base: 538, boat: [1270, 1.5, 1.35], lamp: 1.25, pin: 1, dot: '#FFE3B0', acc: '#FFC46B', size: 15 },
+    good: { sky: 'sky_night', bg: '#0C1638', halo: '#2B4274', disc: '#7C95D8', deep: '#060D26', ink: N, stars: .8, tint: .12, hor: 700, sea: 960, boat: [1180, 7, 1.15], lamp: 1, pin: 1, dot: '#FFE3B0', acc: '#FFD08A', m: [-1, 1, -1], size: 44, drift: 5 },
+    loop: { sky: 'sky_violet', bg: '#181650', halo: '#5A4F96', disc: '#8F80D0', deep: '#0C0A30', ink: N, side: '#6C5CCB', stars: .6, tint: .3, hor: 690, sea: 900, boat: [765, 16, 1.2], lamp: .9, dot: '#FFD08A', acc: '#FFD08A', m: [1, 1, 1], size: 58, piv: [1150, 450, 0], spin: [0, 0, 1.1] },
+    zeno: { sky: 'sky_violet', bg: '#241A66', halo: '#6B589F', disc: '#A98FE0', deep: '#120D3C', ink: N, side: '#7A62D6', stars: .4, tint: .3, hor: 640, sea: 766, boat: [640, 10, 1.1], lamp: .9, prop: 'stems', dot: '#FFF1D8', acc: '#FFC978', m: [0, 1, 0], size: 40 },
+    metr: { sky: 'sky_magenta', bg: '#3A1560', halo: '#8E4A92', disc: '#E08FC0', deep: '#230C44', ink: N, side: '#A050B8', tint: .5, hor: 640, sea: 755, boat: [700, 30, 1.6], lamp: .8, prop: 'stems', dot: '#FFD27A', acc: '#FFD27A', m: [1, 1, 1], size: 28 },
+    aeci: { sky: 'sky_magenta', bg: '#561A68', halo: '#A8508F', disc: '#F2A0BC', deep: '#36104A', ink: N, side: '#C0509E', tint: .42, hor: 655, sea: 762, boat: [1330, 60, 2], lamp: .7, prop: 'stems', dot: '#FFD98A', acc: '#FFB3C4', m: [1, 0, 1], size: 23 },
+    code: { sky: 'sky_magenta', bg: '#7A1C62', halo: '#C0507F', disc: '#FF9FA8', deep: '#4A0F42', ink: N, side: '#E0608A', tint: .42, hor: 790, sea: 880, boat: [728, 26, 1.4], lamp: .6, dot: N, acc: '#FFD35C', dim: '#3A0B34', m: [0, 1, 3], size: 72 },
+    agents: { sky: 'sky_crimson', bg: '#8E1C48', halo: '#D8604A', disc: '#FFB070', deep: '#4E0D30', ink: N, side: '#F0724A', tint: .42, hor: 800, sea: 900, boat: [1330, 30, 1.8], lamp: .6, dot: N, acc: '#FFD35C', m: [0, 1, 0], size: 49 },
+    speed: { sky: 'sky_crimson', bg: '#A3263A', halo: '#E8703C', disc: '#FFC070', deep: '#5C1026', ink: '#FFFAEE', side: '#FF8A4A', tint: .42, hor: 770, sea: 800, boat: [1250, 60, 2.2], lamp: .5, dot: '#FFFAEE', acc: '#FFE07A', m: [0, 1, 0], size: 25 },
+    fuel: { sky: 'sky_orange', bg: '#F07A45', halo: '#FFC078', disc: '#FFE0A0', deep: '#B8482C', ink: D, side: '#8A2A3C', tint: .15, hor: 770, sea: 840, boat: [1420, 60, 2.2], day: .6, lamp: .25, dot: '#5A1850', acc: '#FFF6D6', m: [-1, 0, -1], size: 18 },
+    riemann: { sky: 'sky_orange', bg: '#F08A48', halo: '#FFC887', disc: '#FFE6B0', deep: '#B4552E', ink: D, side: '#94304A', tint: .15, hor: 745, sea: 860, boat: [830, 26, 1.5], day: .7, lamp: .2, dot: '#6A1450', acc: '#FFF6D6', m: [-1, 0, -1], size: 12, piv: [1050, 420, 20], rot: [.10, .42, 0], sway: .22 },
+    foothills: { sky: 'sky_gold', bg: '#F2B25A', halo: '#FFE0A0', disc: '#FFF0C8', deep: '#A8602E', ink: D, side: '#A83A36', tint: .25, hor: 690, sea: 770, boat: [330, 9, 1.25], day: 1, lamp: 0, prop: 'hills', dot: '#FFD9A0', acc: '#FFF3C4', size: 40, min: 1.8 },
+    sim: { sky: 'sky_gold', bg: '#F6BE58', halo: '#FFE6B0', disc: '#FFF3D2', deep: '#B87432', ink: D, side: '#A8443A', tint: .3, hor: 690, sea: 750, boat: [1330, 14, 1], day: 1, lamp: 0, dot: '#E8562A', acc: '#7B1F5A', acc3: '#7B1F5A', m: [-1, -1, -1], size: 6.4 },
+    squeeze: { sky: 'sky_gold', bg: '#F6C868', halo: '#FFEDC0', disc: '#FFF6DC', deep: '#B9823C', ink: D, side: '#A8443A', tint: .3, hor: 690, sea: 797, boat: [420, 40, 1.6], day: 1, lamp: 0, dot: '#7B1F5A', acc: '#D8322A', m: [-1, 2, -1], size: 13, foot: '#FFF3DE' },
+    horn: { sky: 'sky_pale', bg: '#F6DC9A', halo: '#FFF1CC', disc: '#FFF8E4', deep: '#B99A62', ink: D, side: '#B8503C', tint: .15, hor: 700, sea: 850, boat: [300, 26, 1.5], day: 1, lamp: 0, dot: '#8A1F5E', acc: '#E8432A', size: 6, piv: [800, 592, 0], spin: [.5, 0, 0] },
+    cube: { sky: 'sky_pale', bg: '#F8E4AE', halo: '#FFF6DC', disc: '#FFFBEE', deep: '#B8A070', ink: D, side: '#B8503C', tint: .1, hor: 760, sea: 860, boat: [740, 40, 1.8], day: 1, lamp: 0, dot: '#6A1F66', acc: '#F0532B', m: [-1, 2, -1], size: 7.6, piv: [1130, 420, 0], rot: [.5, .4, 0], spin: [0, .22, 0] },
+    days: { sky: 'sky_pale', bg: '#FBEBC0', halo: '#FFF9E6', disc: '#FFFDF4', deep: '#BCA87C', ink: D, side: '#B8503C', tint: .1, hor: 770, sea: 860, boat: [760, 40, 1.8], day: 1, lamp: 0, dot: '#5B1470', acc: '#E8432A', size: 5.2, piv: [1160, 430, 0], rot: [.35, 0, 0], spin: [0, .4, 0], play: 1 },
+    eclipse: { sky: 'sky_eclipse', bg: '#0A0610', halo: '#4A1626', disc: '#000000', deep: '#070309', ink: N, side: '#5A1A28', acc: '#FF4A3A', stars: .7, tint: .1, hor: 800, sea: 900, boat: [420, 9, .9], lamp: 1.3, prop: 'moon', tz: 2.9, glow: '#FF9060', dot: '#FFE4B8', size: 3.2, min: 1.1, piv: [800, 450, 0], play: 1 },
+    brake: { sky: 'sky_fog', bg: '#B9C9D2', halo: '#DCE6E9', disc: '#F6FAFA', deep: '#4F7484', ink: '#12222E', side: '#3F6A7E', foot: '#F6FBFA', acc: '#C4261D', acc3: '#E4F1F3', tint: .15, hor: 700, sea: 822, boat: [548, 13, 1.05], day: .3, lamp: 1, prop: 'wall', dot: '#2A657D', dim: '#8FC0CC', size: 5, rot: [0, 0, 0, 8] },
+    fork: { sky: 'sky_violet', bg: '#4A3A78', halo: '#C89AA8', disc: '#FFD9B0', deep: '#221646', ink: '#FFF3DE', side: '#C06A80', acc: '#FFB648', tint: .35, hor: 560, sea: 890, boat: [800, 2.5, 1.15], lamp: 1.2, dot: '#7A5CFF', dim: '#FFE3B0', size: 6, drift: 2, calm: .9 },
+    end: { sky: 'sky_morning', bg: '#8FB4D2', halo: '#FFE9BC', disc: '#FFF6DC', deep: '#4E7288', ink: D, acc: '#FFC34A', side: '#E8562A', tint: 0, hor: 640, sea: 700, boat: [800, 2, .55], day: 1, lamp: 0, glint: .6, dot: '#E23A22', size: 3.9, min: 1.05, play: 1, refl: .02 }
   };
-  window.DECK = { F, T, METR, metrX, metrY, AECI, aeciX, aeciY, FUEL, fuelX, fuelY, simulate, simX, simY, LOGX, zeta };
+  window.DECK = { F, T, terrain, METR, metrX, metrY, AECI, aeciX, aeciY, FUEL, fuelX, fuelY, simulate, simX, simY, LOGX, zeta };
 })();

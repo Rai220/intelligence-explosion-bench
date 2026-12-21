@@ -13,7 +13,7 @@
 
   /* буквы по отдельности */
   $$('.k').forEach(el => {
-    let i = 0; const label = el.textContent;
+    let i = 0; const label = el.textContent; el.dataset.lines = el.innerHTML.replace(/<br>/g, '\n').trim();
     [...el.childNodes].forEach(nd => {
       if (nd.nodeType !== 3) return;
       const f = document.createDocumentFragment();
@@ -74,7 +74,7 @@
   }
   simText();
   $$('#sim input').forEach(i => {
-    i.addEventListener('input', () => { simText(); if (sw && ids[cur] === 'sim') sw.go(T.sim, F.sim(4096, 0, sim), .35); });
+    i.addEventListener('input', () => { simText(); if (sw && ids[cur] === 'sim') sw.go(T.sim, F.sim(4096, 0, sim), .35, 'sim'); });
     i.addEventListener('pointerup', () => i.blur());
   });
 
@@ -95,7 +95,7 @@
     return cache.get(k);
   }
   function setDay(st) { $$('#days .day').forEach((d, i) => d.classList.toggle('on', i === st)); $$('#days .tabs button').forEach((d, i) => d.classList.toggle('on', i === st)); }
-  function go(d) { if (sw) sw.go(T[ids[cur]], data(cur, step[ids[cur]] || 0), calm ? .01 : d); }
+  function go(d) { const id = ids[cur], st = step[id] || 0; if (sw) sw.go(T[id], data(cur, st), calm ? .01 : d, id === 'days' ? 'days' + st : id); }
   let roll = 0;
   function count(a, b) {
     const id = ++roll, t0 = performance.now(), el = $('#cnt b');
@@ -161,12 +161,23 @@
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1); });
   const fit = () => root.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900)); fit(); addEventListener('resize', fit);
 
-  try { sw = new Swarm($('#gl')); } catch (e) { console.warn(e); $('#gl').remove(); }
+  /* заголовки для объёмных букв: берём тексты и размеры прямо из разметки */
+  const titles = key => {
+    const m = /^days(\d)$/.exec(key), root = m ? $(`#days .day[data-d="${m[1]}"]`) : $('#' + key);
+    return $$('.k', root).filter(e => m || !e.closest('.day')).map((e, i) => {
+      const cs = getComputedStyle(e), v = (k, d) => parseFloat(cs.getPropertyValue(k)) || d, fs = parseFloat(cs.fontSize), cover = key === 'cover';
+      return { font: `${v('--w1', 151)}/${v('--wg', 1000)}`, fs, lh: parseFloat(cs.lineHeight) / fs, x: cover ? 66 : e.offsetLeft, y: cover ? 64 + (i ? $('.c1').offsetHeight : 0) : e.offsetTop, w: e.offsetWidth, center: cs.textAlign === 'center', lines: e.dataset.lines.split('\n') };
+    });
+  };
+  const boot = async () => { try {
+    const glyphs = await (await fetch('assets/glyphs.json')).json();
+    sw = new Swarm($('#gl'), { glyphs, titles, terrain: window.DECK.terrain, boat: [625, 839, .813, .222], skies: ['night', 'violet', 'magenta', 'crimson', 'orange', 'gold', 'pale', 'eclipse', 'fog', 'morning'].map(s => 'sky_' + s) });
+    document.body.classList.add('gl'); } catch (e) { console.warn(e); $('#gl').remove(); } };
   const start = () => {
     show((parseInt(location.hash.slice(1), 10) || 1) - 1);
     let last = performance.now(); const loop = now => { sw.frame(Math.min(.1, (now - last) / 1000)); last = now; requestAnimationFrame(loop); };
     if (sw) requestAnimationFrame(loop);
     window.deck = { show, next, prev, sw, get cur() { return cur; } };
   };
-  Promise.race([Promise.all([document.fonts.load("1000 100px 'Roboto Flex'", 'УТРО52'), document.fonts.load("italic 30px 'Old Standard TT'", 'Да')]), new Promise(r => setTimeout(r, 2500))]).then(start, start);
+  Promise.race([Promise.all([document.fonts.load("1000 100px 'Roboto Flex'", 'УТРО52'), document.fonts.load("italic 30px 'Old Standard TT'", 'Да')]), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(boot).then(start);
 })();

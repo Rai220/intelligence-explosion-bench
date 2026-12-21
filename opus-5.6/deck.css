@@ -9,6 +9,7 @@ section.on a,section.on button,section.on input,section.on .hit{pointer-events:a
 section>*,.day>*{position:absolute}
 .day{inset:0;visibility:hidden;opacity:0;transition:opacity .25s}
 .day.on{visibility:visible;opacity:1}
+#stage p,#stage blockquote,#stage .q,#stage .tl,#stage .ctl,#hud,#stage .ov text{text-shadow:0 0 5px color-mix(in srgb,var(--bg) 55%,transparent),0 0 22px color-mix(in srgb,var(--bg) 80%,transparent)}
 .serif{font-family:'Old Standard TT',Georgia,serif}
 .lead{font-size:36px;line-height:1.26}
 .cap{font-size:24px;line-height:1.45;font-stretch:92%}
@@ -28,10 +29,12 @@ section>*,.day>*{position:absolute}
 .on .k .ch{animation:grow 1.15s cubic-bezier(.16,1.25,.3,1) both;animation-delay:calc(.34s + var(--i)*.045s)}
 @keyframes grow{0%{font-weight:100;font-stretch:25%;opacity:0;transform:translateY(.35em) scaleY(1.5)}25%{opacity:1}100%{font-weight:var(--wg,1000);font-stretch:calc(var(--w1,151)*1%);transform:none}}
 .num{font-variant-numeric:lining-nums}
+body.gl .k{visibility:hidden!important}
+body.gl .k .ch{animation:none!important}
 #cover h1{left:66px;top:64px}
 #cover .k{display:block}
-#cover .c1{font-size:312px;--w1:151;line-height:.86}
-#cover .c2{font-size:236px;--w1:66;line-height:.98}
+#cover .c1{font-size:286px;--w1:151;line-height:.86}
+#cover .c2{font-size:216px;--w1:66;line-height:.98}
 #cover.on .ch{animation:grow 1.5s cubic-bezier(.16,1.25,.3,1) both,breathe 7s ease-in-out 2.4s infinite;animation-delay:calc(.2s + var(--i)*.07s),calc(2.2s + var(--i)*.35s)}
 @keyframes breathe{0%,100%{font-stretch:calc(var(--w1)*1%)}50%{font-stretch:calc(var(--w1)*.86%);font-weight:760}}
 
