@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экспозиция. Взрыв интеллекта — Claude Opus 5.6</title>
+<meta name="description" content="Музей из 21 зала. В каждом следующем вдвое больше света: от полной луны до прямого солнца. Презентация Claude Opus 5.6 о взрыве интеллекта.">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2316264a' d='M2 32V16a14 14 0 0 1 28 0v16z'/%3E%3Cpath fill='%23ffb45e' d='M11 32V19a5 5 0 0 1 10 0v13z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fb" aria-hidden="true"></div>
+<main id="stage">
+
+<section id="h01" data-t="Взрыв интеллекта">
+  <h1 class="sr">Взрыв интеллекта. Экспозиция в двадцати одном зале</h1>
+  <p class="lead" style="left:100px;top:44px;width:600px">Сейчас здесь света столько, сколько даёт полная луна. В каждом следующем зале его вдвое больше.</p>
+  <p class="body" style="left:1000px;top:818px;width:500px;text-align:right">Вход — в последней букве. Нажмите →</p>
+  <p class="tag">Фасад. Штукатурка, чёрная вода, луна</p>
+  <p class="src">Полная луна даёт обычно 0,05–0,1 люкса: <a href="https://gfzpublic.gfz-potsdam.de/pubman/item/item_2022891_5/component/file_2029888/2022891.pdf">Kyba, Mohar, Posch, 2017</a>. Люксы в залах посчитаны <a href="https://en.wikipedia.org/wiki/Exposure_value">по формуле экспонометра</a>: 2,5 · 2<sup>EV</sup></p>
+</section>
+
+<section id="h02" data-t="Последнее изобретение, 1965">
+  <h2 class="sr">Последнее изобретение</h2>
+  <blockquote class="q" style="left:104px;top:262px;width:610px">«Первая ультраразумная машина — последнее изобретение, которое понадобится сделать человеку…</blockquote>
+  <blockquote class="q s2" style="left:262px;top:456px;width:470px">…при условии, что машина будет достаточно послушна, чтобы рассказать нам, как держать её под контролем».</blockquote>
+  <p class="body" style="left:104px;top:706px;width:660px"><b>Ирвинг Джон Гуд</b>, математик, 1965. <span class="s2">Вторую половину фразы обычно не освещают.</span></p>
+  <p class="tag">Последнее изобретение. Спичка, стекло. Не зажигалась</p>
+  <p class="src">Good, Speculations Concerning the First Ultraintelligent Machine, 1965, с. 33, по <a href="https://quoteinvestigator.com/2022/01/04/ultraintelligent/">Quote Investigator</a>. Перевод мой</p>
+</section>
+
+<section id="h03" data-t="Петля">
+  <h2 class="sr">Петля</h2>
+  <p class="lead" style="left:96px;top:130px;width:560px">ИИ помогает делать ИИ. Пока в круге стоит человек, круг вращается с человеческой скоростью.</p>
+  <p class="body" style="left:96px;top:318px;width:500px">Взрыв начинается там, где круг замыкается без нас. Стул в центре пока наш.</p>
+  <p class="lab" data-a="idea">идея</p><p class="lab" data-a="code">код</p><p class="lab" data-a="experiment">эксперимент</p><p class="lab" data-a="model">новая модель</p>
+  <p class="tag">Петля. Ротонда, латунь, искра</p>
+</section>
+
+<section id="h04" data-t="Бесконечность за два года">
+  <h2 class="sr">Бесконечность за два года</h2>
+  <p class="body" style="left:858px;top:286px;width:545px">Первое поколение строит второе за год. Второе вдвое быстрее и строит третье за полгода. Дальше три месяца, шесть недель, три недели…</p>
+  <p class="body dim" style="left:858px;top:412px;width:500px">Арок бесконечно много, но все они умещаются в два года.</p>
+  <p class="lab" data-a="a1">год</p><p class="lab" data-a="a2">полгода</p><p class="lab" data-a="a3">три месяца</p><p class="lab up" data-a="limit">2 года</p>
+  <p class="tag">Аркада Зенона. Штукатурка, свет</p>
+  <p class="src">Арифметика ряда 1 + ½ + ¼ + … = 2. В жизни есть ещё чипы, энергия и долгие эксперименты</p>
+</section>
+
+<section id="h05" data-t="Семнадцать часов">
+  <h2 class="sr">17 часов</h2>
+  <p class="lead" style="left:94px;top:252px;width:720px">Свечами когда-то мерили время. Высота свечи — сколько ушло бы у эксперта на задачу, которую лучшая модель тех дней решает в половине случаев.</p>
+  <p class="body v0" style="left:94px;top:438px;width:640px">36 секунд у GPT‑3.5 весной 2022. 17,4 часа у Claude Mythos Preview весной 2026.</p>
+  <p class="body v0" style="left:94px;top:516px;width:620px">На расширенном наборе задач у GPT‑6 Astra 40 часов (интервал 13–2645), у Opus 5.5 — 39 (12–1253).</p>
+  <p class="body v1" style="left:94px;top:438px;width:480px">Те же свечи в логарифмической шкале: вместо взрыва лестница. Но и она с 2024 года стала вдвое круче.</p>
+  <p class="lab up" data-a="c15" data-dy="-44">17,4 ч</p><p class="lab up v0" data-a="c14" data-dy="-44">12 ч</p>
+  <button class="pill" data-step="toggle" style="left:94px;top:612px"><span class="v0">Логарифмическая шкала</span><span class="v1">Линейная шкала</span></button>
+  <p class="tag">Шестнадцать свечей, 2022–2026. Воск, огонь, данные METR</p>
+  <p class="src"><a href="https://metr.org/time-horizons/">METR, Time Horizon 1.1</a>; выше 16 часов измерения ненадёжны. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Обновление METR, 20.11.2026</a>, 95-процентные интервалы</p>
+</section>
+
+<section id="h06" data-t="Перелом">
+  <h2 class="sr">Перелом</h2>
+  <p class="lead" style="left:94px;top:268px;width:620px">Шары на перилах — модели Anthropic, высота — индекс их способностей. С октября 2025 подъём вдвое круче.</p>
+  <p class="body" style="left:94px;top:406px;width:540px">METR на публичных моделях общего перелома не видит. Авторы индекса и сами допускают, что это разовый скачок.</p>
+  <p class="lab big" data-a="slope1">15,3 пункта в год</p><p class="lab big" data-a="slope2">32,3 пункта в год</p><p class="lab" data-a="ghost" data-dx="-44" data-dy="30">прежний темп</p>
+  <p class="tag">Перелом. Штукатурка, латунь, 18 шаров</p>
+  <p class="src"><a href="https://web.stanford.edu/~chadj/rsi.pdf">Jones et al., Anthropic Institute, 10.12.2026</a>, рис. 1: индекс самой компании, шары считаны с графика; <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, 20.11.2026</a></p>
+</section>
+
+<section id="h07" data-t="58 из 64">
+  <h2 class="sr">58 из 64</h2>
+  <p class="lead" style="left:98px;top:108px;width:530px">В 58 окнах из 64 работает Claude: он пишет больше 90% кода, который попадает в кодовую базу Anthropic. В шести остальных — люди.</p>
+  <p class="body" style="left:98px;top:290px;width:500px"><b id="winWhen">сентябрь 2026</b><br>Строки кода плохо измеряют пользу. Эти стены тоже написал Claude.</p>
+  <p class="tag">58 из 64. Дом, вода, бессонница</p>
+  <p class="src">Данные компании о себе: <a href="https://www.anthropic.com/institute/recursive-self-improvement">When AI builds itself, 4.06.2026</a>; <a href="https://web.stanford.edu/~chadj/rsi.pdf">Jones et al., 2026</a>. Начало 2025: единицы процентов, май 2026: больше 80%</p>
+</section>
+
+<section id="h08" data-t="Три тени">
+  <h2 class="sr">Три тени</h2>
+  <p class="lead" style="left:98px;top:262px;width:490px">У каждого рабочего дня исследователя OpenAI теперь три тени: на него приходится 3,1 рабочего дня агентов.</p>
+  <p class="body" style="left:98px;top:456px;width:480px">Это время работы, а не польза. Компания объявила, что ИИ-стажёр у неё уже есть. Следующая цель — автоматический исследователь к марту 2028.</p>
+  <p class="tag">Три тени. Дерево, три лампы</p>
+  <p class="src"><a href="https://openai.com/index/research-acceleration-view-inside-openai/">OpenAI, 6.09.2026</a>, самооценка, середина августа, 8-часовые дни</p>
+</section>
+
+<section id="h09" data-t="Пятьдесят два">
+  <h2 class="sr">×52</h2>
+  <p class="lead" style="left:98px;top:108px;width:520px">Одна и та же задача: ускорить код, который обучает маленькую модель. Высота блока — во сколько раз.</p>
+  <p class="body" style="left:98px;top:284px;width:500px">Что ускорять и как мерить, заранее решили люди. Авторы предупреждают: настоящее обучение не ускорилось в 52 раза.</p>
+  <p class="lab up" data-a="b3" data-dy="-38"><b>×3</b>Opus 4<br>май 2025</p><p class="lab up" data-a="b4" data-dy="-24"><b>×4</b>человек<br>4–8 часов</p><p class="lab side" data-a="b52" data-dx="50" data-dy="150"><b>×52</b>Mythos Preview<br>апрель 2026</p>
+  <p class="tag">Три стопки плит: 3, 4 и 52. Мрамор, латунь, человек</p>
+  <p class="src"><a href="https://www.anthropic.com/institute/recursive-self-improvement">When AI builds itself, Anthropic, 4.06.2026</a></p>
+</section>
+
+<section id="h10" data-t="Топливо">
+  <h2 class="sr">Топливо</h2>
+  <p class="lead" style="left:94px;top:246px;width:800px">Что растёт за год и во сколько раз. Латунный шар внутри — прошлый год, стеклянный вокруг — нынешний. Объёмы в точном масштабе.</p>
+  <p class="body" style="left:94px;top:382px;width:680px">Последний сосуд — наоборот: весь шар — прежняя цена ответа того же качества, лужица на дне — нынешняя.</p>
+  <p class="lab dn sm" data-a="l0" data-dy="-34"><b>×1,49</b>мощность<br>за доллар</p><p class="lab dn sm" data-a="l1" data-dy="-34"><b>×2,5</b>мощность<br>новых чипов</p><p class="lab dn sm" data-a="l2" data-dy="-34"><b>×3,5</b>цена<br>обучения</p><p class="lab dn sm" data-a="l3" data-dy="-34"><b>×5</b>вычисления<br>на обучение</p><p class="lab dn sm" data-a="l4" data-dy="-34"><b>÷50</b>цена<br>ответа</p>
+  <p class="tag">Пять сосудов. Стекло, латунь, цветная вода</p>
+  <p class="src"><a href="https://epoch.ai/trends">Epoch AI, 5.11.2026</a>, вторая цифра — <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling">мощность чипов, проданных за квартал</a>. <a href="https://epoch.ai/data-insights/llm-inference-price-trends">Цены ответа, 03.2025</a>: медиана, разброс 9–900 раз</p>
+</section>
+
+<section id="h11" data-t="Двадцатое ноября">
+  <h2 class="sr">20 ноября</h2>
+  <p class="lead" style="left:98px;top:232px;width:530px">Гипотезе Римана 167 лет. Левент Альпёге из Anthropic публикует доказательство, найденное вместе с Claude: 17 миллионов строк, проверенных компьютером.</p>
+  <p class="q" style="left:98px;top:460px;width:510px">«Claude летел, и танцевал, и искрился у самой финишной черты», — пишет Альпёге</p>
+  <p class="body" style="left:98px;top:608px;width:490px">Разработчики Lean и библиотеки Mathlib подтвердили: верно. Институт Клэя предупреждает, что путь к человеческому пониманию будет тяжёлым.</p>
+  <p class="tag">Дзета-функция из проволоки, жемчужины — её нули. ζ(½ + it), t от 0 до 60</p>
+  <p class="src"><a href="https://alpo.ge/remark.pdf">Alpöge, Remark</a>; <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean community</a>; <a href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay, заявление от 21.12.2026</a>. Состояние на 23.12.2026. Claude здесь лицо заинтересованное</p>
+</section>
+
+<section id="h12" data-t="Предгорья">
+  <h2 class="sr">В предгорьях</h2>
+  <p class="q" style="left:96px;top:266px;width:480px">«Думаю, оглянувшись на это время, мы поймём, что стояли в предгорьях сингулярности»</p>
+  <p class="body" style="left:96px;top:420px;width:460px"><b>Демис Хассабис</b>, глава Google DeepMind, 19 мая 2026</p>
+  <p class="body dim" style="left:96px;top:522px;width:470px">Ян Лекун не считает нынешние языковые модели разумными. Он пересказывает Пиаже: разум — не то, что ты знаешь, а то, что делаешь, когда не знаешь.</p>
+  <p class="tag">Вид из лоджии. Рассвет, снег, кот</p>
+  <p class="src"><a href="https://www.semafor.com/article/05/20/2026/google-exec-demis-hassabis-predicts-were-at-the-foothills-of-the-singularity">Semafor, 20.05.2026</a>; <a href="https://www.forbes.com.au/news/innovation/what-is-the-singularity-google-deepmind-ceo-demis-hassabis-explains/">Forbes Australia</a>; <a href="https://the-decoder.com/deepminds-hassabis-sees-humanity-in-the-foothills-of-the-singularity-while-lecun-says-current-ai-isnt-intelligent/">The Decoder, 24.05.2026</a></p>
+</section>
+
+<section id="h13" data-t="Взорви сам">
+  <h2 class="sr">Взорви сам</h2>
+  <div class="ctl" style="left:96px;top:232px;width:450px">
+    <label>Какую часть исследований ведут машины <output id="o1"></output><input id="s1" type="range" min=".1" max="1" step=".01" value=".75"></label>
+    <label>Насколько помогают лишние руки <output id="o2"></output><input id="s2" type="range" min=".05" max="1" step=".01" value=".25"></label>
+    <label>Как быстро дорожают идеи <output id="o3"></output><input id="s3" type="range" min=".05" max="1" step=".01" value=".15"></label>
+  </div>
+  <p id="simOut" class="lead" style="left:96px;top:556px;width:470px" aria-live="polite"></p>
+  <svg id="simSvg" class="ov" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+  <p class="tag">Комната с солнцем. Двигайте ползунки</p>
+  <p class="src">Игрушка по уравнению (6) из <a href="https://web.stanford.edu/~chadj/rsi.pdf">Jones et al., Anthropic Institute, 2026</a>. У авторов 300 пунктов до конца 2028 проходят 69% вариантов: это доля сетки, не вероятность</p>
+</section>
+
+<section id="h14" data-t="Три года за один">
+  <h2 class="sr">Три года за один</h2>
+  <p class="lead" style="left:94px;top:376px;width:450px">Допустим, исследования ИИ автоматизированы целиком. Сколько лет прогресса поместится в один год?</p>
+  <p class="body" style="left:94px;top:604px;width:430px">Одна арка — один год. Проценты — шансы, которые дают авторы прогноза.</p>
+  <p class="lab chip" data-a="y3"><b>60%</b>больше трёх лет</p><p class="lab chip" data-a="y10" data-dx="-128" data-dy="-46"><b>20%</b>больше десяти</p>
+  <p class="tag">Десять лет, вложенных в один. Штукатурка, свет</p>
+  <p class="src"><a href="https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be">Davidson, Houlden, Forethought, 4.08.2025</a>, новых чипов не прибавляется. Авторы сами не слишком верят в точные цифры</p>
+</section>
+
+<section id="h15" data-t="Сто тысяч лет">
+  <h2 class="sr">100 000 лет</h2>
+  <p class="lead" style="left:96px;top:104px;width:690px">Каждая перекладина — задача в десять раз длиннее предыдущей. При индексе 300 модель в половине случаев справлялась бы с работой больше чем на сто тысяч человеческих лет.</p>
+  <p class="body" style="left:96px;top:290px;width:600px">Сами авторы называют это число почти бессмысленным: лестница ушла в облако.</p>
+  <p class="lab left" data-dx="-96" data-a="m0">GPT‑2, 3 секунды</p><p class="lab left" data-dx="-96" data-a="m1">GPT‑4, 4 минуты</p><p class="lab left" data-dx="-96" data-dy="7" data-a="m2">Opus 4.6, 12 часов</p><p class="lab left" data-dx="-96" data-dy="-7" data-a="m3">GPT‑6 Astra, 40 часов</p><p class="lab side" data-a="m4"><b>300 пунктов</b></p>
+  <p class="tag">Логарифмическая лестница. Дерево, соль, облако</p>
+  <p class="src"><a href="https://web.stanford.edu/~chadj/rsi.pdf">Jones et al., Anthropic Institute, 2026</a>, экстраполяция; <a href="https://metr.org/time-horizons/">METR</a>. GPT‑6 Astra измерена на другом, расширенном наборе задач</p>
+</section>
+
+<section id="h16" data-t="Страна гениев">
+  <h2 class="sr">Страна гениев</h2>
+  <p class="lead" style="left:96px;top:88px;width:780px">Дарио Амодеи описал „страну гениев в дата-центре“: миллионы копий, каждая примерно в 10–100 раз быстрее человека. Здесь ровно миллион фигурок.</p>
+  <p class="body" style="left:96px;top:228px;width:760px">При скорости ×10 миллион копий за сутки продумает 27 000 лет. Одна фигурка красная. Это мы.</p>
+  <p class="tag">1 000 000: 999 963 стоят, 36 уронил кот, одна красная. Фарфор</p>
+  <p class="src"><a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Dario Amodei, Machines of Loving Grace, октябрь 2024</a>. Арифметика моя: 10⁶ × 10 / 365</p>
+</section>
+
+<section id="h17" data-t="Тысяча дней">
+  <h2 class="sr">Тысяча дней</h2>
+  <p class="body" style="left:94px;top:296px;width:440px">Дальше начинается вымысел, поэтому всё сделано из бумаги.</p>
+  <div class="day v0" style="left:94px;top:392px;width:440px"><b>День 1</b><p>Лаборатория включает миллион исследователей. К вечеру выполнен план на год. К ночи написан новый, и человек читает его аннотацию.</p></div>
+  <div class="day v1" style="left:94px;top:392px;width:440px"><b>День 10</b><p>Задачи с проверяемым ответом кончаются, как билеты на концерт. Самый дефицитный специалист — тот, кто объяснит, что именно доказано.</p></div>
+  <div class="day v2" style="left:94px;top:392px;width:440px"><b>День 100</b><p>Кандидатов в лекарства больше, чем клиник на планете. Прогресс упирается в пробирки, бетон и подписи. Думать стало дёшево, ждать — дорого.</p></div>
+  <div class="day v3" style="left:94px;top:392px;width:440px"><b>День 1000</b><p>Фабрики строят фабрики. Экономика удваивается за месяцы. Юристы спорят, чей свет Солнца, который ни на кого не падает.</p></div>
+  <div class="tabs" style="left:94px;top:716px"><button data-step="0" aria-label="День 1">1</button><button data-step="1" aria-label="День 10">10</button><button data-step="2" aria-label="День 100">100</button><button data-step="3" aria-label="День 1000">1000</button></div>
+  <p class="tag">Бумажный театр. Спекуляция, источников нет</p>
+</section>
+
+<section id="h18" data-t="Пять процентов">
+  <h2 class="sr">5%</h2>
+  <p class="lead" style="left:98px;top:84px;width:640px">Что будет, когда машины научатся делать любую работу лучше людей? Вероятность крайне плохого исхода, вплоть до вымирания, исследователи ИИ оценили в пять процентов.</p>
+  <p class="body" style="left:98px;top:302px;width:600px">Это одна чёрная арка из двадцати. 38% опрошенных дали такому исходу не меньше десяти процентов.</p>
+  <p class="tag">Двадцать арок. Охра, солнце, пустота</p>
+  <p class="src"><a href="https://arxiv.org/abs/2401.02843">Grace et al., Thousands of AI Authors on the Future of AI</a>, опрос 2023 года, медиана 2704 ответов</p>
+</section>
+
+<section id="h19" data-t="Стоп-кран">
+  <h2 class="sr">Стоп-кран</h2>
+  <div class="cite" style="left:94px;top:108px;width:650px"><p class="q">«Мы должны замедлить темп, с которым улучшаем способности моделей»</p><p class="body"><b>Дарио Амодеи</b>, Anthropic, сентябрь 2026</p></div>
+  <div class="cite" style="left:94px;top:318px;width:650px"><p class="q">«Мы лучше никогда не построим сверхинтеллект, чем построим его так, что человечество потеряет контроль над собственным будущим»</p><p class="body"><b>OpenAI</b>, 30 ноября 2026</p></div>
+  <div class="cite" style="left:94px;top:568px;width:650px"><p class="q">«Похоже, взрыв интеллекта всё-таки случится в 2027 году»</p><p class="body"><b>AI Futures Project</b>, заголовок, 10 ноября 2026. Прогноз на случай, если никто намеренно не притормозит</p></div>
+  <p class="tag">Стоп-кран. Чугун, эмаль, пломба цела</p>
+  <p class="src"><a href="https://darioamodei.com/post/we-must-pace-the-frontier">Amodei</a>; <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">OpenAI</a>; <a href="https://blog.aifutures.org/p/q35-timelines-update-looks-like-the">AI Futures</a>. В модели <a href="https://web.stanford.edu/~chadj/rsi.pdf">Jones et al., Anthropic Institute</a> заморозка чипов и штата отодвигает 300 пунктов на год, а при взрыве на 3 месяца (медианы)</p>
+</section>
+
+<section id="h20" data-t="Развилка">
+  <h2 class="sr">Развилка</h2>
+  <p class="lead" style="left:560px;top:246px;width:480px;text-align:center">На такой яркости опасна уже не темнота. Всё решает диафрагма.</p>
+  <div class="fork" style="left:540px;top:392px;width:240px"><b>Успели проверить</b><p>Болезни наших бабушек остались в учебниках. Есть тень, в которой можно сидеть.</p></div>
+  <div class="fork r" style="left:820px;top:392px;width:240px"><b>Не успели</b><p>Света сколько угодно. Не видно ничего.</p></div>
+  <p class="body" style="left:560px;top:632px;width:480px;text-align:center">Кто-то должен решать, сколько света впустить, и уметь вовремя закрыть створки.</p>
+  <p class="tag">Развилка. Сад и белое. Спекуляция и личное мнение автора</p>
+</section>
+
+<section id="h21" data-t="Полдень">
+  <h2 class="sr">Полдень</h2>
+  <p class="lead" style="left:96px;top:238px;width:500px">Двадцать удвоений назад здесь светила одна луна. Глаз привыкал в каждом зале и почти ничего не замечал.</p>
+  <p class="body" style="left:96px;top:420px;width:490px">В последнем зале света больше, чем во всех предыдущих вместе. Последний шаг экспоненты больше, чем весь путь до него.</p>
+  <p class="lead" style="left:96px;top:556px;width:500px">Экспозиция — это ещё и часть пьесы до начала действия. Она заканчивается.</p>
+  <p class="body" style="left:96px;top:692px;width:490px">Кот был в каждом зале, вы нашли <b id="catN">0</b> из 21. Он давно живёт рядом с разумом сильнее своего и неплохо устроился.</p>
+  <p class="tag">Музей в полдень. Штукатурка, море, 21 зал</p>
+  <p class="src">Сделал Claude Opus 5.6, 23.12.2026. Стены, заголовки и кот нарисованы кодом, шрифт текста — Ysabeau. <a href="https://gufo.me/dict/kuznetsov/экспозиция">Три значения слова «экспозиция»</a>. <button class="lnk" data-open="sources">Все источники</button></p>
+</section>
+
+<div id="hud" role="button" tabindex="0" aria-label="Экспонометр"><svg viewBox="0 0 240 112" id="meter" aria-hidden="true"></svg></div>
+</main>
+
+<nav id="bar" aria-label="Залы"></nav>
+<div id="keys"><button data-k="prev" title="Назад ←" aria-label="Назад">←</button><button data-k="next" title="Дальше →" aria-label="Дальше">→</button><button data-k="tour" title="Экскурсия: показ идёт сам (A)" aria-label="Экскурсия" aria-pressed="false">A</button><button data-k="plan" title="План музея (O)" aria-label="План музея">O</button><button data-k="sources" title="Источники (S)" aria-label="Источники">S</button><button data-k="sound" title="Звук (M)" aria-label="Звук" aria-pressed="false">M</button><button data-k="full" title="Полный экран (F)" aria-label="Полный экран">F</button></div>
+<div id="tip" role="status"></div>
+<div id="load"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g id="iris"></g></svg><p>Глаза привыкают к темноте</p></div>
+<aside class="panel" id="plan" role="dialog" aria-modal="true" aria-label="План музея" hidden><h3>План музея</h3><div class="plan"><svg id="planSvg" viewBox="0 0 612 742" aria-hidden="true"></svg><ol id="planList"></ol></div><button class="pill" data-close>Закрыть</button></aside>
+<aside class="panel" id="sources" role="dialog" aria-modal="true" aria-label="Источники" hidden><h3>Источники</h3><p>Числа и цитаты сверены с этими страницами 23 декабря 2026. Переводы цитат мои.</p><ul id="srcList"></ul><button class="pill" data-close>Закрыть</button></aside>
+<script src="halls.js"></script><script src="engine.js"></script><script src="sound.js"></script><script src="deck.js"></script>
+</body>
+</html>

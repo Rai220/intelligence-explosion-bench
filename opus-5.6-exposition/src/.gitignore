@@ -1,0 +1,4 @@
+out/
+.slots/
+lib/*.npz
+lib/zal.ttf
